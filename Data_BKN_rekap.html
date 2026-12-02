@@ -322,6 +322,35 @@ footer{margin:64px 0 40px;padding-top:20px;border-top:1px solid var(--line);font
   .rank-track{grid-column:2 / 4;grid-row:2}
   td.name{min-width:200px}
 }
+
+/* ---------- Tren bulanan ---------- */
+.tren-card{display:grid;grid-template-columns:minmax(0,1fr) 300px}
+.tren-main{padding:22px 24px 16px;min-width:0}
+.tren-svg{display:block;width:100%;height:auto;overflow:visible}
+.tren-svg .grid line{stroke:var(--line)}
+.tren-svg .ax text{font:500 12px var(--font);fill:var(--ink-3)}
+.tren-svg .val{font:600 12px var(--font);fill:var(--ink-2);font-variant-numeric:tabular-nums}
+.tren-svg .val.last{fill:var(--accent);font-size:13px}
+.tren-svg .ln{fill:none;stroke:var(--accent);stroke-width:2.25;stroke-linejoin:round}
+.tren-svg .gap{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-dasharray:3 4;opacity:.6}
+.tren-svg .area{fill:var(--accent);opacity:.07}
+.tren-svg .pt{fill:var(--surface);stroke:var(--accent);stroke-width:2}
+.tren-svg .pt.last{fill:var(--accent)}
+.tren-svg .nd{font:italic 400 12px var(--serif);fill:var(--ink-3)}
+.tren-side{border-left:1px solid var(--line);padding:22px 24px}
+.tren-side .label{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.tren-side .big{font:500 40px/1.05 var(--serif);letter-spacing:-.02em;margin:6px 0 2px}
+.tren-side .cap{font-size:13px;color:var(--ink-2)}
+.tren-delta{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:13.5px}
+.tren-delta b{font-weight:600;text-align:right}
+.up{color:#1f7a4d}.down{color:#b23a2e}.flat{color:var(--ink-3)}
+.tren-jj{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.tren-jj h3{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin:0 0 8px}
+.tren-jj .r{display:grid;grid-template-columns:1fr auto auto;gap:10px;font-size:13px;padding:3px 0}
+.tren-jj .r span:nth-child(2){color:var(--ink-3)}
+.tren-jj .r b{font-weight:600;min-width:46px;text-align:right}
+.tren-note{font-size:12.5px;color:var(--ink-3);margin-top:12px;line-height:1.5}
+@media (max-width:900px){.tren-card{grid-template-columns:1fr}.tren-side{border-left:0;border-top:1px solid var(--line)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{
   .topbar,.filters,.table-tools,.table-foot button{display:none!important}
@@ -388,6 +417,19 @@ footer{margin:64px 0 40px;padding-top:20px;border-top:1px solid var(--line);font
   <div class="page">
     <section class="kpis" id="kpis" aria-label="Ringkasan per kluster"></section>
 
+
+    <section class="block" aria-labelledby="h-tren">
+      <div class="block-head">
+        <div>
+          <h2 id="h-tren">Tren jumlah arsiparis</h2>
+          <p id="tren-sub">Jumlah arsiparis pada setiap penarikan data BKN tahun 2026. Grafik mengikuti filter dan pencarian di atas.</p>
+        </div>
+      </div>
+      <div class="card tren-card">
+        <div class="tren-main"><svg class="tren-svg" id="tren-svg" viewBox="0 0 760 270" role="img"></svg></div>
+        <aside class="tren-side" id="tren-side" aria-live="polite"></aside>
+      </div>
+    </section>
     <section class="block" aria-labelledby="h-peta">
       <div class="block-head">
         <div>
@@ -477,7 +519,8 @@ footer{margin:64px 0 40px;padding-top:20px;border-top:1px solid var(--line);font
   </div>
 </main>
 
-<script src="./assets/data_bkn_rekap_2026.js?v=20261113"></script>
+<script src="./assets/data_bkn_rekap_2026.js?v=20261202"></script>
+<script src="./assets/data_bkn_tren_2026.js?v=20261202"></script>
 <script src="./assets/referensi_kluster_instansi.js?v=20261021"></script>
 <script src="./assets/peta_indonesia.js?v=20261021"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
@@ -733,12 +776,75 @@ function renderTable(rows){
   $('more-btn').textContent = STATE.showAll ? `Ringkas ke ${PAGE_SIZE} baris` : `Tampilkan semua (${fmt(rows.length)})`;
 }
 
+/* ---------- Tren bulanan ---------- */
+const TREN = window.BKN_TREN_2026 || null;
+const TREN_META = TREN ? TREN.nama.map(n => { const c = classify({ nama:n }); return { nama:n, _kode:c.kode, _kl:KL_BY_KODE[c.kode].id, _prov:c.prov, _ref:c.ref }; }) : [];
+function renderTren(){
+  if (!TREN) return;
+  const snaps = TREN.snapshot, nS = snaps.length;
+  const sel = TREN_META.map((m, i) => inScope(m) && matchQ(m) ? i : -1).filter(i => i >= 0);
+  const vals = snaps.map((_, si) => sel.reduce((a, i) => a + (TREN.total[i][si] || 0), 0));
+  const svgW = Math.round($('tren-svg').getBoundingClientRect().width) || 760, narrow = svgW < 560;
+  const W = Math.max(320, Math.min(760, svgW)), H = narrow ? 230 : 270, L = narrow ? 48 : 56, R = narrow ? 30 : 24, T = 30, B = 34;
+  const m0 = 5, m1 = 12, x = b => L + (b - m0) / (m1 - m0) * (W - L - R);
+  const max = Math.max(1, ...vals), min = Math.min(...vals);
+  const nice = r => { const p = Math.pow(10, Math.floor(Math.log10(r || 1))); return [1, 2, 2.5, 5, 10].map(k => k * p).find(k => k >= r) || r; };
+  let lo = isFiltered() ? 0 : min * .85;
+  const step = nice((max * 1.06 - lo) / 4);
+  lo = Math.floor(lo / step) * step;
+  const hi = Math.ceil(max * 1.06 / step) * step, nT = Math.round((hi - lo) / step);
+  const y = v => T + (1 - (v - lo) / (hi - lo || 1)) * (H - T - B);
+  const BL = ['','Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+  let g = '<g class="grid">';
+  for (let k = 0; k <= nT; k++){ const v = lo + step * k; g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/>`; }
+  g += '</g><g class="ax">';
+  for (let k = 0; k <= nT; k++){ const v = lo + step * k; g += `<text x="${L - 10}" y="${y(v) + 4}" text-anchor="end">${fmt(v)}</text>`; }
+  for (let b = m0; b <= m1; b++) g += `<text x="${x(b)}" y="${H - 8}" text-anchor="middle">${BL[b]}</text>`;
+  g += '</g>';
+  const P = snaps.map((s, i) => [x(s.bulan), y(vals[i])]);
+  let line = '', gaps = '';
+  P.forEach((p, i) => {
+    if (!i) { line += `M${p[0]},${p[1]}`; return; }
+    if (snaps[i].bulan - snaps[i - 1].bulan > 1){ gaps += `M${P[i - 1][0]},${P[i - 1][1]}L${p[0]},${p[1]}`; line += `M${p[0]},${p[1]}`; }
+    else line += `L${p[0]},${p[1]}`;
+  });
+  const area = `M${P[0][0]},${y(lo)}` + P.map(p => `L${p[0]},${p[1]}`).join('') + `L${P[nS - 1][0]},${y(lo)}Z`;
+  const missing = [];
+  for (let b = snaps[0].bulan + 1; b < snaps[nS - 1].bulan; b++) if (!snaps.some(s => s.bulan === b)) missing.push(b);
+  const nd = missing.map(b => `<text class="nd" x="${x(b)}" y="${y(lo) - 8}" text-anchor="middle">tanpa data</text>`).join('');
+  const pts = P.map((p, i) => `<circle class="pt${i === nS - 1 ? ' last' : ''}" cx="${p[0]}" cy="${p[1]}" r="${i === nS - 1 ? 5 : 4}"><title>${esc(snaps[i].tanggal)}: ${fmt(vals[i])} arsiparis</title></circle>`
+    + (narrow && i && i !== nS - 1 ? '' : `<text class="val${i === nS - 1 ? ' last' : ''}" x="${p[0]}" y="${p[1] - 12}" text-anchor="middle">${fmt(vals[i])}</text>`)).join('');
+  const svg = $('tren-svg');
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.innerHTML = g + `<path class="area" d="${area}"/><path class="gap" d="${gaps}"/><path class="ln" d="${line}"/>` + nd + pts;
+  svg.setAttribute('aria-label', 'Tren jumlah arsiparis: ' + snaps.map((s, i) => `${s.tanggal} ${fmt(vals[i])}`).join(', '));
+  const cur = vals[nS - 1], prev = vals[nS - 2], first = vals[0];
+  const dl = (a, b) => { const d = a - b, c = d > 0 ? 'up' : d < 0 ? 'down' : 'flat'; const pc = b ? ` (${d > 0 ? '+' : ''}${(d / b * 100).toLocaleString('id-ID', { maximumFractionDigits:1 })}%)` : ''; return `<b class="${c}">${d > 0 ? '+' : ''}${fmt(d)}${pc}</b>`; };
+  let side = `<div class="label">${esc(snaps[nS - 1].tanggal)}</div><div class="big num">${fmt(cur)}</div><div class="cap">arsiparis${isFiltered() ? ' pada pilihan ini' : `, ${fmt(snaps[nS - 1].instansi)} instansi`}</div>
+    <div class="tren-delta"><span>Dibanding ${esc(snaps[nS - 2].label)}</span>${dl(cur, prev)}<span>Sejak ${esc(snaps[0].label)}</span>${dl(cur, first)}</div>`;
+  if (!isFiltered()){
+    const a = snaps[nS - 1].jenjang, b = snaps[nS - 2].jenjang;
+    side += `<div class="tren-jj"><h3>Per jenjang, ${esc(snaps[nS - 2].label)} → ${esc(snaps[nS - 1].label)}</h3>` + JENJANG.map(j => {
+      const d = a[j.key] - b[j.key];
+      return `<div class="r"><span>${j.label}</span><span class="num">${fmt(a[j.key])}</span><b class="num ${d > 0 ? 'up' : d < 0 ? 'down' : 'flat'}">${d > 0 ? '+' : ''}${fmt(d)}</b></div>`;
+    }).join('') + '</div>';
+    let bi = 1; for (let i = 2; i < nS; i++) if (Math.abs(vals[i] - vals[i - 1]) > Math.abs(vals[bi] - vals[bi - 1])) bi = i;
+    const ja = snaps[bi].jenjang, jb = snaps[bi - 1].jenjang;
+    const top2 = JENJANG.map(j => [j, ja[j.key] - jb[j.key]]).sort((p, q) => Math.abs(q[1]) - Math.abs(p[1])).slice(0, 2);
+    side += `<p class="tren-note">Perubahan terbesar terjadi antara ${esc(snaps[bi - 1].label)} dan ${esc(snaps[bi].label)} (${vals[bi] - vals[bi - 1] > 0 ? '+' : ''}${fmt(vals[bi] - vals[bi - 1])}), terutama pada ${top2.map(([j, d]) => `${j.label} (${d > 0 ? '+' : ''}${fmt(d)})`).join(' dan ')}.${missing.length ? ' Tidak ada penarikan data pada ' + missing.map(b => ['','Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'][b]).join(', ') + '.' : ''}</p>`;
+  } else {
+    side += `<p class="tren-note">Dihitung dari ${fmt(sel.length)} nama instansi yang cocok dengan filter. Instansi yang belum tercatat pada suatu bulan dihitung nol.</p>`;
+  }
+  $('tren-side').innerHTML = side;
+}
+
 function render(){
   const rows = filtered();
   const s = summarize(rows);
   renderHero(s);
   renderInsights(s, rows);
   renderKpis();
+  renderTren();
   renderSub();
   renderComposition(s);
   renderScope();
@@ -980,6 +1086,7 @@ $('export-btn').addEventListener('click', () => {
 });
 
 render();
+let trenRz; addEventListener('resize', () => { clearTimeout(trenRz); trenRz = setTimeout(renderTren, 150); });
 </script>
 </body>
 </html>
