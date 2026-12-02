@@ -88,7 +88,7 @@
 
   /* ---------- panel samping ---------- */
   const SUMBER = {
-    arsiparis:'Jumlah pejabat fungsional arsiparis pada pemerintah provinsi, data BKN November 2026. Kabupaten/kota tidak dihitung.',
+    arsiparis:'Jumlah pejabat fungsional arsiparis pada pemerintah provinsi, data BKN ' + ((window.BKN_REKAP_2026 && window.BKN_REKAP_2026.updated_at) || 'terbaru') + '. Kabupaten/kota tidak dihitung.',
     keterisian:'Ketersediaan arsiparis pemerintah provinsi (BKN) dibagi kebutuhan yang direkomendasikan ANRI untuk pemerintah provinsi.',
     nhp:'Nilai Hasil Pengawasan pemerintah provinsi, Keputusan Kepala ANRI Nomor 342 Tahun 2025.',
     tda:'Nilai Tingkat Digitalisasi Arsip pemerintah provinsi, Keputusan Kepala ANRI Nomor 342 Tahun 2025.',
