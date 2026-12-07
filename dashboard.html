@@ -479,7 +479,7 @@ body::after{
 
 /* -- CONTENT ---------------------------------------------------- */
 .content{
-  flex:1;padding:0 4px 24px;overflow:auto;min-width:0;
+  flex:1;padding:0 4px 24px;overflow:visible;overflow-x:clip;min-width:0; /* bukan wadah gulir, agar panel detail bisa menempel */
 }
 .content p,.content li,.content dd,.content dt{line-height:1.6;}
 
@@ -1719,7 +1719,7 @@ body::after{
 .dt-view button{border:0;background:none;font:500 13px var(--font,Inter),sans-serif;color:var(--dt-ink3);padding:6px 8px;min-height:32px;cursor:pointer;border-bottom:2px solid transparent}
 .dt-view button[aria-pressed="true"]{color:var(--dt-ink);font-weight:600;border-color:var(--dt-ink)}
 .dt-split{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
-.dt-wrap{overflow-x:auto}
+.dt-wrap{min-width:0}
 .dt table{width:100%;border-collapse:collapse;min-width:640px}
 .dt th{white-space:nowrap;font:600 11px var(--font,Inter),sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--dt-ink3);text-align:left;padding:12px 10px 10px 0;border-bottom:1px solid var(--dt-rule)}
 .dt th button{all:unset;cursor:pointer}
@@ -1745,7 +1745,7 @@ body::after{
 .dt tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--dt-blue);padding-left:12px}
 .dt tr.dim td{color:var(--dt-ink3)}
 .dt tr.dim td.n b{font-weight:500}
-.dt-det{border-top:2px solid var(--dt-ink);padding-top:14px;position:sticky;top:96px}
+.dt-det{border-top:2px solid var(--dt-ink);padding-top:14px;position:sticky;top:186px;max-height:calc(100vh - 202px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
 .dt-kick{font:600 11px var(--font,Inter),sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--dt-gold)}
 .dt-det h3{font:400 25px/1.15 'Newsreader',Georgia,serif;letter-spacing:-.01em;margin:8px 0 4px}
 .dt-det .d{font:italic 400 14px 'Newsreader',Georgia,serif;color:var(--dt-ink3)}
@@ -1767,7 +1767,8 @@ body::after{
 .dt-more:hover{background:rgba(17,23,34,.04)}
 .dt-empty{padding:40px 0;text-align:center;font:italic 400 16px 'Newsreader',Georgia,serif;color:var(--dt-ink3)}
 .dt .instansi-grid{margin-top:16px}
-@media(max-width:1100px){.dt-split{grid-template-columns:minmax(0,1fr)}.dt-det{display:none}}
+@media(min-width:1101px){.dt thead th{position:sticky;top:170px;z-index:2;background:var(--bg,#f9f9f7)}}
+@media(max-width:1100px){.dt-split{grid-template-columns:minmax(0,1fr)}.dt-det{display:none}.dt-wrap{overflow-x:auto}}
 @media(max-width:700px){.dt table{min-width:0}.dt th:nth-child(2),.dt td:nth-child(2),.dt th:nth-child(4),.dt td:nth-child(4),.dt th:nth-child(6),.dt td:nth-child(6){display:none}.dt td.n{max-width:none}.dt td.n b{white-space:normal}.dt-kb{min-width:84px}.dt-kb i{display:none}.dt-head h2{font-size:22px}}
 
 /* ---------- Aksesibilitas (audit UI/UX tahap 1) ---------- */
