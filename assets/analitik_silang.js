@@ -5,15 +5,16 @@
  */
 (function(){
   'use strict';
-  const ASSET = 'v=20261207c';
+  const ASSET = 'v=20261207d';
   const AMBANG_P = 50, AMBANG_NHP = 80;
   const KUADRAN = {
-    selaras:  { label:'Selaras',                 sub:'Arsiparis memadai, nilai tinggi',     c:'#11845b' },
-    verif:    { label:'Perlu diverifikasi',      sub:'Nilai tinggi, arsiparis minim',        c:'#b96a00' },
-    bukansdm: { label:'Bukan soal jumlah SDM',   sub:'Arsiparis memadai, nilai rendah',      c:'#3d7fcc' },
-    prioritas:{ label:'Prioritas pembinaan',     sub:'Arsiparis kurang, nilai rendah',       c:'#c43a3a' }
+    selaras:  { label:'Kuadran I',   sub:'SDM memadai, nilai tinggi', c:'#11845b' },
+    verif:    { label:'Kuadran II',  sub:'SDM kurang, nilai tinggi',  c:'#b96a00' },
+    prioritas:{ label:'Kuadran III', sub:'SDM kurang, nilai rendah',  c:'#c43a3a' },
+    bukansdm: { label:'Kuadran IV',  sub:'SDM memadai, nilai rendah', c:'#3d7fcc' }
   };
-  const URUT_K = ['prioritas','verif','bukansdm','selaras'];
+  const URUT_K = ['selaras','verif','prioritas','bukansdm'];
+  const nmK = k => KUADRAN[k].label + ' · ' + KUADRAN[k].sub;
   const LV = ['Belum tersedia arsiparis','Analisis sedang disusun','Rekomendasi sedang diproses','Analisis telah direkomendasikan','Dalam upaya penambahan'];
 
   // Nama di data pengawasan yang tidak cocok otomatis dengan Daftar Tujuan Surat.
@@ -149,7 +150,7 @@
   let ROWS = [], EL = null;
 
   function sebar(rows){
-    const W = 760, H = 430, L = 54, R = 18, T = 18, B = 46;
+    const W = 760, H = 446, L = 54, R = 18, T = 34, B = 46;
     const pts = rows.filter(r => r.q);
     const ymin = Math.min(50, Math.floor(Math.min(...pts.map(r => r.nhp), 100) / 10) * 10);
     const X = p => L + Math.sqrt(Math.min(p, 150) / 150) * (W - L - R);
@@ -157,13 +158,13 @@
     const xt = [0, 10, 25, 50, 100, 150], yt = []; for (let v = ymin; v <= 100; v += 10) yt.push(v);
     const zona = (x1, x2, y1, y2, k) => `<rect x="${x1}" y="${y1}" width="${x2 - x1}" height="${y2 - y1}" fill="${KUADRAN[k].c}" opacity=".06"/>`;
     const xa = X(AMBANG_P), ya = Y(AMBANG_NHP);
-    const tl = (x, y, k, a) => `<text x="${x}" y="${y}" text-anchor="${a}" class="sx-zl" fill="${KUADRAN[k].c}">${KUADRAN[k].label}</text>`;
+    const tl = (x, y, k, a) => `<text x="${x}" y="${y}" text-anchor="${a}" class="sx-zl" fill="${KUADRAN[k].c}">${KUADRAN[k].label.replace('Kuadran ', '')}<tspan class="sx-zs" dx="6">${KUADRAN[k].sub}</tspan></text>`;
     return `<svg class="sx" viewBox="0 0 ${W} ${H}" role="img" aria-label="Grafik sebar keterisian arsiparis terhadap nilai hasil pengawasan">
       ${zona(L, xa, T, ya, 'verif')}${zona(xa, W - R, T, ya, 'selaras')}${zona(L, xa, ya, H - B, 'prioritas')}${zona(xa, W - R, ya, H - B, 'bukansdm')}
       ${yt.map(v => `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" class="sx-g"/><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end" class="sx-t">${v}</text>`).join('')}
       ${xt.map(v => `<line x1="${X(v)}" x2="${X(v)}" y1="${T}" y2="${H - B}" class="sx-g"/><text x="${X(v)}" y="${H - B + 17}" text-anchor="middle" class="sx-t">${v}%${v === 150 ? '+' : ''}</text>`).join('')}
       <line x1="${xa}" x2="${xa}" y1="${T}" y2="${H - B}" class="sx-a"/><line x1="${L}" x2="${W - R}" y1="${ya}" y2="${ya}" class="sx-a"/>
-      ${tl(L + 8, T + 16, 'verif', 'start')}${tl(W - R - 8, T + 16, 'selaras', 'end')}${tl(L + 8, H - B - 8, 'prioritas', 'start')}${tl(W - R - 8, H - B - 8, 'bukansdm', 'end')}
+      ${tl(L + 2, T - 12, 'verif', 'start')}${tl(W - R - 2, T - 12, 'selaras', 'end')}${tl(L + 8, H - B - 8, 'prioritas', 'start')}${tl(W - R - 8, H - B - 8, 'bukansdm', 'end')}
       <text x="${(L + W - R) / 2}" y="${H - 6}" text-anchor="middle" class="sx-at">Keterisian arsiparis (BKN ÷ kebutuhan rekomendasi) →</text>
       <text transform="translate(14 ${(T + H - B) / 2}) rotate(-90)" text-anchor="middle" class="sx-at">NHP 2025 →</text>
       ${pts.map((r, i) => { const on = ST.pilih === r.nama, dim = ST.q !== 'all' && ST.q !== r.q;
@@ -173,17 +174,17 @@
 
   function kalimat(r){
     if (!r.q) return r.keb == null ? 'Belum ada rekomendasi kebutuhan ANRI yang tercatat, sehingga keterisian tidak dapat dihitung.' : 'Nilai pengawasan tidak tersedia.';
-    return { selaras:'Ketersediaan arsiparis dan hasil pengawasan sama-sama baik.',
-      verif:'Nilai pengawasan tinggi walau arsiparisnya jauh di bawah kebutuhan. Perlu dipastikan siapa yang menjalankan pengelolaan arsip dan apakah kebutuhan yang direkomendasikan masih sesuai.',
-      bukansdm:'Arsiparis sudah relatif memadai, tetapi nilai pengawasan rendah. Pembinaan sebaiknya diarahkan ke aspek selain jumlah SDM.',
-      prioritas:'Arsiparis kurang dan nilai pengawasan rendah. Kandidat utama pembinaan dan pemenuhan formasi.' }[r.q] + (r.ada === 0 ? ' Tidak ada arsiparis yang tercatat di data BKN untuk instansi ini.' : '');
+    return { selaras:'Keterisian arsiparis sudah 50% atau lebih dari kebutuhan, dan nilai pengawasan termasuk kategori A ke atas.',
+      verif:'Nilai pengawasan termasuk kategori A ke atas, sedangkan keterisian arsiparis masih di bawah 50% dari kebutuhan.',
+      bukansdm:'Keterisian arsiparis sudah 50% atau lebih dari kebutuhan, tetapi nilai pengawasan masih di bawah kategori A.',
+      prioritas:'Keterisian arsiparis di bawah 50% dari kebutuhan dan nilai pengawasan di bawah kategori A.' }[r.q] + (r.ada === 0 ? ' Data BKN tidak mencatat arsiparis pada instansi ini.' : '');
   }
 
   function detail(){
     const r = ROWS.find(x => x.nama === ST.pilih);
     if (!r) return `<div class="sx-det sx-empty"><p>Klik titik pada grafik atau baris tabel untuk melihat rincian instansi.</p></div>`;
     const k = r.q ? KUADRAN[r.q] : null;
-    return `<div class="sx-det">${k ? `<div class="sx-dq" style="color:${k.c}">${k.label}</div>` : ''}<h3>${esc(r.nama)}</h3><p class="sx-dg">${esc(r.grp)}</p>
+    return `<div class="sx-det">${k ? `<div class="sx-dq" style="color:${k.c}">${k.label} · ${k.sub}</div>` : ''}<h3>${esc(r.nama)}</h3><p class="sx-dg">${esc(r.grp)}</p>
       <dl class="sx-dl"><div><dt>NHP 2025</dt><dd>${r.nhp == null ? '—' : String(r.nhp).replace('.', ',')}${r.kat ? ` <small>${r.kat}</small>` : ''}</dd></div>
       <div><dt>Keterisian</dt><dd>${pct(r.p)}</dd></div><div><dt>Arsiparis BKN</dt><dd>${fmt(r.ada)}</dd></div><div><dt>Kebutuhan</dt><dd>${fmt(r.keb)}${r.tahun ? ` <small>rek. ${r.tahun}</small>` : ''}</dd></div></dl>
       <p class="sx-dk">${kalimat(r)}</p>
@@ -217,22 +218,22 @@
   }
 
   function tabel(rows){
-    const ord = { prioritas:0, verif:1, bukansdm:2, selaras:3 };
+    const ord = { selaras:0, verif:1, prioritas:2, bukansdm:3 };
     const s = rows.filter(r => ST.q === 'all' || r.q === ST.q).slice();
     const by = { q:(a, b) => (ord[a.q] ?? 9) - (ord[b.q] ?? 9) || (a.p ?? 1e9) - (b.p ?? 1e9), nhp:(a, b) => (b.nhp ?? -1) - (a.nhp ?? -1), p:(a, b) => (a.p ?? 1e9) - (b.p ?? 1e9), az:(a, b) => a.nama.localeCompare(b.nama) };
     s.sort(by[ST.urut]);
     const opt = (k, l) => `<button type="button" aria-pressed="${ST.urut === k}" data-sxu="${k}">${l}</button>`;
-    return `<section class="table-panel sx-tp"><div class="table-head"><div><h2>Data lengkap ${ST.q === 'all' ? '' : '· ' + KUADRAN[ST.q].label}</h2><p>${s.length} baris. Ambang: keterisian ${AMBANG_P}% dan NHP ${AMBANG_NHP} (kategori A).</p></div>
+    return `<section class="table-panel sx-tp"><div class="table-head"><div><h2>Data lengkap ${ST.q === 'all' ? '' : '· ' + nmK(ST.q)}</h2><p>${s.length} baris. Ambang: keterisian ${AMBANG_P}% dan NHP ${AMBANG_NHP} (kategori A).</p></div>
       <div class="sx-tools"><div class="sort-seg" role="group" aria-label="Urutkan">${opt('q', 'Kuadran')}${opt('nhp', 'NHP')}${opt('p', 'Keterisian')}${opt('az', 'A–Z')}</div><button type="button" class="sx-dl-btn" data-sx-unduh>Unduh CSV</button></div></div>
       <div class="table-wrap"><table class="sx-tb"><thead><tr><th>Instansi</th><th>Kuadran</th><th class="n">NHP</th><th class="n">Arsiparis</th><th class="n">Kebutuhan</th><th class="n">Keterisian</th><th class="n">LAKE</th></tr></thead><tbody>
-      ${s.map(r => `<tr data-sx="${esc(r.nama)}" class="${ST.pilih === r.nama ? 'on' : ''}"><td><b>${esc(r.nama)}</b><small>${esc(r.grp)}</small></td><td>${r.q ? `<span class="sx-tag" style="--c:${KUADRAN[r.q].c}">${KUADRAN[r.q].label}</span>` : '<span class="sx-na">—</span>'}</td><td class="n">${r.nhp == null ? '—' : String(r.nhp).replace('.', ',')}</td><td class="n">${fmt(r.ada)}</td><td class="n">${fmt(r.keb)}</td><td class="n">${pct(r.p)}</td><td class="n">${r.avail == null ? '—' : r.avail}${r.cek.length ? ' <span class="sx-warn" title="Perlu klarifikasi">!</span>' : ''}</td></tr>`).join('')}
+      ${s.map(r => `<tr data-sx="${esc(r.nama)}" class="${ST.pilih === r.nama ? 'on' : ''}"><td><b>${esc(r.nama)}</b><small>${esc(r.grp)}</small></td><td>${r.q ? `<span class="sx-tag" style="--c:${KUADRAN[r.q].c}" title="${KUADRAN[r.q].sub}">${KUADRAN[r.q].label.replace('Kuadran ','')}</span>` : '<span class="sx-na">—</span>'}</td><td class="n">${r.nhp == null ? '—' : String(r.nhp).replace('.', ',')}</td><td class="n">${fmt(r.ada)}</td><td class="n">${fmt(r.keb)}</td><td class="n">${pct(r.p)}</td><td class="n">${r.avail == null ? '—' : r.avail}${r.cek.length ? ' <span class="sx-warn" title="Perlu klarifikasi">!</span>' : ''}</td></tr>`).join('')}
       </tbody></table></div></section>`;
   }
 
   function unduh(){
     const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
     const head = ['Instansi','Kelompok','Kuadran','NHP 2025','Kategori NHP','Arsiparis BKN','Kebutuhan rekomendasi','Tahun rekomendasi','Keterisian (%)','LAKE ketersediaan (level)','Catatan verifikasi'];
-    const body = ROWS.map(r => [r.nama, r.grp, r.q ? KUADRAN[r.q].label : '', r.nhp, r.kat, r.ada, r.keb, r.tahun, r.p == null ? '' : r.p.toFixed(1), r.avail, r.cek.map(c => c.t).join(' | ')].map(q).join(';'));
+    const body = ROWS.map(r => [r.nama, r.grp, r.q ? nmK(r.q) : '', r.nhp, r.kat, r.ada, r.keb, r.tahun, r.p == null ? '' : r.p.toFixed(1), r.avail, r.cek.map(c => c.t).join(' | ')].map(q).join(';'));
     const blob = new Blob(['﻿' + [head.map(q).join(';'), ...body].join('\r\n')], { type:'text/csv;charset=utf-8' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `pengawasan_x_sdm_${ST.scope === 'prov' ? 'provinsi' : 'pusat'}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   }
@@ -241,7 +242,7 @@
     if (!EL) return;
     const per = ((window.BKN_REKAP_2026 || {}).source || '').match(/(Januari|Februari|Maret|April|Mei|Juni|Juli|Agustus|September|Oktober|November|Desember)\s+\d{4}/);
     EL.innerHTML = `${galat ? `<p class="sx-err">${esc(galat)}</p>` : ''}
-      <section class="panel-x sx-main"><div class="px-head"><div><h2>Apakah arsiparis yang cukup sejalan dengan hasil pengawasan?</h2>
+      <section class="panel-x sx-main"><div class="px-head"><div><h2>Keterisian arsiparis dan nilai hasil pengawasan</h2>
         <p>Setiap titik satu ${ST.scope === 'prov' ? 'pemerintah provinsi' : 'kementerian/lembaga'}. Sumbu mendatar keterisian arsiparis (data BKN${per ? ' ' + per[0] : ''} dibanding kebutuhan yang direkomendasikan ANRI), sumbu tegak Nilai Hasil Pengawasan 2025.</p></div></div>
         ${ringkas(ROWS)}
         <div class="sx-grid"><div class="sx-plot">${sebar(ROWS)}</div>${detail()}</div></section>
