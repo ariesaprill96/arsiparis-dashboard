@@ -6,7 +6,7 @@
 <link rel="shortcut icon" href="./favicon.png?v=2" type="image/png">
 <link rel="icon" type="image/png" href="./favicon.png?v=2">
 <link rel="apple-touch-icon" href="./favicon.png?v=2">
-<title>Arsiparis RI - Rekomendasi Kebutuhan</title>
+<title>ekatra · Dashboard Jabatan Fungsional Arsiparis</title>
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
 
@@ -158,6 +158,13 @@ body::after{
   letter-spacing:.005em;
 }
 .header-tabs a.is-hidden{display:none!important;}
+.brand-mark.ek{width:40px;height:40px;border-radius:12px;box-shadow:none;background:transparent}
+.brand-name.ek{font-size:21px!important;font-weight:650;letter-spacing:-.045em;line-height:1.05}
+/* UI tahap 2: target sentuh minimal 40px pada layar sentuh */
+@media (pointer:coarse){
+  .btn-pill,.header-tabs a,.filter-btn,.dt-view button,.tabs button,select,input[type=text],input[type=search],input[type=date],.imp-hapus{min-height:40px}
+  .header-tabs a{display:inline-flex;align-items:center}
+}
 .header-tabs a:hover{color:var(--text-2);background:rgba(255,255,255,.64);}
 .header-tabs a.active{
   color:var(--text);
@@ -909,7 +916,27 @@ body::after{
 .imp-ring b{font-size:22px;font-weight:700;letter-spacing:-.02em}
 .imp-naik{color:#1f7a4d}.imp-turun{color:#b23a2e}
 #imp-hasil{display:flex;flex-direction:column;gap:8px}
-.imp-pesan{font-size:12.5px;min-height:0}.imp-pesan.err{color:var(--red)}.imp-pesan.ok{color:#1f7a4d;font-weight:600}.imp-pesan.warn{color:#7a3e1b}
+.imp-pesan{font-size:12.5px;min-height:0}
+.imp-box [hidden]{display:none!important}
+.imp-tabs{display:flex;gap:4px;margin-top:14px;border-bottom:1px solid var(--border);margin-bottom:-17px}
+.imp-tabs button{border:0;background:none;font:600 13px var(--font);color:var(--text-3);padding:8px 10px 10px;min-height:40px;border-bottom:2px solid transparent;cursor:pointer}
+.imp-tabs button[aria-selected=true]{color:var(--text);border-color:var(--blue)}
+.imp-sub{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3);margin-top:6px}
+.imp-ok{font-size:12.5px;color:#1f7a4d;margin:0}
+.imp-pad{display:flex;flex-direction:column;border-top:1px solid var(--border)}
+.imp-pad-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) 150px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)}
+.imp-pad-nm{font-size:13px;font-weight:600;min-width:0}.imp-pad-nm small{display:block;font-weight:400;color:var(--text-3);font-size:11.5px}
+.imp-pad-row input,.imp-pad-row select{width:100%;min-width:0;box-sizing:border-box;background:var(--bg);border:1px solid var(--border-med);border-radius:var(--radius-xs);padding:8px;font:13px var(--font);color:var(--text);min-height:38px}
+.imp-tab{display:flex;flex-direction:column;border-top:1px solid var(--border)}
+.imp-tr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--border);font-size:13px}
+.imp-tr small{display:block;color:var(--text-3);font-size:11.5px;margin-top:2px}
+.imp-num{text-align:right;font-weight:700}
+.imp-badge{font-size:10.5px;font-weight:700;color:#1f7a4d;background:rgba(31,122,77,.1);padding:2px 6px;border-radius:99px;vertical-align:1px}
+.imp-hapus{border:1px solid var(--border-med);background:transparent;border-radius:var(--radius-xs);padding:0 12px;min-height:36px;font:600 12px var(--font);color:var(--text-3);cursor:pointer}
+.imp-hapus:hover,.imp-hapus.yakin{color:#b23a2e;border-color:#b23a2e}
+.imp-log{display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:var(--text-2)}
+.imp-log span{color:var(--text-3);margin-right:8px}
+@media(max-width:560px){.imp-pad-row{grid-template-columns:1fr}}.imp-pesan.err{color:var(--red)}.imp-pesan.ok{color:#1f7a4d;font-weight:600}.imp-pesan.warn{color:#7a3e1b}
 .imp-box input[type=file]{padding:8px}
 #imp-simpan:disabled{opacity:.45;cursor:not-allowed}
 @media(max-width:560px){.imp-grid{grid-template-columns:1fr}}
@@ -1575,7 +1602,11 @@ body::after{
   .header-brand{min-width:0;}
   .brand-name{font-size:14px;line-height:1.25;}
   .brand-sub{font-size:11px;line-height:1.35;}
-  .header-tabs{width:100%;max-width:100%;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;}
+  .header-tabs{width:100%;max-width:100%;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;scroll-snap-type:x proximity;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent);}
+  .header-tabs.di-ujung{-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%);mask-image:linear-gradient(90deg,transparent,#000 18%);}
+  .header-tabs.pas{-webkit-mask-image:none;mask-image:none;}
+  .header-tabs a{scroll-snap-align:start;}
+  .brand-name.ek{font-size:19px;}
   .header-tabs::-webkit-scrollbar{display:none;}
   .header-tabs a{flex:0 0 auto;padding:9px 12px;font-size:12px;}
   .header-right{width:100%;justify-content:space-between;gap:8px;}
@@ -1758,11 +1789,11 @@ body::after{
 
 <!-- HEADER -->
 <header class="header">
-  <a class="header-brand" href="./" title="Kembali ke Beranda" style="text-decoration:none;color:inherit">
-    <div class="brand-mark"><img src="assets-anri-logo.png" alt="Logo ANRI"></div>
+  <a class="header-brand" href="./" title="Kembali ke Beranda" aria-label="ekatra, kembali ke Beranda" style="text-decoration:none;color:inherit">
+    <div class="brand-mark ek"><svg viewBox="0 0 104 104" aria-hidden="true" width="30" height="30"><g fill="none" stroke="#0B5D96" stroke-opacity=".3" stroke-width="3"><path d="M14 16 L66 52"/><path d="M10 52 L66 52"/><path d="M14 88 L66 52"/><path d="M38 6 L66 52"/><path d="M38 98 L66 52"/></g><circle cx="14" cy="16" r="7" fill="#5596CF"/><circle cx="10" cy="52" r="7" fill="#9A7B45"/><circle cx="14" cy="88" r="7" fill="#1F7A4D"/><circle cx="38" cy="6" r="6" fill="#D0763A"/><circle cx="38" cy="98" r="6" fill="#B23A2E"/><circle cx="72" cy="52" r="26" fill="#0B5D96"/></svg></div>
     <div>
-      <div class="brand-name">Direktorat SDM Kearsipan dan Sertifikasi</div>
-      <div class="brand-sub">Database Jabatan Fungsional Arsiparis</div>
+      <div class="brand-name ek">ekatra</div>
+      <div class="brand-sub">Dit. SDM Kearsipan dan Sertifikasi · ANRI</div>
     </div>
   </a>
   <nav class="header-tabs" id="header-tabs">
@@ -1782,7 +1813,7 @@ body::after{
   <div class="header-right">
     <span class="admin-pill" id="admin-pill">Admin</span>
     <button class="btn-pill btn-pill-blue" id="btn-add" onclick="openForm(null)">+ Tambah</button>
-    <button class="btn-pill btn-pill-ghost" id="btn-impor" style="display:none" onclick="openImporBKN()">Impor BKN</button>
+    <button class="btn-pill btn-pill-ghost" id="btn-impor" style="display:none" onclick="openImporBKN()">Kelola BKN</button>
     <button class="btn-pill btn-pill-ghost" id="btn-logout" onclick="doLogout()">Logout</button>
     <button class="btn-pill btn-pill-login" id="btn-login-open" onclick="openLoginModal()">Login Admin</button>
   </div>
@@ -2441,7 +2472,7 @@ Kegiatan ini mengacu pada Undang-Undang Nomor 43 Tahun 2009, Peraturan Pemerinta
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="config.js"></script>
 <script src="./assets/data_bkn_rekap_2026.js?v=20261202"></script>
-<script src="./assets/bkn_live.js?v=20261207"></script>
+<script src="./assets/bkn_live.js?v=20261207b"></script>
 <script src="./assets/keterisian.js?v=20261117"></script>
 <script src="./assets/peta_terpadu.js?v=20261202"></script>
 <script src="./assets/progres_usulan_jfa_2026.js?v=20260709"></script>
@@ -2451,6 +2482,9 @@ Kegiatan ini mengacu pada Undang-Undang Nomor 43 Tahun 2009, Peraturan Pemerinta
 const ASSET_VER = '20261207';
 const TAB_SRCS = { rekomendasiJfa:'kalkulator-jfa.html?v='+ASSET_VER, bkn:'Data_BKN_rekap.html?v='+ASSET_VER, pengawasanSdm:'pengawasan_sdm_kearsipan.html?v='+ASSET_VER, sertifikasi:'sertifikasi.html?v='+ASSET_VER, standarKompetensi:'standar_kompetensi_teknis.html?v='+ASSET_VER };
 const iframeLoaded = { rekomendasiJfa:false, bkn:false, pengawasanSdm:false, sertifikasi:false, standarKompetensi:false };
+(function(){ const t=document.getElementById('header-tabs'); if(!t) return;
+  const cek=()=>{ const max=t.scrollWidth-t.clientWidth; t.classList.toggle('pas',max<4); t.classList.toggle('di-ujung',max>=4&&t.scrollLeft>=max-4); };
+  t.addEventListener('scroll',cek,{passive:true}); addEventListener('resize',cek); setTimeout(cek,0); window.__cekTabs=cek; })();
 function switchTab(tabId, el) {
   document.querySelectorAll('.header-tabs a').forEach(a=>{
     a.classList.remove('active');
@@ -2458,7 +2492,7 @@ function switchTab(tabId, el) {
   });
   el.classList.add('active');
   el.setAttribute('aria-current','page');
-  el.scrollIntoView({block:'nearest', inline:'center'});
+  el.scrollIntoView({block:'nearest', inline:'center'}); setTimeout(()=>window.__cekTabs&&window.__cekTabs(),350);
   document.getElementById('panel-rekap').style.display = tabId==='rekap'?'':'none';
   document.getElementById('panel-rekomendasi-jfa').style.display = tabId==='rekomendasi-jfa'?'':'none';
   document.getElementById('panel-bkn').style.display = tabId==='bkn'?'':'none';
@@ -4049,7 +4083,7 @@ init();
 /* Elemen ber-role tombol dapat diaktifkan dengan Enter atau Spasi */
 document.addEventListener('keydown',e=>{const t=e.target;if((e.key==='Enter'||e.key===' ')&&t&&t.getAttribute&&t.getAttribute('role')==='button'&&t.tagName!=='BUTTON'){e.preventDefault();t.click();}});
 </script>
-<script src="./assets/impor_bkn.js?v=20261207"></script>
+<script src="./assets/impor_bkn.js?v=20261207b"></script>
 </body>
 </html>
 
