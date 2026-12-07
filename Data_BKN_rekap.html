@@ -359,6 +359,50 @@ footer{margin:64px 0 40px;padding-top:20px;border-top:1px solid var(--line);font
 }
 
 @media (max-width:520px){ #scope-switch{display:flex;flex-wrap:wrap;width:100%} #scope-switch button{flex:1 1 auto} }
+/* Analisis: pergerakan & kesesuaian jenjang */
+.ab-card{padding:24px 26px}
+.ab-muted{color:var(--ink-3);font-size:13px}.ab-err{color:#b23a2e;font-size:13px}
+.ab-card .up{color:#11845b}.ab-card .dn{color:#b23a2e}
+.ab-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:22px}
+.ab-strip button{position:relative;text-align:left;border:1px solid var(--line-strong);background:var(--surface);border-radius:10px;padding:9px 11px 10px;display:grid;gap:5px;color:var(--ink);min-height:44px}
+.ab-strip button:hover{background:var(--surface-2)}.ab-strip button[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.ab-strip .ab-sl{font-size:11.5px;font-weight:600;color:var(--ink-2)}.ab-strip b{font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
+.ab-sb{height:4px;background:var(--surface-2);border-radius:2px;overflow:hidden}.ab-sb i{display:block;height:100%;background:currentColor}.ab-sb i.up{background:#11845b}.ab-sb i.dn{background:#b23a2e}
+.ab-strip button.fl{border-color:#b96a00}.ab-strip em{position:absolute;top:8px;right:9px;font-style:normal;font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#b96a00}
+.ab-gap{font-size:11px;font-weight:600;color:var(--ink-3);background:var(--surface-2);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.ab-lead p{font-size:15.5px;line-height:1.6;max-width:78ch}.ab-lead p+p{margin-top:8px}.ab-lead .ab-muted{font-size:12.5px}
+.ab-warn{background:#fff7e8;color:#6b4300;border-radius:10px;padding:10px 14px;font-size:13.5px!important}
+.ab-kontrib{font-size:13.5px!important;color:var(--ink-2)}
+.ab-cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:22px}
+.ab-cols h3,.ab-kh h3{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2);margin:0 0 8px}
+.ab-list{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.ab-list li{display:flex;justify-content:space-between;gap:14px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line)}
+.ab-n{font-size:13.5px;font-weight:500}.ab-n small{display:block;font-size:11.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.ab-list b{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ab-flag{font-style:normal;font-size:9.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#b96a00;border:1px solid #e6c48a;border-radius:4px;padding:0 4px;margin-left:4px;vertical-align:1px}
+.ab-bh{display:grid;gap:6px;margin-top:16px}.ab-bh summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--accent)}.ab-bh p{font-size:12.5px;color:var(--ink-2);margin:6px 0 0;line-height:1.6}
+.ab-foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.ab-jt{margin:20px 0 26px;border-top:2px solid var(--ink)}
+.ab-jr{display:grid;grid-template-columns:120px minmax(0,1fr) 84px 84px 84px;gap:14px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.ab-jh{font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3)}
+.ab-jr .n{text-align:right;font-variant-numeric:tabular-nums}.ab-jr b{font-weight:600}
+.ab-jb{display:grid;gap:3px}.ab-jb i{display:block;height:7px;border-radius:2px;min-width:2px}
+i.a{background:var(--accent)}i.k{background:#d9dde3}
+.ab-leg{display:flex;gap:18px;font-size:12px;color:var(--ink-3);padding-top:10px}.ab-leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.ab-kh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:12px}.ab-kh h3{font-size:17px;letter-spacing:-.01em;text-transform:none;color:var(--ink);font-weight:600}.ab-kh p{max-width:72ch;margin:4px 0 0}
+.ab-seg{display:inline-flex;background:var(--surface-2);border-radius:10px;padding:3px;gap:2px}
+.ab-seg button{border:0;background:none;padding:7px 12px;border-radius:8px;font-size:12.5px;font-weight:500;color:var(--ink-2);min-height:36px}.ab-seg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.ab-tw{overflow-x:auto}
+.ab-kt{width:100%;border-collapse:collapse;font-size:13px}
+.ab-kt th{text-align:left;font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-3);padding:9px 10px;border-bottom:2px solid var(--ink)}
+.ab-kt td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}.ab-kt td small{display:block;font-size:11.5px;color:var(--ink-3)}
+.ab-kt .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.ab-kt tbody tr[data-kb]{cursor:pointer}.ab-kt tbody tr[data-kb]:hover,.ab-kt tr.on{background:var(--surface-2)}
+.ab-sel{display:inline-block;width:56px;height:6px;background:var(--surface-2);border-radius:3px;margin-right:8px;vertical-align:1px;overflow:hidden}.ab-sel i{display:block;height:100%;background:#b96a00}
+.ab-kd td{background:var(--surface-2);padding:8px 10px 14px}
+.ab-kj{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}.ab-kj span{display:block;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3)}
+.ab-kj b{font-size:15px;font-weight:600}.ab-kj b small{display:inline;font-size:11.5px;color:var(--ink-3);font-weight:500}.ab-kj i{display:block;font-style:normal;font-size:12px;font-weight:600}
+@media (max-width:760px){.ab-card{padding:18px}.ab-cols{grid-template-columns:1fr;gap:18px}.ab-jr{grid-template-columns:92px minmax(0,1fr) 62px;gap:10px}.ab-jr>:nth-child(3),.ab-jr>:nth-child(4){display:none}
+.ab-kj{grid-template-columns:repeat(2,1fr)}.ab-kt th,.ab-kt td{display:table-cell!important}.ab-kt th:nth-child(4),.ab-kt td:nth-child(4),.ab-kt th:nth-child(5),.ab-kt td:nth-child(5){display:none!important}.ab-kt .ab-sel{display:none}.ab-kt{table-layout:fixed}.ab-kt th,.ab-kt td{padding:9px 6px}.ab-kt th{white-space:normal;font-size:9.5px}.ab-kt th:first-child{width:52%}.ab-kd td{padding:8px 6px 12px}.ab-lead p{font-size:14.5px}}
 </style>
 </head>
 <body>
@@ -430,6 +474,15 @@ footer{margin:64px 0 40px;padding-top:20px;border-top:1px solid var(--line);font
         <aside class="tren-side" id="tren-side" aria-live="polite"></aside>
       </div>
     </section>
+    <section class="block" aria-labelledby="h-gerak">
+      <div class="block-head">
+        <div>
+          <h2 id="h-gerak">Pergerakan per instansi</h2>
+          <p>Instansi yang bertambah atau berkurang paling banyak di antara dua penarikan data. Periode dengan perubahan jauh di atas biasanya diberi tanda. Bagian ini mencakup seluruh instansi dan tidak mengikuti filter.</p>
+        </div>
+      </div>
+      <div class="card ab-card" id="ab-gerak"></div>
+    </section>
     <section class="block" aria-labelledby="h-peta">
       <div class="block-head">
         <div>
@@ -469,6 +522,16 @@ footer{margin:64px 0 40px;padding-top:20px;border-top:1px solid var(--line);font
         </div>
         <div class="card scope" id="scope"></div>
       </div>
+    </section>
+
+    <section class="block" aria-labelledby="h-sesuai">
+      <div class="block-head">
+        <div>
+          <h2 id="h-sesuai">Kesesuaian jenjang dengan kebutuhan</h2>
+          <p>Bukan hanya jumlah: apakah arsiparis yang ada berada di jenjang yang dibutuhkan menurut rekomendasi ANRI.</p>
+        </div>
+      </div>
+      <div class="card ab-card" id="ab-sesuai"></div>
     </section>
 
     <section class="block" aria-labelledby="h-ranking">
@@ -523,6 +586,7 @@ footer{margin:64px 0 40px;padding-top:20px;border-top:1px solid var(--line);font
 <script src="./assets/data_bkn_tren_2026.js?v=20261202"></script>
 <script src="./assets/bkn_live.js?v=20261207b"></script>
 <script src="./assets/referensi_kluster_instansi.js?v=20261021"></script>
+<script src="./assets/analitik_bkn.js?v=20261207c" defer></script>
 <script src="./assets/peta_indonesia.js?v=20261021"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
