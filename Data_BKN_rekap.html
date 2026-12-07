@@ -372,6 +372,7 @@ footer{margin:64px 0 40px;padding-top:20px;border-top:1px solid var(--line);font
 .ab-gap{font-size:11px;font-weight:600;color:var(--ink-3);background:var(--surface-2);border-radius:999px;padding:2px 8px;white-space:nowrap}
 .ab-lead p{font-size:15.5px;line-height:1.6;max-width:78ch}.ab-lead p+p{margin-top:8px}.ab-lead .ab-muted{font-size:12.5px}
 .ab-warn{background:#fff7e8;color:#6b4300;border-radius:10px;padding:10px 14px;font-size:13.5px!important}
+.ab-ket{background:var(--accent-soft);color:#0b3f66;border-radius:10px;padding:10px 14px;font-size:13.5px!important}
 .ab-kontrib{font-size:13.5px!important;color:var(--ink-2)}
 .ab-cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:22px}
 .ab-cols h3,.ab-kh h3{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-2);margin:0 0 8px}
@@ -478,7 +479,7 @@ i.a{background:var(--accent)}i.k{background:#d9dde3}
       <div class="block-head">
         <div>
           <h2 id="h-gerak">Pergerakan per instansi</h2>
-          <p>Instansi yang bertambah atau berkurang paling banyak di antara dua penarikan data. Periode dengan perubahan jauh di atas biasanya diberi tanda. Bagian ini mencakup seluruh instansi dan tidak mengikuti filter.</p>
+          <p>Instansi yang bertambah atau berkurang paling banyak di antara dua penarikan data. Perubahan yang sebabnya sudah diketahui diberi keterangan. Bagian ini mencakup seluruh instansi dan tidak mengikuti filter.</p>
         </div>
       </div>
       <div class="card ab-card" id="ab-gerak"></div>
@@ -583,10 +584,10 @@ i.a{background:var(--accent)}i.k{background:#d9dde3}
 </main>
 
 <script src="./assets/data_bkn_rekap_2026.js?v=20261202"></script>
-<script src="./assets/data_bkn_tren_2026.js?v=20261202"></script>
+<script src="./assets/data_bkn_tren_2026.js?v=20261207"></script>
 <script src="./assets/bkn_live.js?v=20261207b"></script>
 <script src="./assets/referensi_kluster_instansi.js?v=20261021"></script>
-<script src="./assets/analitik_bkn.js?v=20261207c" defer></script>
+<script src="./assets/analitik_bkn.js?v=20261207d" defer></script>
 <script src="./assets/peta_indonesia.js?v=20261021"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
@@ -898,7 +899,7 @@ function renderTren(){
     let bi = 1; for (let i = 2; i < nS; i++) if (Math.abs(vals[i] - vals[i - 1]) > Math.abs(vals[bi] - vals[bi - 1])) bi = i;
     const ja = snaps[bi].jenjang, jb = snaps[bi - 1].jenjang;
     const top2 = JENJANG.map(j => [j, ja[j.key] - jb[j.key]]).sort((p, q) => Math.abs(q[1]) - Math.abs(p[1])).slice(0, 2);
-    side += `<p class="tren-note">Perubahan terbesar terjadi antara ${esc(snaps[bi - 1].label)} dan ${esc(snaps[bi].label)} (${vals[bi] - vals[bi - 1] > 0 ? '+' : ''}${fmt(vals[bi] - vals[bi - 1])}), terutama pada ${top2.map(([j, d]) => `${j.label} (${d > 0 ? '+' : ''}${fmt(d)})`).join(' dan ')}.${missing.length ? ' Tidak ada penarikan data pada ' + missing.map(b => ['','Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'][mo(b)] + (th(b) !== 2026 ? ' ' + th(b) : '')).join(', ') + '.' : ''}</p>`;
+    side += `<p class="tren-note">Perubahan terbesar terjadi antara ${esc(snaps[bi - 1].label)} dan ${esc(snaps[bi].label)} (${vals[bi] - vals[bi - 1] > 0 ? '+' : ''}${fmt(vals[bi] - vals[bi - 1])}), terutama pada ${top2.map(([j, d]) => `${j.label} (${d > 0 ? '+' : ''}${fmt(d)})`).join(' dan ')}${snaps[bi].key === 'agustus-2026' ? ', karena sinkronisasi data PPPK' : ''}.${missing.length ? ' Tidak ada penarikan data pada ' + missing.map(b => ['','Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'][mo(b)] + (th(b) !== 2026 ? ' ' + th(b) : '')).join(', ') + '.' : ''}</p>`;
   } else {
     side += `<p class="tren-note">Dihitung dari ${fmt(sel.length)} nama instansi yang cocok dengan filter. Instansi yang belum tercatat pada suatu bulan dihitung nol.</p>`;
   }
