@@ -898,6 +898,21 @@ body::after{
 .btn-login-submit:hover{background:#005ec4;}
 .btn-login-cancel{width:100%;padding:10px;background:transparent;border:1px solid var(--border-med);color:var(--text-4);border-radius:var(--radius-sm);font-family:var(--font);font-size:12px;font-weight:500;cursor:pointer;transition:all .15s;}
 .btn-login-cancel:hover{color:var(--text);}
+.imp-box{max-width:600px;max-height:calc(100vh - 40px);overflow-y:auto}
+.imp-grid{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1fr);gap:10px}
+.imp-grid .login-field{min-width:0}.imp-grid input{width:100%;min-width:0;box-sizing:border-box}
+.imp-ket{font-size:12.5px;color:var(--text-3);line-height:1.5;margin:0}
+.imp-warn{font-size:12.5px;line-height:1.5;margin:0;padding:8px 10px;border-radius:var(--radius-xs);background:rgba(169,89,42,.09);color:#7a3e1b}
+.imp-ring{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:8px}
+.imp-ring div{padding:10px 0 10px 12px;border-left:1px solid var(--border)}.imp-ring div:first-child{border-left:0;padding-left:0}
+.imp-ring span{display:block;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--text-3)}
+.imp-ring b{font-size:22px;font-weight:700;letter-spacing:-.02em}
+.imp-naik{color:#1f7a4d}.imp-turun{color:#b23a2e}
+#imp-hasil{display:flex;flex-direction:column;gap:8px}
+.imp-pesan{font-size:12.5px;min-height:0}.imp-pesan.err{color:var(--red)}.imp-pesan.ok{color:#1f7a4d;font-weight:600}.imp-pesan.warn{color:#7a3e1b}
+.imp-box input[type=file]{padding:8px}
+#imp-simpan:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:560px){.imp-grid{grid-template-columns:1fr}}
 
 /* -- TOAST ----------------------------------------------------- */
 .toast{position:fixed;bottom:24px;right:24px;z-index:999;background:var(--text);border-radius:var(--radius-sm);padding:12px 18px;font-family:var(--font);font-size:12px;font-weight:600;color:#fff;transform:translateY(20px) scale(.96);opacity:0;transition:all .3s cubic-bezier(.34,1.56,.64,1);pointer-events:none;box-shadow:var(--shadow-lg);max-width:300px;}
@@ -1767,6 +1782,7 @@ body::after{
   <div class="header-right">
     <span class="admin-pill" id="admin-pill">Admin</span>
     <button class="btn-pill btn-pill-blue" id="btn-add" onclick="openForm(null)">+ Tambah</button>
+    <button class="btn-pill btn-pill-ghost" id="btn-impor" style="display:none" onclick="openImporBKN()">Impor BKN</button>
     <button class="btn-pill btn-pill-ghost" id="btn-logout" onclick="doLogout()">Logout</button>
     <button class="btn-pill btn-pill-login" id="btn-login-open" onclick="openLoginModal()">Login Admin</button>
   </div>
@@ -2423,15 +2439,16 @@ Kegiatan ini mengacu pada Undang-Undang Nomor 43 Tahun 2009, Peraturan Pemerinta
 <div class="toast" id="toast"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="config.js"></script>
 <script src="./assets/data_bkn_rekap_2026.js?v=20261202"></script>
+<script src="./assets/bkn_live.js?v=20261207"></script>
 <script src="./assets/keterisian.js?v=20261117"></script>
 <script src="./assets/peta_terpadu.js?v=20261202"></script>
 <script src="./assets/progres_usulan_jfa_2026.js?v=20260709"></script>
-<script src="config.js"></script>
 <script>
 // -- TAB SWITCHING ---------------------------------------------
 // Naikkan ASSET_VER setiap kali halaman di dalam tab diperbarui, agar browser tidak memakai versi lama dari cache.
-const ASSET_VER = '20261202';
+const ASSET_VER = '20261207';
 const TAB_SRCS = { rekomendasiJfa:'kalkulator-jfa.html?v='+ASSET_VER, bkn:'Data_BKN_rekap.html?v='+ASSET_VER, pengawasanSdm:'pengawasan_sdm_kearsipan.html?v='+ASSET_VER, sertifikasi:'sertifikasi.html?v='+ASSET_VER, standarKompetensi:'standar_kompetensi_teknis.html?v='+ASSET_VER };
 const iframeLoaded = { rekomendasiJfa:false, bkn:false, pengawasanSdm:false, sertifikasi:false, standarKompetensi:false };
 function switchTab(tabId, el) {
@@ -2588,11 +2605,13 @@ function updateAdminUI() {
   if (IS_ADMIN) {
     document.getElementById('admin-pill').style.display = 'inline-flex';
     document.getElementById('btn-add').style.display = 'inline-block';
+    document.getElementById('btn-impor').style.display = 'inline-block';
     document.getElementById('btn-logout').style.display = 'inline-block';
     document.getElementById('btn-login-open').style.display = 'none';
   } else {
     document.getElementById('admin-pill').style.display = 'none';
     document.getElementById('btn-add').style.display = 'none';
+    document.getElementById('btn-impor').style.display = 'none';
     document.getElementById('btn-logout').style.display = 'none';
     document.getElementById('btn-login-open').style.display = 'inline-flex';
   }
@@ -4030,6 +4049,7 @@ init();
 /* Elemen ber-role tombol dapat diaktifkan dengan Enter atau Spasi */
 document.addEventListener('keydown',e=>{const t=e.target;if((e.key==='Enter'||e.key===' ')&&t&&t.getAttribute&&t.getAttribute('role')==='button'&&t.tagName!=='BUTTON'){e.preventDefault();t.click();}});
 </script>
+<script src="./assets/impor_bkn.js?v=20261207"></script>
 </body>
 </html>
 
