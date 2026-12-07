@@ -23,6 +23,42 @@
     } catch (e) { /* pakai file statis */ }
     return null;
   }
+  function ambil(path) {
+    try {
+      if (navigator.onLine === false) return null;
+      var x = new XMLHttpRequest();
+      x.open('GET', URL + '/rest/v1/' + path, false);
+      x.setRequestHeader('apikey', KEY);
+      x.setRequestHeader('Authorization', 'Bearer ' + KEY);
+      x.send();
+      if (x.status >= 200 && x.status < 300) return JSON.parse(x.responseText);
+    } catch (e) { /* abaikan */ }
+    return null;
+  }
+
+  /* Padanan nama yang diatur admin (tabel bkn_padanan) digabung ke KLUSTER_REF,
+     baik KLUSTER_REF sudah dimuat maupun dimuat belakangan. */
+  var PAD = ambil('bkn_padanan?select=nama_bkn,nama_ref,kluster,catatan') || [];
+  window.BKN_PADANAN_DB = PAD;
+  function terapkanPadanan(REF) {
+    if (!REF || !PAD.length) return REF;
+    REF.padanan_bkn = REF.padanan_bkn || {}; REF.luar_daftar = REF.luar_daftar || {};
+    PAD.forEach(function (p) {
+      if (p.nama_ref) { REF.padanan_bkn[p.nama_bkn] = p.nama_ref; delete REF.luar_daftar[p.nama_bkn]; }
+      else if (p.kluster) { REF.luar_daftar[p.nama_bkn] = { k: p.kluster, catatan: p.catatan || 'Diatur admin' }; delete REF.padanan_bkn[p.nama_bkn]; }
+    });
+    return REF;
+  }
+  window.terapkanPadananBKN = terapkanPadanan;
+  if (window.KLUSTER_REF) terapkanPadanan(window.KLUSTER_REF);
+  else {
+    var _ref;
+    try {
+      Object.defineProperty(window, 'KLUSTER_REF', { configurable: true, enumerable: true,
+        get: function () { return _ref; }, set: function (v) { _ref = terapkanPadanan(v); } });
+    } catch (e) { /* abaikan */ }
+  }
+
   function tgl(d) { var p = String(d || '').split('-'); return p.length === 3 ? { y:+p[0], m:+p[1], d:+p[2] } : null; }
 
   var rek = rpc('bkn_rekap_json');
@@ -51,6 +87,13 @@
   var T = window.BKN_TREN_2026;
   var db = T ? rpc('bkn_tren_json') : null;
   if (T && Array.isArray(db) && db.length) {
+    // Periode sejak Oktober 2026 dikelola di Supabase: yang sudah dihapus admin tidak ikut ditampilkan.
+    var adaDiDB = {}; db.forEach(function (s) { adaDiDB[s.key] = true; });
+    var buang = T.snapshot.map(function (s, i) { return s.bulan >= 10 && !adaDiDB[s.key] ? i : -1; }).filter(function (i) { return i >= 0; });
+    if (buang.length) {
+      T.snapshot = T.snapshot.filter(function (s, i) { return buang.indexOf(i) < 0; });
+      T.total = T.total.map(function (row) { return row.filter(function (v, i) { return buang.indexOf(i) < 0; }); });
+    }
     var known = {}; T.snapshot.forEach(function (s) { known[s.key] = true; });
     var idx = {}; T.nama.forEach(function (n, i) { idx[n] = i; });
     db.forEach(function (s) {

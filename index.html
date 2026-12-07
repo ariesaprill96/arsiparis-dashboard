@@ -565,7 +565,7 @@ footer{padding:0 0 0}
     terapkan();
     const s = document.createElement('script'); s.src = 'assets/data_bkn_rekap_2026.js?v=20261202'; s.async = true;
     const pakaiBKN = () => { const B = window.BKN_REKAP_2026; if (B) { ANGKA.bkn = B.total_arsiparis || ANGKA.bkn; ANGKA.bknInstansi = B.total_instansi || ANGKA.bknInstansi; if (B.updated_at) set('bkn-upd', B.updated_at); terapkan(); } };
-    s.onload = () => { pakaiBKN(); const l = document.createElement('script'); l.src = 'assets/bkn_live.js?v=20261207'; l.async = true; l.onload = pakaiBKN; document.body.appendChild(l); };
+    s.onload = () => { pakaiBKN(); const l = document.createElement('script'); l.src = 'assets/bkn_live.js?v=20261207b'; l.async = true; l.onload = pakaiBKN; document.body.appendChild(l); };
     document.body.appendChild(s);
     const p = document.createElement('script'); p.src = 'assets/pengawasan_sdm_kearsipan_2025.js'; p.async = true;
     p.onload = () => { if (Array.isArray(window.PENGAWASAN_SDM_2025)) { ANGKA.pengawasan = window.PENGAWASAN_SDM_2025.length; terapkan(); } };

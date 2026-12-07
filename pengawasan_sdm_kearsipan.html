@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="shortcut icon" href="./favicon.png?v=2" type="image/png">
-<title>Pengawasan SDM Kearsipan - LAKE 2025</title>
+<title>ekatra · Pengawasan SDM Kearsipan</title>
 <style>
 *,*::before,*::after{box-sizing:border-box}
 :root{
@@ -162,6 +162,21 @@ tbody tr:hover{background:#f8fbff}
 @media(max-width:1050px){.indicator-grid{grid-template-columns:1fr}.indicator-question{min-height:0}.indicator-detail{grid-template-columns:1fr}.level-list{grid-template-columns:repeat(2,1fr)}.definition-panel{grid-column:1}.kpis{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:720px){.profile-indicators{grid-template-columns:1fr}.highlight-head,.profile-top{align-items:flex-start;flex-direction:column}.level-results-list{grid-template-columns:1fr}.shell{padding:20px 14px 40px}.hero{display:block}.source-card{margin-top:18px;min-width:0}.toolbar{grid-template-columns:1fr}.reset{width:100%}.kpis{grid-template-columns:1fr 1fr}.kpi{padding:14px;min-height:105px}.kpi-value{font-size:28px}.level-list{grid-template-columns:1fr}.level-card{min-height:0}.section-head{display:block}.section-head p{margin-top:5px}.question-panel h2{font-size:22px}.indicator-facts{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:440px){.kpis{grid-template-columns:1fr}.indicator-facts{grid-template-columns:1fr 1fr}.subnav{margin-inline:-14px;padding-inline:14px}}
+
+/* UI tahap 2: bagian atas lebih ringkas */
+.hero-src{font-size:12.5px;color:var(--muted);margin-top:8px}
+.hero-src span{color:var(--text)}
+.ctl-bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;position:sticky;top:0;z-index:20;background:rgba(249,249,247,.94);backdrop-filter:blur(16px);padding:14px 0 10px}
+.ctl-bar .scope-switch{margin-top:0}
+.ctl-bar .subnav{position:static;padding:0;background:transparent!important;backdrop-filter:none;flex:1;min-width:0}
+.tb-wrap{margin:4px 0 20px}
+.tb-wrap>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--text);padding:9px 14px;border:1px solid var(--ed-line-strong,#d9d6cf);border-radius:999px;background:#fff;min-height:40px}
+.tb-wrap>summary::-webkit-details-marker{display:none}
+.tb-wrap>summary::before{content:"+";font-weight:700;color:var(--muted)}
+.tb-wrap[open]>summary::before{content:"–"}
+.tb-sum-status{font-weight:400;color:var(--muted);font-size:12px}
+.tb-wrap[open] .toolbar{margin-top:10px}
+@media(max-width:720px){.ctl-bar{gap:10px}.ctl-bar .subnav{flex-basis:100%}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -451,14 +466,11 @@ td.institution{font-weight:500}
       <div class="eyebrow">Hasil Pengawasan Kearsipan</div>
       <h1>Pemetaan aspek SDM kearsipan, <em>per kementerian</em> dan lembaga.</h1>
       <p class="hero-copy">Pemetaan level Kementerian dan Lembaga berdasarkan ketersediaan arsiparis, sertifikasi arsiparis, dan capaian arsiparis berprestasi.</p>
-    </div>
-    <div class="source-card">
-      <div class="source-label">Sumber data</div>
-      <div class="source-value" id="source-value">Rekap LAKE 2025 — Bab II</div>
-      <div class="source-note" id="source-note">3 indikator · 91 instansi</div>
+      <p class="hero-src">Sumber: <span id="source-value">Rekap LAKE 2025 — Bab II</span> · <span id="source-note">3 indikator · 91 instansi</span></p>
     </div>
   </header>
 
+  <div class="ctl-bar">
   <div class="scope-switch" role="group" aria-label="Cakupan pengawasan">
     <button type="button" data-scope-set="kl" aria-pressed="true">Kementerian/Lembaga <span id="n-kl">91</span></button>
     <button type="button" data-scope-set="prov" aria-pressed="false"><i class="sc-t"><b class="sc-long">Pemerintah </b>Provinsi</i> <span id="n-prov">36</span></button>
@@ -470,13 +482,17 @@ td.institution{font-weight:500}
     <button data-view="achievement">Arsiparis Berprestasi</button>
     <button data-view="institutions" id="tab-data">Data Instansi</button>
   </nav>
+  </div>
 
+  <details class="tb-wrap" id="tb-wrap">
+  <summary><span id="tb-sum-label">Bandingkan atau saring instansi</span><span class="tb-sum-status" id="tb-sum-status"></span></summary>
   <section class="toolbar" aria-label="Filter data">
     <div class="field multi-field"><label for="search" id="search-label">Bandingkan kementerian/lembaga</label><div class="multi-control" id="multi-control"><div class="selected-chips" id="selected-chips"></div><input id="search" type="search" placeholder="Cari dan pilih beberapa instansi..." autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="multi-options"></div><div class="multi-options" id="multi-options" role="listbox" aria-label="Pilihan instansi" hidden></div></div>
     <div class="field"><label for="group-filter">Kelompok instansi</label><select id="group-filter"><option value="all">Semua kelompok</option><option value="Kementerian">Kementerian</option><option value="LPNK">LPNK</option><option value="Lembaga Negara & Lainnya">Lembaga Negara & Lainnya</option></select></div>
     <button class="reset" id="reset-filter" type="button">Atur ulang</button>
     <div class="filter-status" id="filter-status" aria-live="polite"></div>
   </section>
+  </details>
 
   <section class="search-highlight" id="search-highlight" aria-live="polite"></section>
 
@@ -836,6 +852,7 @@ function render(){
   const rows=filteredData();
   renderMultiSelect();
   document.getElementById('search-highlight').innerHTML=searchHighlightHTML(rows);
+  (()=>{const st=document.getElementById('tb-sum-status');if(st){const aktif=state.group!=='all'||state.selectedInstitutions.length;st.textContent=aktif?'· filter aktif':'';if(aktif)document.getElementById('tb-wrap').open=true;}})();
   document.getElementById('filter-status').textContent=`Menampilkan ${rows.length} dari ${DATA.length} ${U}${state.group!=='all'?' · '+state.group:''}${state.selectedInstitutions.length?` · ${state.selectedInstitutions.length} ${U} dipilih untuk dibandingkan`:''}.`;
   document.getElementById('view-summary').innerHTML=summaryHTML(rows);
   document.getElementById('view-availability').innerHTML=indicatorHTML(rows,'availability');
@@ -895,6 +912,7 @@ function setScope(sc){
   sel.innerHTML=`<option value="all">Semua ${P_?'wilayah':'kelompok'}</option>`+GROUPS.map(g=>`<option value="${escapeHTML(g)}">${escapeHTML(g)}</option>`).join('');
   document.querySelector('label[for="group-filter"]').textContent=P_?'Wilayah':'Kelompok instansi';
   document.getElementById('search-label').textContent=P_?'Bandingkan provinsi':'Bandingkan kementerian/lembaga';
+  document.getElementById('tb-sum-label').textContent=P_?'Bandingkan atau saring provinsi':'Bandingkan atau saring instansi';
   document.getElementById('search').placeholder=P_?'Cari dan pilih beberapa provinsi...':'Cari dan pilih beberapa instansi...';
   document.getElementById('source-value').textContent=P_?'LAKE 2025 Provinsi — Bab II':'Rekap LAKE 2025 — Bab II';
   document.getElementById('source-note').textContent=P_?`3 pernyataan · ${DATA_PROV.length} provinsi`:`3 indikator · ${DATA_KL.length} instansi`;
