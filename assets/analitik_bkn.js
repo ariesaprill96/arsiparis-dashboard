@@ -1,5 +1,5 @@
 /* Analisis tambahan halaman Data BKN:
- *  1. Pergerakan per instansi antarperiode + penanda perubahan tidak wajar (dari BKN_TREN_2026).
+ *  1. Pergerakan per instansi antarperiode + penanda perubahan besar (dari BKN_TREN_2026).
  *  2. Kesesuaian komposisi jenjang dengan kebutuhan yang direkomendasikan ANRI (Supabase: public.instansi).
  */
 (function(){
@@ -23,13 +23,18 @@
   /* =================== 1. Pergerakan per instansi =================== */
   const GS = { i:null, semua:false };
   const AMBANG_INST = { abs:50, rel:.3 };
+  // Penjelasan perubahan yang sudah diketahui sebabnya, menurut kunci periode akhir.
+  const KETERANGAN = {
+    'agustus-2026':'Kenaikan ini berasal dari sinkronisasi data PPPK ke data BKN.',
+    'september-2026':'September 2026 tidak ada penarikan tersendiri; datanya mengikuti Agustus 2026.'
+  };
 
   function periode(){
     const T = window.BKN_TREN_2026; if (!T || !T.snapshot || T.snapshot.length < 2) return null;
     const S = T.snapshot, out = [];
     for (let i = 1; i < S.length; i++) out.push({ i, a:S[i - 1], b:S[i], d:S[i].jenjang.total - S[i - 1].jenjang.total });
     const abs = out.map(p => Math.abs(p.d)).sort((x, y) => x - y), med = abs[Math.floor(abs.length / 2)] || 0;
-    out.forEach(p => { p.flag = Math.abs(p.d) >= 500 && Math.abs(p.d) > 3 * Math.max(med, 50); });
+    out.forEach(p => { p.ket = KETERANGAN[p.b.key] || p.b.catatan || ''; p.flag = !p.ket && Math.abs(p.d) >= 500 && Math.abs(p.d) > 3 * Math.max(med, 50); });
     return { T, P:out, med };
   }
   function bedah(T, p){
@@ -39,7 +44,7 @@
       if (A == null && B == null) return;
       const a = A || 0, b = B || 0, d = b - a;
       rows.push({ n, a, b, d, baru:A == null || (a === 0 && b > 0), hilang:B == null || (b === 0 && a > 0),
-        flag:Math.abs(d) >= AMBANG_INST.abs && Math.abs(d) >= AMBANG_INST.rel * Math.max(a, 1) });
+        flag:!p.ket && Math.abs(d) >= AMBANG_INST.abs && Math.abs(d) >= AMBANG_INST.rel * Math.max(a, 1) });
     });
     return rows;
   }
@@ -57,15 +62,15 @@
     // kontributor terbesar searah perubahan nasional
     const searah = R.filter(r => Math.sign(r.d) === Math.sign(p.d)).sort((x, y) => Math.abs(y.d) - Math.abs(x.d)).slice(0, 5);
     const porsi = p.d ? searah.reduce((s, r) => s + r.d, 0) / p.d * 100 : 0;
-    const baris = r => `<li><span class="ab-n">${esc(tampil(r.n))}${r.flag ? ' <i class="ab-flag" title="Perubahan tidak wajar">tidak wajar</i>' : ''}<small>${fmt(r.a)} → ${fmt(r.b)}</small></span><b class="${r.d > 0 ? 'up' : 'dn'}">${sgn(r.d)}</b></li>`;
+    const baris = r => `<li><span class="ab-n">${esc(tampil(r.n))}${r.flag ? ' <i class="ab-flag" title="Perubahan besar">berubah besar</i>' : ''}<small>${fmt(r.a)} → ${fmt(r.b)}</small></span><b class="${r.d > 0 ? 'up' : 'dn'}">${sgn(r.d)}</b></li>`;
     const lim = GS.semua ? 1e9 : 8;
     return `<div class="ab-strip" role="group" aria-label="Pilih periode">${P.map(q => `<button type="button" data-gp="${q.i}" aria-pressed="${q.i === GS.i}" class="${q.flag ? 'fl' : ''}">
-        <span class="ab-sl">${esc(q.a.label)} → ${esc(q.b.label)}</span><span class="ab-sb"><i style="width:${Math.max(3, Math.abs(q.d) / maxAbs * 100)}%" class="${q.d >= 0 ? 'up' : 'dn'}"></i></span><b class="${q.d >= 0 ? 'up' : 'dn'}">${sgn(q.d)}</b>${q.flag ? '<em>tidak wajar</em>' : ''}</button>`).join('')}</div>
+        <span class="ab-sl">${esc(q.a.label)} → ${esc(q.b.label)}</span><span class="ab-sb"><i style="width:${Math.max(3, Math.abs(q.d) / maxAbs * 100)}%" class="${q.d >= 0 ? 'up' : 'dn'}"></i></span><b class="${q.d >= 0 ? 'up' : 'dn'}">${sgn(q.d)}</b>${q.flag ? '<em>perubahan besar</em>' : ''}</button>`).join('')}</div>
       <div class="ab-gk">
-        <div class="ab-lead"><p>Antara <b>${esc(lbl(p.a))}</b> dan <b>${esc(lbl(p.b))}</b>${gap}, jumlah arsiparis ${p.d >= 0 ? 'naik' : 'turun'} <b>${fmt(Math.abs(p.d))} orang</b>: ${fmt(naik.length + baru.length)} instansi bertambah, ${fmt(turun.length + hilang.length)} berkurang${baru.length ? `, ${baru.length} instansi baru tercatat` : ''}${hilang.length ? `, ${hilang.length} tidak tercatat lagi` : ''}.</p>
-          ${p.flag ? `<p class="ab-warn"><b>Perubahan tidak wajar.</b> Besarnya lebih dari tiga kali perubahan biasa antarperiode (median ±${fmt(med)}). Lima instansi terbesar menyumbang ${pc(porsi)} dari perubahan ini, jadi periksa dulu apakah ada perubahan cara penarikan data atau penggabungan instansi.</p>` : ''}
-          ${searah.length ? `<p class="ab-kontrib">Penyumbang terbesar: ${searah.map(r => `${esc(tampil(r.n))} (${sgn(r.d)})`).join(', ')}.</p>` : ''}
-          ${tw.length ? `<p class="ab-muted">${tw.length} instansi berubah tidak wajar pada periode ini (selisih ≥ ${AMBANG_INST.abs} orang dan ≥ ${AMBANG_INST.rel * 100}% dari jumlah sebelumnya).</p>` : ''}
+        <div class="ab-lead"><p>Antara <b>${esc(lbl(p.a))}</b> dan <b>${esc(lbl(p.b))}</b>${gap}, jumlah arsiparis ${p.d === 0 ? '<b>tidak berubah</b>' : (p.d > 0 ? 'naik' : 'turun') + ` <b>${fmt(Math.abs(p.d))} orang</b>`}: ${fmt(naik.length + baru.length)} instansi bertambah, ${fmt(turun.length + hilang.length)} berkurang${baru.length ? `, ${baru.length} instansi baru tercatat` : ''}${hilang.length ? `, ${hilang.length} tidak tercatat lagi` : ''}.</p>
+          ${p.ket ? `<p class="ab-ket">${esc(p.ket)}</p>` : ''}${p.flag ? `<p class="ab-warn"><b>Perubahan besar.</b> Besarnya lebih dari tiga kali perubahan biasa antarperiode (median ±${fmt(med)}). Lima instansi terbesar menyumbang ${pc(porsi)} dari perubahan ini.</p>` : ''}
+          ${searah.length && p.d ? `<p class="ab-kontrib">Penyumbang terbesar: ${searah.map(r => `${esc(tampil(r.n))} (${sgn(r.d)})`).join(', ')}.</p>` : ''}
+          ${tw.length ? `<p class="ab-muted">${tw.length} instansi berubah besar pada periode ini (selisih ≥ ${AMBANG_INST.abs} orang dan ≥ ${AMBANG_INST.rel * 100}% dari jumlah sebelumnya).</p>` : ''}
         </div>
         <div class="ab-cols">
           <div><h3>Bertambah terbanyak</h3><ol class="ab-list">${naik.slice(0, lim).map(baris).join('') || '<li class="ab-muted">Tidak ada.</li>'}</ol></div>
@@ -78,7 +83,7 @@
   function gerakCSV(){
     const X = periode(); if (!X) return; const p = X.P.find(q => q.i === GS.i), R = bedah(X.T, p);
     unduhCSV(`pergerakan_bkn_${p.a.key}_${p.b.key}.csv`, ['Instansi', lbl(p.a), lbl(p.b), 'Selisih', 'Keterangan'],
-      R.sort((x, y) => y.d - x.d).map(r => [r.n, r.a, r.b, r.d, [r.baru ? 'baru tercatat' : '', r.hilang ? 'tidak tercatat lagi' : '', r.flag ? 'perubahan tidak wajar' : ''].filter(Boolean).join(', ')]));
+      R.sort((x, y) => y.d - x.d).map(r => [r.n, r.a, r.b, r.d, [r.baru ? 'baru tercatat' : '', r.hilang ? 'tidak tercatat lagi' : '', r.flag ? 'perubahan besar' : ''].filter(Boolean).join(', ')]));
   }
   function gambarGerak(){ const el = document.getElementById('ab-gerak'); if (el) el.innerHTML = gerakHTML(); }
 
