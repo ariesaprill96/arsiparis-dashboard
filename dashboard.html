@@ -2544,6 +2544,8 @@ Kegiatan ini mengacu pada Undang-Undang Nomor 43 Tahun 2009, Peraturan Pemerinta
 <script src="config.js"></script>
 <script src="./assets/data_bkn_rekap_2026.js?v=20261202"></script>
 <script src="./assets/bkn_live.js?v=20261207b"></script>
+<script src="./assets/referensi_kluster_instansi.js?v=20261021"></script>
+<script src="./assets/padanan_rekomendasi.js?v=20261209"></script>
 <script src="./assets/keterisian.js?v=20261117"></script>
 <script src="./assets/peta_terpadu.js?v=20261202"></script>
 <script src="./assets/progres_usulan_jfa_2026.js?v=20260709"></script>
@@ -3060,9 +3062,25 @@ function bknKey(raw){
   return lvl?lvl+':'+t:t;
 }
 const BKN_MAP = (()=>{ const m={}; if(BKN){ BKN.records.forEach(r=>{ const k=bknKey(r.nama); if(k && !m[k]) m[k]=r; }); } return m; })();
+/* Cari data BKN untuk satu nama instansi: nama langsung, lalu lewat padanan rekomendasi -> Daftar Tujuan Surat -> nama BKN. */
+let _BKN_REF = null;
+function bknCari(nama){
+  if(!BKN) return null;
+  let ex = BKN_MAP[bknKey(nama)]; if(ex) return ex;
+  const ALIAS = { 'Kementerian Badan Usaha Milik Negara':'Badan Pengaturan Badan Usaha Milik Negara' };
+  if(ALIAS[nama] && (ex = BKN_MAP[bknKey(ALIAS[nama])])) return ex;
+  const P = window.PADANAN_REKOMENDASI || {}, REF = window.KLUSTER_REF;
+  const ref = P[nama]; if(!ref) return null;
+  ex = BKN_MAP[bknKey(ref)]; if(ex) return ex;
+  if(!REF || !REF.padanan_bkn) return null;
+  if(!_BKN_REF){ _BKN_REF = {}; BKN.records.forEach(r => { const t = REF.padanan_bkn[r.nama]; if(t) (_BKN_REF[t] = _BKN_REF[t] || []).push(r); }); }
+  const arr = _BKN_REF[ref]; if(!arr) return null;
+  if(arr.length === 1) return arr[0];
+  const o = { nama: arr.map(r => r.nama).join(' + ') }; JENJANG.forEach(j => { o[j.k] = arr.reduce((s, r) => s + (r[j.k] || 0), 0); }); return o;
+}
 function gapHTML(d){
   if(!BKN) return '';
-  const ex = BKN_MAP[bknKey(d.nama)];
+  const ex = bknCari(d.nama);
   if(!ex) return '';
   let sumR=0,sumE=0;
   const rows = JENJANG.map(j=>{
@@ -3113,7 +3131,7 @@ let DT_VIEW = 'tabel', DT_SEL = null, DT_LIST = [], DT_TF = 0;
 try { DT_VIEW = localStorage.getItem('ekatra-dt-view') === 'kartu' ? 'kartu' : 'tabel'; } catch(e) {}
 function dtBkn(d) {
   if (!BKN) return null;
-  const ex = BKN_MAP[bknKey(d.nama)];
+  const ex = bknCari(d.nama);
   if (!ex) return null;
   const per = Object.fromEntries(JENJANG.map(j => [j.k, ex[j.k] || 0]));
   return { per, total: JENJANG.reduce((s,j) => s + per[j.k], 0) };
