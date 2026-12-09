@@ -1829,6 +1829,12 @@ body::after{
 .md-leg{display:flex;gap:16px;font-size:12px;color:#6b7280;padding-top:10px}.md-leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
 .md-note{font-size:13px;color:#6b7280;margin-top:14px}.md-src{font-size:12px;color:#98a2b3;margin-top:8px}
 .md-ket{font-size:13px;color:#475467;line-height:1.55;margin-top:16px;padding-top:14px;border-top:1px solid #eaecf0}
+@media (min-width:641px){
+  #overlay{justify-content:flex-end;align-items:stretch;padding:12px;background:rgba(15,23,42,.18);backdrop-filter:none;-webkit-backdrop-filter:none}
+  #overlay .modal{max-width:540px;width:min(540px,100%);max-height:none;height:100%;border-radius:18px;transform:translateX(calc(100% + 24px));opacity:1;
+    transition:transform .42s cubic-bezier(.22,1,.36,1);box-shadow:-24px 0 60px -28px rgba(15,23,42,.35),0 0 0 1px rgba(15,23,42,.06)}
+  #overlay.open.anim .modal{transform:none}
+}
 @media (max-width:640px){
   #overlay{align-items:flex-end;padding:0}
   #overlay .modal{max-width:none;border-radius:20px 20px 0 0;max-height:88vh;transform:translateY(100%)}
@@ -3225,7 +3231,6 @@ function openDetail(id) {
   const box = ov.querySelector('.modal'); box.scrollTop = 0;
   ov.classList.remove('anim'); void ov.offsetWidth;
   ov.classList.add('open'); requestAnimationFrame(() => requestAnimationFrame(() => ov.classList.add('anim')));
-  document.querySelector('.sidebar')?.classList.add('detail-hidden');
   setTimeout(() => ov.querySelector('.modal-x')?.focus({ preventScroll:true }), 60);
 }
 function tutupDetail() { document.getElementById('overlay').classList.remove('open'); document.querySelector('.sidebar')?.classList.remove('detail-hidden'); }
