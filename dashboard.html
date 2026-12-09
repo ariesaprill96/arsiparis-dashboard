@@ -1774,6 +1774,69 @@ body::after{
 /* ---------- Aksesibilitas (audit UI/UX tahap 1) ---------- */
 .card:focus-visible,.rekap-card:focus-visible{outline:2px solid #0b5d96;outline-offset:2px}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* ===== Kartu instansi & panel rincian (gaya baru) ===== */
+.kluster-grid{overflow:visible;padding:2px 0 4px}
+.ik,#overlay{--dt-ok:#1f7a4d;--dt-warn:#a9592a;--dt-bad:#b23a2e}
+.ik{--ik-line:rgba(15,23,42,.09);position:relative;display:flex;flex-direction:column;gap:12px;min-width:0;background:#fff;border:1px solid var(--ik-line);border-radius:16px;padding:16px 18px 15px;cursor:pointer;text-align:left;
+  animation:ikIn .42s cubic-bezier(.22,1,.36,1) both;transition:transform .22s cubic-bezier(.22,1,.36,1),border-color .2s,box-shadow .22s}
+.ik:hover{transform:translateY(-2px);border-color:rgba(15,23,42,.16);box-shadow:0 10px 24px -12px rgba(15,23,42,.22)}
+.ik:active{transform:translateY(0) scale(.985);transition-duration:.08s}
+.ik:focus-visible{outline:2px solid #0a66c2;outline-offset:2px}
+.ik.is-belum{background:#fafaf8}
+@keyframes ikIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ik-ey{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;color:#6b7280;line-height:1.3}
+.ik-ey span:last-child{text-align:right;text-transform:capitalize}.ik-warn{color:#a15c00;font-weight:600}
+.ik-name{font-size:15px;font-weight:600;line-height:1.3;letter-spacing:-.01em;color:#111827;margin-top:-6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
+.ik-body{display:grid;gap:8px;margin-top:auto}
+.ik-num{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.ik-num b{font-size:30px;font-weight:600;letter-spacing:-.03em;line-height:1;color:#111827;font-variant-numeric:tabular-nums}
+.ik-num span{font-size:12.5px;color:#6b7280}.ik-num.muted b{color:#6b7280}
+.ik-bar{height:5px;border-radius:3px;background:#eef1f4;overflow:hidden}
+.ik-bar i{display:block;height:100%;width:var(--w);border-radius:3px;transform-origin:left;animation:ikBar .7s .15s cubic-bezier(.22,1,.36,1) both}
+@keyframes ikBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.ik-meta{display:flex;justify-content:space-between;font-size:12px;color:#6b7280}
+.ik-meta .neg{color:#b42318;font-weight:600}.ik-meta .pos{color:#11845b;font-weight:600}
+.ik-note{font-size:12px;color:#6b7280;line-height:1.45}
+/* overlay + modal: animasi masuk dan keluar */
+#overlay{display:flex!important;visibility:hidden;opacity:0;pointer-events:none;background:rgba(15,23,42,.32);transition:opacity .28s cubic-bezier(.22,1,.36,1),visibility 0s linear .28s}
+#overlay.open{visibility:visible;pointer-events:auto}
+#overlay.open.anim{opacity:1;transition:opacity .28s cubic-bezier(.22,1,.36,1),visibility 0s}
+#overlay .modal{animation:none;max-width:560px;border-radius:20px;border:0;background:#fff;box-shadow:0 30px 60px -20px rgba(15,23,42,.35),0 0 0 1px rgba(15,23,42,.06);
+  transform:translateY(18px) scale(.97);opacity:0;transition:transform .34s cubic-bezier(.22,1,.36,1),opacity .24s ease}
+#overlay.open.anim .modal{transform:none;opacity:1}
+#overlay .modal-color-bar{display:none}
+#overlay .modal-header{padding:22px 26px 14px;border-bottom:0;position:sticky;top:0;background:#fff;z-index:2}
+#overlay .modal-title{font-size:21px;font-weight:600;letter-spacing:-.02em}
+#overlay .modal-subtitle{font-size:12.5px;color:#6b7280;margin-top:5px}.md-warn{color:#a15c00;font-weight:600}
+.modal-x{width:32px;height:32px;border-radius:50%;border:0;background:#f2f4f7;color:#475467;display:grid;place-items:center;cursor:pointer;flex-shrink:0;transition:background .15s,transform .15s}
+.modal-x:hover{background:#e4e7ec;color:#111827}.modal-x:active{transform:scale(.92)}
+#overlay .modal-body{padding:4px 26px 26px}
+.md-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid #111827;border-bottom:1px solid #eaecf0}
+.md-stats div{padding:12px 12px 14px 0}.md-stats div+div{padding-left:14px;border-left:1px solid #eaecf0}
+.md-stats span{display:block;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#6b7280}.md-stats small{text-transform:none;letter-spacing:0;font-weight:500;color:#98a2b3}
+.md-stats b{display:block;font-size:28px;font-weight:600;letter-spacing:-.03em;line-height:1.1;margin-top:6px;color:#111827;font-variant-numeric:tabular-nums}
+.md-t{margin-top:18px}
+.md-r{display:grid;grid-template-columns:104px minmax(0,1fr) 78px 86px 58px;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid #f0f2f5;font-size:13.5px;color:#111827}
+.md-t.no-a .md-r{grid-template-columns:104px minmax(0,1fr) 78px}
+.md-r .n{text-align:right;font-variant-numeric:tabular-nums}.md-r .neg{color:#b42318;font-weight:600}.md-r .pos{color:#11845b;font-weight:600}.md-r .mut{color:#98a2b3}
+.md-h{font-size:10.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#6b7280;border-bottom:1px solid #eaecf0;padding-top:0}
+.md-s{font-weight:600;border-bottom:0;border-top:1px solid #d0d5dd}
+.md-b{display:grid;gap:3px}.md-b i{display:block;height:6px;border-radius:3px;width:var(--w);transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.md-b i.k,.md-leg i.k{background:#d0d5dd}.md-b i.a,.md-leg i.a{background:#2e7dd7}
+#overlay.anim .md-b i{transform:scaleX(1)}
+#overlay.anim .md-r:nth-child(3) .md-b i{transition-delay:.04s}#overlay.anim .md-r:nth-child(4) .md-b i{transition-delay:.08s}#overlay.anim .md-r:nth-child(5) .md-b i{transition-delay:.12s}
+#overlay.anim .md-r:nth-child(6) .md-b i{transition-delay:.16s}#overlay.anim .md-r:nth-child(7) .md-b i{transition-delay:.2s}#overlay.anim .md-r:nth-child(8) .md-b i{transition-delay:.24s}
+.md-leg{display:flex;gap:16px;font-size:12px;color:#6b7280;padding-top:10px}.md-leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.md-note{font-size:13px;color:#6b7280;margin-top:14px}.md-src{font-size:12px;color:#98a2b3;margin-top:8px}
+.md-ket{font-size:13px;color:#475467;line-height:1.55;margin-top:16px;padding-top:14px;border-top:1px solid #eaecf0}
+@media (max-width:640px){
+  #overlay{align-items:flex-end;padding:0}
+  #overlay .modal{max-width:none;border-radius:20px 20px 0 0;max-height:88vh;transform:translateY(100%)}
+  #overlay .modal-header{padding:18px 18px 12px}#overlay .modal-body{padding:4px 18px 24px}
+  .md-r{grid-template-columns:minmax(0,1fr) 0 64px 82px 48px;gap:8px;font-size:13px}.md-t.no-a .md-r{grid-template-columns:minmax(0,1fr) 0 64px}.md-b{visibility:hidden}.md-leg{display:none}
+  .md-h span.n{font-size:9.5px}.md-stats b{font-size:23px}
+}
+@media (prefers-reduced-motion:reduce){.ik,.ik-bar i{animation:none}#overlay,#overlay .modal,.md-b i{transition:none!important}.md-b i{transform:none}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2362,10 +2425,11 @@ Kegiatan ini mengacu pada Undang-Undang Nomor 43 Tahun 2009, Peraturan Pemerinta
 
 <!-- DETAIL MODAL -->
 <div class="overlay" id="overlay" onclick="closeOverlay(event)">
-  <div class="modal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-color-bar" id="modal-rule"></div>
     <div class="modal-header">
       <div><div class="modal-title" id="modal-title"></div><div class="modal-subtitle" id="modal-sub"></div></div>
+      <button type="button" class="modal-x" onclick="tutupDetail()" aria-label="Tutup"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
     </div>
     <div class="modal-body" id="modal-body"></div>
   </div>
@@ -2977,6 +3041,7 @@ function closeClusterSheet(e) {
 
 const BKN = (window.BKN_REKAP_2026 && window.BKN_REKAP_2026.records) ? window.BKN_REKAP_2026 : null;
 function bknKey(raw){
+  if(/^\s*pemerintah aceh\s*$/i.test(raw||'')) raw='Provinsi Aceh'; /* BKN menulis Pemprov Aceh tanpa kata Provinsi */
   let t=(raw||'').toString().toLowerCase().replace(/\([^)]*\)/g,' ').replace(/[.,\/]/g,' ').replace(/\s+/g,' ').trim();
   t=t.replace(/^pemerintah\s+/,'');
   let lvl='';
@@ -3014,31 +3079,26 @@ function gapHTML(d){
 /* Lapisan pengaman: teks dari database selalu di-escape sebelum masuk ke HTML. */
 const escH = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 function cardHTML(d, i) {
-  const icon = CAT_ICON[d.kategori] || 'JFA';
-  const color = CAT_COLOR[d.kategori] || '#888';
-  const badgeHtml = d.status === 'Ada Rekomendasi' ? '' : '<span class="badge badge-belum">- Belum</span>';
-  const prov = d.provinsi ? `<div class="card-province">${escH(d.provinsi)}</div>` : '';
-  const tc = d.total === 0 ? 'total-num total-zero' : 'total-num';
-  const comp = d.total > 0 ? JENJANG.map(j=>{const v=d[j.k]||0;if(!v)return '';const pct=v/d.total*100;return `<div class="comp-seg" style="width:${pct}%;background:${j.c}" title="${j.lbl}: ${v}"></div>`;}).join('') : '';
-  const ranked = JENJANG.map(j=>({lbl:j.lbl,c:j.c,v:d[j.k]||0})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);
-  const legendTop = ranked.slice(0,2).map(x=>`<span class="card-leg"><span class="card-leg-dot" style="background:${x.c}"></span>${x.lbl} ${x.v.toLocaleString('id')}</span>`).join('');
-  const legendMore = ranked.length>2 ? `<span class="card-leg-more">+${ranked.length-2} jenjang</span>` : '';
-  const ks = d.keterangan ? escH(d.keterangan.replace(/\n/g,' ').slice(0,90)+(d.keterangan.length>90?'...':'')) : '-';
-  return `<div class="card" role="button" tabindex="0" aria-label="Lihat detail ${escH(d.nama)}" style="animation-delay:${Math.min(i,30)*.02}s" onclick="openDetail(${Number(d.id) || 0})">
-    <div class="card-stripe" style="background:${color}"></div>
-    <div class="card-head">
-      <div class="cat-dot">${icon}</div>
-      <div style="flex:1"><div class="card-name">${escH(d.nama)}</div>${prov}</div>
-      ${badgeHtml}
-    </div>
-    <div class="card-body">
-      <div class="total-row">
-        <div class="${tc}${!isRek(d) && d.total > 0 ? ' total-belum' : ''}">${d.total>0?d.total.toLocaleString('id'):'-'}</div>
-        <div class="total-meta"><div class="total-lbl">${labelAngka(d)}</div>${d.tahun?`<div class="total-year">${escH(d.tahun)}</div>`:''}</div>
-      </div>
-      ${comp?`<div class="comp-bar comp-bar-card">${comp}</div><div class="card-legend">${legendTop}${legendMore}</div>`:''}
-    </div>
-    <div class="card-foot">${ks}</div>
+  const need = d.total || 0, rek = isRek(d), ex = dtBkn(d), ada = ex ? ex.total : null;
+  const pct = rek && ada !== null && need > 0 ? Math.round(ada / need * 100) : null;
+  const eyL = rek ? `Rekomendasi ${escH(d.tahun || '')}`.trim() : '<span class="ik-warn">Belum ada rekomendasi</span>';
+  const eyR = d.provinsi ? escH(d.provinsi) : '';
+  let body;
+  if (rek && ada !== null) {
+    const gap = ada - need;
+    body = `<div class="ik-num"><b>${ada.toLocaleString('id')}</b><span>dari ${need.toLocaleString('id')} kebutuhan</span></div>
+      <div class="ik-bar" aria-hidden="true"><i style="--w:${Math.min(pct,100)}%;background:${dtFill(pct)}"></i></div>
+      <div class="ik-meta"><span>Keterisian ${pct}%</span><span class="${gap < 0 ? 'neg' : 'pos'}">${gap < 0 ? 'kurang ' + Math.abs(gap).toLocaleString('id') : gap > 0 ? 'lebih ' + gap.toLocaleString('id') : 'terpenuhi'}</span></div>`;
+  } else if (rek) {
+    body = `<div class="ik-num"><b>${need.toLocaleString('id')}</b><span>kebutuhan</span></div><div class="ik-note">Ketersediaan belum terpetakan di data BKN</div>`;
+  } else {
+    body = `<div class="ik-num muted"><b>${ada !== null ? ada.toLocaleString('id') : '—'}</b><span>ketersediaan</span></div>
+      <div class="ik-note">${need > 0 ? `${escH(labelAngka(d).split(' · ')[0])}: ${need.toLocaleString('id')}, belum menjadi rekomendasi` : 'Kebutuhan belum dihitung'}</div>`;
+  }
+  return `<div class="ik${rek ? '' : ' is-belum'}" role="button" tabindex="0" aria-label="Lihat detail ${escH(d.nama)}" style="animation-delay:${Math.min(i,30)*.02}s" onclick="openDetail(${Number(d.id) || 0})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}">
+    <div class="ik-ey"><span>${eyL}</span><span>${eyR}</span></div>
+    <div class="ik-name">${escH(d.nama)}</div>
+    <div class="ik-body">${body}</div>
   </div>`;
 }
 
@@ -3127,36 +3187,48 @@ function renderDaftar(list, tf) {
 function openDetail(id) {
   const d = ALL.find(x => x.id === id);
   if (!d) return;
-  const color = CAT_COLOR[d.kategori] || '#0071e3';
-  document.getElementById('modal-rule').style.background = color;
+  const ov = document.getElementById('overlay');
+  const need = d.total || 0, rek = isRek(d), ex = dtBkn(d), ada = ex ? ex.total : null;
+  const pct = ada !== null && need > 0 ? Math.round(ada / need * 100) : null;
+  const ketBul = (d.keterangan || '').match(/(\d{1,2}\s+(?:Januari|Februari|Maret|April|Mei|Juni|Juli|Agustus|September|Oktober|November|Desember|Jan|Feb|Mar|Apr|Jun|Jul|Agu|Agt|Sep|Okt|Nov|Des)\w*\.?\s+\d{4})/i);
+  const sub = [escH(d.kategori) + (d.provinsi ? ' · ' + escH(d.provinsi) : ''),
+    rek ? (ketBul ? 'Rekomendasi ' + escH(ketBul[1]) : d.tahun ? 'Rekomendasi ' + escH(d.tahun) : 'Ada rekomendasi') : '<span class="md-warn">Belum ada rekomendasi</span>'].join(' · ');
+  document.getElementById('modal-rule').style.background = '';
   document.getElementById('modal-title').textContent = d.nama;
-  document.getElementById('modal-sub').textContent = d.kategori + (d.provinsi ? ` - ${d.provinsi}` : '');
-  const sc = d.status === 'Ada Rekomendasi' ? 'var(--green)' : 'var(--red)';
-  const kt = (d.terampil||0)+(d.mahir||0)+(d.penyelia||0);
-  const ka = (d.ahli_pertama||0)+(d.ahli_muda||0)+(d.ahli_madya||0)+(d.ahli_utama||0);
-  const jSection = (title,total,items) => {
-    const cards = items.map(j => {
-      const v = d[j.k]||0, zero = v===0;
-      return `<div class="j-card${zero?' is-zero':''}"><div class="j-name">${j.lbl}</div><div class="j-num"${zero?'':` style="color:${j.c}"`}>${v.toLocaleString('id')}</div></div>`;
-    }).join('');
-    return `<div class="jenjang-section"><div class="jenjang-section-head"><span class="jsh-title">${title}</span><span class="jsh-total">${total.toLocaleString('id')} orang</span></div><div class="jenjang-grid${items.length===3?' cols-3':''}">${cards}</div></div>`;
-  };
-  const jHtml = jSection('Keterampilan',kt,JENJANG.slice(0,3)) + jSection('Keahlian',ka,JENJANG.slice(3));
-  const compBar = d.total>0 ? `<div class="comp-bar">${JENJANG.map(j=>{const v=d[j.k]||0;if(!v)return '';const pct=v/d.total*100;return `<div class="comp-seg" style="width:${pct}%;background:${j.c}" title="${j.lbl}: ${v}"></div>`;}).join('')}</div>` : '';
-  const adminHtml = IS_ADMIN ? `<div class="modal-admin-actions visible"><button class="btn-modal-edit" onclick="document.getElementById('overlay').classList.remove('open');document.querySelector('.sidebar')?.classList.remove('detail-hidden');openForm(${d.id})">Edit Data Ini</button><button class="btn-modal-del" onclick="confirmDelete(${d.id})">Hapus</button></div>` : '';
+  document.getElementById('modal-sub').innerHTML = sub;
+  const lblK = rek ? 'Kebutuhan' : (isPenghitungan2020(d) ? 'Penghitungan 2020' : 'Penghitungan');
+  const per = ex ? ex.per : null;
+  const mx = Math.max(1, ...JENJANG.map(j => Math.max(d[j.k] || 0, per ? per[j.k] : 0)));
+  const sumK = need, sumA = ada;
+  const rows = JENJANG.map(j => {
+    const k = d[j.k] || 0, a = per ? per[j.k] : null, g = a === null ? null : a - k;
+    return `<div class="md-r"><span class="md-j">${j.lbl}</span><span class="md-b" aria-hidden="true"><i class="k" style="--w:${k / mx * 100}%"></i>${per ? `<i class="a" style="--w:${Math.max(a / mx * 100, a ? 1.5 : 0)}%"></i>` : ''}</span>
+      <span class="n">${k.toLocaleString('id')}</span>${per ? `<span class="n">${a.toLocaleString('id')}</span><span class="n ${g < 0 ? 'neg' : g > 0 ? 'pos' : 'mut'}">${g > 0 ? '+' : ''}${g.toLocaleString('id')}</span>` : ''}</div>`;
+  }).join('');
+  const src = (window.BKN_REKAP_2026 && window.BKN_REKAP_2026.updated_at) ? window.BKN_REKAP_2026.updated_at.replace(/^\d+\s+/, '') : '';
+  const adminHtml = IS_ADMIN ? `<div class="modal-admin-actions visible"><button class="btn-modal-edit" onclick="document.getElementById('overlay').classList.remove('open');document.querySelector('.sidebar')?.classList.remove('detail-hidden');openForm(${d.id})">Edit data ini</button><button class="btn-modal-del" onclick="confirmDelete(${d.id})">Hapus</button></div>` : '';
   document.getElementById('modal-body').innerHTML = `
-    <div class="big-total"><div class="big-num">${d.total>0?d.total.toLocaleString('id'):'-'}</div><div class="big-lbl">${isRek(d) ? 'Total Kebutuhan Arsiparis' : labelAngka(d) + ' (tidak dihitung sebagai rekomendasi)'}</div>${compBar}</div>
-    ${jHtml}
-    ${gapHTML(d)}
-    <div class="info-rows">
-      <div class="info-row"><span class="ir-lbl">Status Rekomendasi</span><span class="ir-val" style="color:${sc}">${escH(d.status)}</span></div>
-      <div class="info-row"><span class="ir-lbl">Tahun Rekomendasi</span><span class="ir-val">${escH(d.tahun||'-')}</span></div>
-      <div class="info-row"><span class="ir-lbl">Kategori</span><span class="ir-val" style="color:${color}">${escH(d.kategori)}</span></div>
+    <div class="md-stats">
+      <div><span>${lblK}</span><b>${need > 0 ? need.toLocaleString('id') : '—'}</b></div>
+      <div><span>Ketersediaan</span><b>${ada !== null ? ada.toLocaleString('id') : '—'}</b></div>
+      <div><span>Keterisian</span><b${pct !== null ? ` style="color:${dtFill(pct)}"` : ''}>${pct !== null ? pct + '%' : '—'}</b></div>
     </div>
-    ${d.keterangan ? `<div class="ket-box"><strong>Catatan:</strong> ${escH(d.keterangan).replace(/\n/g,'<br>')}</div>` : ''}
+    ${need > 0 ? `<div class="md-t${per ? '' : ' no-a'}">
+      <div class="md-r md-h"><span>Jenjang</span><span></span><span class="n">${rek ? 'Kebutuhan' : 'Hitungan'}</span>${per ? '<span class="n">Ketersediaan</span><span class="n">Selisih</span>' : ''}</div>
+      ${rows}
+      <div class="md-r md-s"><span>Jumlah</span><span></span><span class="n">${sumK.toLocaleString('id')}</span>${per ? `<span class="n">${sumA.toLocaleString('id')}</span><span class="n ${sumA - sumK < 0 ? 'neg' : 'pos'}">${sumA - sumK > 0 ? '+' : ''}${(sumA - sumK).toLocaleString('id')}</span>` : ''}</div>
+      ${per ? '<div class="md-leg"><span><i class="k"></i>Kebutuhan</span><span><i class="a"></i>Ketersediaan</span></div>' : '<p class="md-note">Ketersediaan instansi ini belum terpetakan di data BKN.</p>'}
+    </div>` : `<p class="md-note">${ada !== null ? 'Kebutuhan arsiparis instansi ini belum dihitung.' : 'Belum ada data kebutuhan maupun ketersediaan.'}</p>`}
+    ${src && ada !== null ? `<p class="md-src">Ketersediaan: data BKN ${escH(src)}.</p>` : ''}
+    ${d.keterangan ? `<p class="md-ket">${escH(d.keterangan).replace(/\n/g,'<br>')}</p>` : ''}
     ${adminHtml}`;
-  document.getElementById('overlay').classList.add('open');document.querySelector('.sidebar')?.classList.add('detail-hidden');
+  const box = ov.querySelector('.modal'); box.scrollTop = 0;
+  ov.classList.remove('anim'); void ov.offsetWidth;
+  ov.classList.add('open'); requestAnimationFrame(() => requestAnimationFrame(() => ov.classList.add('anim')));
+  document.querySelector('.sidebar')?.classList.add('detail-hidden');
+  setTimeout(() => ov.querySelector('.modal-x')?.focus({ preventScroll:true }), 60);
 }
+function tutupDetail() { document.getElementById('overlay').classList.remove('open'); document.querySelector('.sidebar')?.classList.remove('detail-hidden'); }
 
 function closeOverlay(e) { if (e.target === document.getElementById('overlay')) { document.getElementById('overlay').classList.remove('open');document.querySelector('.sidebar')?.classList.remove('detail-hidden'); } }
 
