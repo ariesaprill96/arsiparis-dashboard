@@ -1,0 +1,18 @@
+/* ekatra · gerak: pelengkap gerak.js */
+.g-seg>*:not(.g-pill){position:relative;z-index:1}
+.g-pill{position:absolute;left:0;top:0;z-index:0;pointer-events:none;opacity:0;will-change:transform,width}
+.g-seg-pill>*:not(.g-pill){background:transparent!important;box-shadow:none!important;border-color:transparent!important}
+.g-seg-line>*:not(.g-pill){border-bottom-color:transparent!important}
+.g-pill-line{border-radius:2px}
+
+/* respons tekan: cepat saat ditekan, kembali dengan pegas */
+button:not(:disabled),[role="button"],.btn,.btn-pill,.filter-btn,a.card,.header-tabs a,.subnav button,.segmented button,.scope-switch button{
+  transition-property:transform,background-color,color,border-color,box-shadow,opacity;
+  transition-duration:.38s,.18s,.18s,.18s,.22s,.18s;transition-timing-function:cubic-bezier(.22,1,.36,1)}
+button:not(:disabled):active,[role="button"]:active,.btn:active,.btn-pill:active,.filter-btn:active{transform:scale(.97);transition-duration:.08s}
+tbody tr[onclick]:active,tbody tr[data-sx]:active,tbody tr[data-kb]:active{opacity:.75;transition:opacity .08s}
+
+@media (prefers-reduced-motion:reduce){
+  .g-pill{transition:none!important}
+  button:active,[role="button"]:active,.btn:active,.btn-pill:active,.filter-btn:active{transform:none!important}
+}

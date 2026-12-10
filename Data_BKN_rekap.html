@@ -405,6 +405,7 @@ i.a{background:var(--accent)}i.k{background:#d9dde3}
 @media (max-width:760px){.ab-card{padding:18px}.ab-cols{grid-template-columns:1fr;gap:18px}.ab-jr{grid-template-columns:92px minmax(0,1fr) 62px;gap:10px}.ab-jr>:nth-child(3),.ab-jr>:nth-child(4){display:none}
 .ab-kj{grid-template-columns:repeat(2,1fr)}.ab-kt th,.ab-kt td{display:table-cell!important}.ab-kt th:nth-child(4),.ab-kt td:nth-child(4),.ab-kt th:nth-child(5),.ab-kt td:nth-child(5){display:none!important}.ab-kt .ab-sel{display:none}.ab-kt{table-layout:fixed}.ab-kt th,.ab-kt td{padding:9px 6px}.ab-kt th{white-space:normal;font-size:9.5px}.ab-kt th:first-child{width:52%}.ab-kd td{padding:8px 6px 12px}.ab-lead p{font-size:14.5px}}
 </style>
+<link rel="stylesheet" href="./assets/gerak.css?v=20261210">
 </head>
 <body>
 <script>if(window.self!==window.top)document.documentElement.classList.add('embedded');</script>
@@ -1155,6 +1156,13 @@ $('export-btn').addEventListener('click', () => {
 
 render();
 let trenRz; addEventListener('resize', () => { clearTimeout(trenRz); trenRz = setTimeout(renderTren, 150); });
+</script>
+<script src="./assets/gerak.js?v=20261210"></script>
+<script>
+Gerak.daftar('#scope-switch');
+Gerak.daftar('.ab-seg');
+Gerak.angka('.kpi .value', el => (el.parentElement.querySelector('.label') || {}).textContent);
+Gerak.masuk(document.querySelector('main') || document.body);
 </script>
 </body>
 </html>
