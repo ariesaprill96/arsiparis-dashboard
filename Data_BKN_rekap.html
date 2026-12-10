@@ -428,6 +428,15 @@ i.a{background:var(--accent)}i.k{background:#d9dde3}
 .ctx-f{color:var(--ink-3)}.ctx-l{flex-basis:100%;font-size:12px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ctx-tag{display:table;margin:8px 0 2px;font-family:var(--font);font-size:12.5px;font-weight:600;letter-spacing:0;color:var(--accent);background:var(--accent-soft,#e8f1f8);border-radius:999px;padding:4px 11px;max-width:420px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:640px){.ctx-tag{max-width:100%}.ctx-l{display:none}}
+.saran{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:40;background:var(--surface);border:1px solid var(--line-strong);border-radius:14px;box-shadow:0 18px 40px -18px rgba(20,24,31,.35);padding:6px;max-height:min(420px,60vh);overflow:auto;animation:srIn .22s cubic-bezier(.22,1,.36,1)}
+@keyframes srIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.saran button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;border:0;background:none;text-align:left;padding:9px 10px;border-radius:9px;color:var(--ink);font-size:13.5px;cursor:pointer}
+.saran button:hover,.saran button.on{background:var(--surface-2,#f2f3f1)}
+.saran b{font-weight:600;font-size:13px;white-space:nowrap}
+.sr-n{min-width:0}.sr-n small{display:block;font-size:11.5px;color:var(--ink-3);margin-top:1px}
+.sr-n mark{background:none;color:var(--accent);font-weight:600}
+.sr-all{border-bottom:1px solid var(--line)!important;border-radius:9px 9px 0 0!important;margin-bottom:4px;color:var(--accent)!important;font-weight:600}
+.sr-kosong,.sr-more{font-size:12px;color:var(--ink-3);padding:8px 10px}
 </style>
 <link rel="stylesheet" href="./assets/gerak.css?v=20261210">
 </head>
@@ -467,7 +476,8 @@ i.a{background:var(--accent)}i.k{background:#d9dde3}
     <div class="page">
       <label class="search">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="search-input" type="search" placeholder="Cari instansi, mis. Kementerian Agama" aria-label="Cari instansi" autocomplete="off">
+        <input id="search-input" type="search" placeholder="Cari instansi, mis. Kementerian Agama" aria-label="Cari instansi" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="saran" aria-autocomplete="list">
+        <div class="saran" id="saran" role="listbox" hidden></div>
       </label>
       <div class="segmented" id="scope-switch" role="group" aria-label="Kluster instansi">
         <button type="button" data-scope="semua" class="active" aria-pressed="true">Semua</button>
@@ -611,7 +621,7 @@ const JENJANG = [
 ];
 const GROUPS = { k:'Keterampilan', a:'Keahlian' };
 const PAGE_SIZE = 50;
-const STATE = { q:'', scope:'semua', sub:'', wil:'', kab:'', sortKey:null, sortDir:'desc', showAll:false };
+const STATE = { q:'', pick:'', scope:'semua', sub:'', wil:'', kab:'', sortKey:null, sortDir:'desc', showAll:false };
 
 const $ = id => document.getElementById(id);
 const fmt = n => (n || 0).toLocaleString('id-ID');
@@ -663,7 +673,7 @@ const matchQ = r => { const q = STATE.q.trim().toLowerCase(); return !q || Strin
 
 function filtered(){
   const q = STATE.q.trim().toLowerCase();
-  let rows = DATA.records.filter(r => {
+  let rows = STATE.pick ? DATA.records.filter(r => r.nama === STATE.pick) : DATA.records.filter(r => {
     if (!inScope(r)) return false;
     return !q || String(r.nama).toLowerCase().includes(q);
   });
@@ -690,7 +700,7 @@ function summarize(rows){
   return s;
 }
 
-const isFiltered = () => STATE.q.trim() !== '' || STATE.scope !== 'semua' || STATE.sub !== '' || STATE.wil !== '' || STATE.kab !== '';
+const isFiltered = () => !!STATE.pick || STATE.q.trim() !== '' || STATE.scope !== 'semua' || STATE.sub !== '' || STATE.wil !== '' || STATE.kab !== '';
 
 function renderHero(s){
   $('kicker').textContent = `Data BKN · ${DATA.updated_at || 'Rekap terbaru'}`;
@@ -1139,10 +1149,47 @@ const MAP = (function(){
 
 /* ---------- Interaksi ---------- */
 let debounce;
+/* Saran pencarian: pilih satu instansi, atau tampilkan semua hasil. */
+const SR = { list:[], i:-1 };
+function saranBuka(){
+  const q = $('search-input').value.trim().toLowerCase(), box = $('saran');
+  if (q.length < 2 || STATE.pick){ saranTutup(); return; }
+  const cocok = DATA.records.filter(r => inScope(r) && String(r.nama).toLowerCase().includes(q));
+  const skor = r => { const n = String(r.nama).toLowerCase(); return (n.startsWith(q) ? 0 : n.split(/\s+/).some(w => w.startsWith(q)) ? 1 : 2); };
+  SR.list = cocok.slice().sort((a, b) => skor(a) - skor(b) || b.total - a.total).slice(0, 8); SR.i = -1;
+  if (!cocok.length){ box.innerHTML = '<div class="sr-kosong">Tidak ada instansi yang cocok.</div>'; box.hidden = false; return; }
+  const tebal = n => esc(n).replace(new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig'), '<mark>$1</mark>');
+  box.innerHTML = (cocok.length > 1 ? `<button type="button" class="sr-all" data-sr="all" role="option"><span>Semua hasil “${esc(q)}”</span><b class="num">${fmt(cocok.length)} instansi</b></button>` : '')
+    + SR.list.map((r, i) => `<button type="button" class="sr-it" data-sr="${i}" role="option"><span class="sr-n">${tebal(r.nama)}<small>${esc(r._sub || KL_BY_KODE[r._kode]?.label || '')}${r._prov && r._kl === 'kabkota' ? ' · ' + esc(r._prov) : ''}</small></span><b class="num">${fmt(r.total)}</b></button>`).join('')
+    + (cocok.length > SR.list.length ? `<div class="sr-more">${fmt(cocok.length - SR.list.length)} instansi lain; ketik lebih spesifik atau pilih “Semua hasil”.</div>` : '');
+  box.hidden = false; $('search-input').setAttribute('aria-expanded', 'true');
+}
+function saranTutup(){ $('saran').hidden = true; $('search-input').setAttribute('aria-expanded', 'false'); SR.i = -1; }
+function saranPilih(x){
+  if (x === 'all'){ STATE.pick = ''; STATE.q = $('search-input').value; }
+  else { const r = SR.list[x]; if (!r) return; STATE.pick = r.nama; STATE.q = ''; $('search-input').value = r.nama; }
+  STATE.showAll = false; saranTutup(); render();
+}
+function saranSorot(d){
+  const it = [...$('saran').querySelectorAll('[data-sr]')]; if (!it.length) return;
+  SR.i = (SR.i + d + it.length) % it.length; it.forEach((b, k) => b.classList.toggle('on', k === SR.i)); it[SR.i].scrollIntoView({ block:'nearest' });
+}
 $('search-input').addEventListener('input', e => {
+  STATE.pick = ''; saranBuka();
   clearTimeout(debounce);
   debounce = setTimeout(() => { STATE.q = e.target.value; STATE.showAll = false; render(); }, 120);
 });
+$('search-input').addEventListener('focus', saranBuka);
+$('search-input').addEventListener('keydown', e => {
+  if ($('saran').hidden) return;
+  if (e.key === 'ArrowDown'){ e.preventDefault(); saranSorot(1); }
+  else if (e.key === 'ArrowUp'){ e.preventDefault(); saranSorot(-1); }
+  else if (e.key === 'Enter'){ e.preventDefault(); const it = $('saran').querySelectorAll('[data-sr]')[SR.i]; saranPilih(it ? it.dataset.sr : 'all'); }
+  else if (e.key === 'Escape') saranTutup();
+});
+$('saran').addEventListener('mousedown', e => e.preventDefault());
+$('saran').addEventListener('click', e => { const b = e.target.closest('[data-sr]'); if (b) saranPilih(b.dataset.sr); });
+document.addEventListener('click', e => { if (!e.target.closest('.search')) saranTutup(); });
 function renderSub(){
   const opts = subOptions(STATE.scope), el = $('sub-select');
   el.hidden = !opts.length;
@@ -1173,7 +1220,7 @@ $('thead').addEventListener('click', e => {
 });
 $('more-btn').addEventListener('click', () => { STATE.showAll = !STATE.showAll; render(); });
 $('reset-btn').addEventListener('click', () => {
-  Object.assign(STATE, { q:'', scope:'semua', sub:'', wil:'', kab:'', sortKey:null, sortDir:'desc', showAll:false });
+  Object.assign(STATE, { q:'', pick:'', scope:'semua', sub:'', wil:'', kab:'', sortKey:null, sortDir:'desc', showAll:false });
   MAP.reset && MAP.reset();
   $('search-input').value = '';
   document.querySelectorAll('#scope-switch button').forEach(b => {
