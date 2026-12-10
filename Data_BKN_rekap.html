@@ -404,6 +404,22 @@ i.a{background:var(--accent)}i.k{background:#d9dde3}
 .ab-kj b{font-size:15px;font-weight:600}.ab-kj b small{display:inline;font-size:11.5px;color:var(--ink-3);font-weight:500}.ab-kj i{display:block;font-style:normal;font-size:12px;font-weight:600}
 @media (max-width:760px){.ab-card{padding:18px}.ab-cols{grid-template-columns:1fr;gap:18px}.ab-jr{grid-template-columns:92px minmax(0,1fr) 62px;gap:10px}.ab-jr>:nth-child(3),.ab-jr>:nth-child(4){display:none}
 .ab-kj{grid-template-columns:repeat(2,1fr)}.ab-kt th,.ab-kt td{display:table-cell!important}.ab-kt th:nth-child(4),.ab-kt td:nth-child(4),.ab-kt th:nth-child(5),.ab-kt td:nth-child(5){display:none!important}.ab-kt .ab-sel{display:none}.ab-kt{table-layout:fixed}.ab-kt th,.ab-kt td{padding:9px 6px}.ab-kt th{white-space:normal;font-size:9.5px}.ab-kt th:first-child{width:52%}.ab-kd td{padding:8px 6px 12px}.ab-lead p{font-size:14.5px}}
+.jstrip{display:grid;grid-template-columns:3fr 4fr;gap:0 28px;padding:18px 0 22px;border-top:1px solid var(--line)}
+.js-g{min-width:0}
+.js-gh{display:flex;align-items:baseline;gap:8px;padding-bottom:10px;border-bottom:2px solid var(--ink);margin-bottom:12px}
+.js-gh span{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.js-gh b{font-size:15px;font-weight:600;margin-left:auto}.js-gh small{font-size:12px;color:var(--ink-3)}
+.js-row{display:grid;gap:8px}.js-k{grid-template-columns:repeat(3,minmax(0,1fr))}.js-a{grid-template-columns:repeat(4,minmax(0,1fr))}
+.js-t{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px 11px;min-width:0;transition:transform .38s cubic-bezier(.22,1,.36,1),box-shadow .25s}
+.js-t:hover{transform:translateY(-2px);box-shadow:0 10px 22px -14px rgba(20,24,31,.3)}
+.js-l{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.js-l i{width:9px;height:9px;border-radius:3px;flex:none}
+.js-v{font-size:28px;font-weight:600;letter-spacing:-.03em;line-height:1.1;margin-top:8px;color:var(--ink)}
+.js-s{display:flex;justify-content:space-between;gap:6px;font-size:12px;color:var(--ink-3);margin-top:4px;font-variant-numeric:tabular-nums}
+.js-d{font-weight:600}.js-d.up{color:#11845b}.js-d.dn{color:#b23a2e}
+.js-note{grid-column:1/-1;font-size:11.5px;color:var(--ink-3);margin:10px 0 0}
+@media (max-width:900px){.jstrip{grid-template-columns:1fr;gap:16px}}
+@media (max-width:560px){.js-a{grid-template-columns:repeat(2,minmax(0,1fr))}.js-k{grid-template-columns:repeat(3,minmax(0,1fr))}.js-v{font-size:22px}.js-t{padding:10px 11px}.js-l{font-size:11px}}
 </style>
 <link rel="stylesheet" href="./assets/gerak.css?v=20261210">
 </head>
@@ -435,6 +451,7 @@ i.a{background:var(--accent)}i.k{background:#d9dde3}
       </div>
     </header>
 
+    <section class="jstrip" id="jstrip" aria-label="Jumlah arsiparis per jenjang"></section>
     <div class="insights" id="insights" aria-live="polite"></div>
   </div>
 
@@ -588,7 +605,7 @@ i.a{background:var(--accent)}i.k{background:#d9dde3}
 <script src="./assets/data_bkn_tren_2026.js?v=20261207"></script>
 <script src="./assets/bkn_live.js?v=20261207b"></script>
 <script src="./assets/referensi_kluster_instansi.js?v=20261021"></script>
-<script src="./assets/analitik_bkn.js?v=20261207d" defer></script>
+<script src="./assets/analitik_bkn.js?v=20261210" defer></script>
 <script src="./assets/peta_indonesia.js?v=20261021"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
@@ -695,6 +712,21 @@ function renderHero(s){
     ? `Menampilkan <b class="num">${fmt(s.n)}</b> dari ${fmt(DATA.records.length)} instansi`
     : `<b class="num">${fmt(s.n)}</b> instansi`;
   $('reset-btn').hidden = !isFiltered() && !STATE.sortKey;
+}
+
+function renderJenjangStrip(s){
+  const el = $('jstrip'); if (!el) return;
+  if (!s.total){ el.innerHTML = ''; return; }
+  // Perubahan dibanding penarikan sebelumnya hanya tersedia untuk angka nasional (tanpa filter).
+  const T = window.BKN_TREN_2026, S = T && T.snapshot, nas = !isFiltered();
+  const a = nas && S && S.length > 1 ? S[S.length - 2] : null, b = a ? S[S.length - 1] : null;
+  const delta = k => a && b && b.jenjang.total === s.total ? b.jenjang[k] - a.jenjang[k] : null;
+  const tile = j => { const v = s.j[j.key] || 0, d = delta(j.key);
+    return `<div class="js-t"><div class="js-l"><i style="background:${j.color}"></i>${j.label}</div>
+      <div class="js-v num">${fmt(v)}</div>
+      <div class="js-s"><span>${pct(v, s.total, 1)}</span>${d === null ? '' : `<span class="js-d ${d > 0 ? 'up' : d < 0 ? 'dn' : ''}" title="Dibanding ${esc(a.label)}">${d > 0 ? '▲ ' : d < 0 ? '▼ ' : ''}${d === 0 ? 'tetap' : fmt(Math.abs(d))}</span>`}</div></div>`; };
+  const grp = g => `<div class="js-g"><div class="js-gh"><span>${GROUPS[g]}</span><b class="num">${fmt(s[g])}</b><small>${pct(s[g], s.total, 0)}</small></div><div class="js-row js-${g}">${JENJANG.filter(j => j.group === g).map(tile).join('')}</div></div>`;
+  el.innerHTML = grp('k') + grp('a') + (a ? `<p class="js-note">${nas ? `Panah menunjukkan perubahan dibanding penarikan sebelumnya (${esc(a.tanggal || a.label)}).` : 'Perubahan antarperiode hanya ditampilkan tanpa filter.'}</p>` : '');
 }
 
 function renderInsights(s, rows){
@@ -911,6 +943,7 @@ function render(){
   const rows = filtered();
   const s = summarize(rows);
   renderHero(s);
+  renderJenjangStrip(s);
   renderInsights(s, rows);
   renderKpis();
   renderTren();
@@ -1162,6 +1195,8 @@ let trenRz; addEventListener('resize', () => { clearTimeout(trenRz); trenRz = se
 Gerak.daftar('#scope-switch');
 Gerak.daftar('.ab-seg');
 Gerak.angka('.kpi .value', el => (el.parentElement.querySelector('.label') || {}).textContent);
+Gerak.angka('.js-v', el => (el.parentElement.querySelector('.js-l') || {}).textContent);
+Gerak.angka('#hero-total');
 Gerak.masuk(document.querySelector('main') || document.body);
 </script>
 </body>
