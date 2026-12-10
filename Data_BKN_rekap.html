@@ -88,6 +88,8 @@ a{color:inherit}
 .insight .label{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-bottom:8px}
 .insight p{margin:0;font-family:var(--font);font-size:17px;line-height:1.45;color:var(--ink)}
 .insight p strong{font-weight:700;color:var(--accent)}
+.ins-big{font-size:30px;font-weight:600;letter-spacing:-.03em;line-height:1.1;color:var(--ink)}
+.insight p.ins-cap{font-size:13.5px;line-height:1.45;color:var(--ink-2);margin-top:4px}
 
 /* ---------- Filter ---------- */
 .filters{position:sticky;top:0;z-index:20;background:rgba(249,249,247,.92);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
@@ -420,6 +422,12 @@ i.a{background:var(--accent)}i.k{background:#d9dde3}
 .js-note{grid-column:1/-1;font-size:11.5px;color:var(--ink-3);margin:10px 0 0}
 @media (max-width:900px){.jstrip{grid-template-columns:1fr;gap:16px}}
 @media (max-width:560px){.js-a{grid-template-columns:repeat(2,minmax(0,1fr))}.js-k{grid-template-columns:repeat(3,minmax(0,1fr))}.js-v{font-size:22px}.js-t{padding:10px 11px}.js-l{font-size:11px}}
+.ctx-bar{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding-top:2px;padding-bottom:12px;font-size:13px;color:var(--ink-2)}
+.ctx-k{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.ctx-n{font-size:15px;font-weight:600;color:var(--ink)}.ctx-m{font-weight:600;color:var(--ink)}
+.ctx-f{color:var(--ink-3)}.ctx-l{flex-basis:100%;font-size:12px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctx-tag{display:table;margin:8px 0 2px;font-family:var(--font);font-size:12.5px;font-weight:600;letter-spacing:0;color:var(--accent);background:var(--accent-soft,#e8f1f8);border-radius:999px;padding:4px 11px;max-width:420px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:640px){.ctx-tag{max-width:100%}.ctx-l{display:none}}
 </style>
 <link rel="stylesheet" href="./assets/gerak.css?v=20261210">
 </head>
@@ -475,6 +483,7 @@ i.a{background:var(--accent)}i.k{background:#d9dde3}
         <button class="btn-link" type="button" id="reset-btn" hidden>Reset filter</button>
       </div>
     </div>
+    <div class="page ctx-bar" id="ctx-bar" hidden aria-live="polite"></div>
   </div>
 
   <div class="page">
@@ -484,7 +493,7 @@ i.a{background:var(--accent)}i.k{background:#d9dde3}
     <section class="block" aria-labelledby="h-tren">
       <div class="block-head">
         <div>
-          <h2 id="h-tren">Tren jumlah arsiparis</h2>
+          <h2 id="h-tren">Tren jumlah arsiparis</h2><span class="ctx-tag" data-ctx hidden></span>
           <p id="tren-sub">Jumlah arsiparis pada setiap penarikan data BKN. Grafik mengikuti filter dan pencarian di atas.</p>
         </div>
       </div>
@@ -496,7 +505,7 @@ i.a{background:var(--accent)}i.k{background:#d9dde3}
     <section class="block" aria-labelledby="h-peta">
       <div class="block-head">
         <div>
-          <h2 id="h-peta">Peta sebaran instansi daerah</h2>
+          <h2 id="h-peta">Peta sebaran instansi daerah</h2><span class="ctx-tag" data-ctx hidden></span>
           <p>Klik provinsi untuk melihat kabupaten/kota di dalamnya; klik kabupaten/kota untuk rinciannya. Pilihan di peta ikut menyaring seluruh halaman.</p>
         </div>
       </div>
@@ -521,7 +530,7 @@ i.a{background:var(--accent)}i.k{background:#d9dde3}
     <section class="block" aria-labelledby="h-komposisi">
       <div class="block-head">
         <div>
-          <h2 id="h-komposisi">Komposisi jenjang</h2>
+          <h2 id="h-komposisi">Komposisi jenjang</h2><span class="ctx-tag" data-ctx hidden></span>
           <p>Sebaran arsiparis pada tujuh jenjang, dikelompokkan dalam rumpun keterampilan dan keahlian.</p>
         </div>
       </div>
@@ -534,20 +543,10 @@ i.a{background:var(--accent)}i.k{background:#d9dde3}
       </div>
     </section>
 
-    <section class="block" aria-labelledby="h-sesuai">
-      <div class="block-head">
-        <div>
-          <h2 id="h-sesuai">Kesesuaian jenjang dengan kebutuhan</h2>
-          <p>Bukan hanya jumlah: apakah arsiparis yang ada berada di jenjang yang dibutuhkan menurut rekomendasi ANRI.</p>
-        </div>
-      </div>
-      <div class="card ab-card" id="ab-sesuai"></div>
-    </section>
-
     <section class="block" aria-labelledby="h-ranking">
       <div class="block-head">
         <div>
-          <h2 id="h-ranking">Sepuluh instansi terbesar</h2>
+          <h2 id="h-ranking">Sepuluh instansi terbesar</h2><span class="ctx-tag" data-ctx hidden></span>
           <p id="ranking-sub">Panjang batang sebanding dengan jumlah arsiparis; warna menunjukkan komposisi jenjang.</p>
         </div>
       </div>
@@ -557,7 +556,7 @@ i.a{background:var(--accent)}i.k{background:#d9dde3}
       </div>
     </section>
 
-    <section class="block" aria-labelledby="h-tabel">
+    <section class="block" aria-labelledby="h-tabel" id="sec-tabel">
       <div class="block-head">
         <div>
           <h2 id="h-tabel">Daftar instansi</h2>
@@ -596,7 +595,6 @@ i.a{background:var(--accent)}i.k{background:#d9dde3}
 <script src="./assets/data_bkn_tren_2026.js?v=20261207"></script>
 <script src="./assets/bkn_live.js?v=20261207b"></script>
 <script src="./assets/referensi_kluster_instansi.js?v=20261021"></script>
-<script src="./assets/analitik_bkn.js?v=20261210" defer></script>
 <script src="./assets/peta_indonesia.js?v=20261021"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
@@ -728,13 +726,13 @@ function renderInsights(s, rows){
   const top10 = sorted.slice(0, 10).reduce((a, r) => a + r.total, 0);
   const lead = sorted[0];
   const items = [
-    { label:'Jenjang dominan', html:`<strong>${pct(s.j[top.key], s.total, 0)}</strong> arsiparis berada di jenjang ${top.label}.` },
-    { label:'Jenjang senior', html:`Ahli Madya dan Ahli Utama hanya <strong>${fmt(senior)}</strong> orang, atau ${pct(senior, s.total)} dari total.` },
+    { label:'Jenjang terbanyak', big:pct(s.j[top.key], s.total), cap:`${top.label}, ${fmt(s.j[top.key])} orang` },
+    { label:'Ahli Madya dan Ahli Utama', big:pct(senior, s.total), cap:`${fmt(senior)} orang (Madya ${fmt(s.j.ahli_madya)}, Utama ${fmt(s.j.ahli_utama)})` },
     rows.length > 10
-      ? { label:'Konsentrasi', html:`Sepuluh instansi terbesar menampung <strong>${pct(top10, s.total, 0)}</strong> arsiparis; ${esc(lead.nama)} sendiri ${pct(lead.total, s.total, 0)}.` }
-      : { label:'Rumpun', html:`Rumpun keahlian <strong>${pct(s.a, s.total, 0)}</strong>, keterampilan ${pct(s.k, s.total, 0)}.` }
+      ? { label:'10 instansi terbesar', big:pct(top10, s.total), cap:`${esc(lead.nama)} ${pct(lead.total, s.total)} (${fmt(lead.total)} orang)` }
+      : { label:'Rumpun keahlian', big:pct(s.a, s.total), cap:`Keterampilan ${pct(s.k, s.total)}` }
   ];
-  $('insights').innerHTML = items.map(i => `<div class="insight"><div class="label">${i.label}</div><p>${i.html}</p></div>`).join('');
+  $('insights').innerHTML = items.map(i => `<div class="insight"><div class="label">${i.label}</div><div class="ins-big num">${i.big}</div><p class="ins-cap">${i.cap}</p></div>`).join('');
 }
 
 function klusterStats(){
@@ -930,6 +928,25 @@ function renderTren(){
   $('tren-side').innerHTML = side;
 }
 
+function renderKonteks(rows, s){
+  const on = isFiltered(), bar = $('ctx-bar');
+  $('sec-tabel').hidden = !on;
+  let teks = '';
+  if (on) {
+    const q = STATE.q.trim(), bag = [];
+    if (STATE.scope !== 'semua') bag.push(($('scope-switch').querySelector(`[data-scope="${STATE.scope}"]`) || {}).textContent || STATE.scope);
+    if (STATE.sub) bag.push(STATE.sub);
+    if (STATE.wil) bag.push(STATE.kab ? `${STATE.wil} › ${STATE.kab}` : STATE.wil);
+    if (q) bag.push(`“${q}”`);
+    if (rows.length === 1) teks = esc(rows[0].nama);
+    else teks = `${fmt(rows.length)} instansi`;
+    const daftar = rows.length > 1 ? rows.slice().sort((a, b) => b.total - a.total).slice(0, 4).map(r => esc(r.nama)).join(', ') + (rows.length > 4 ? `, dan ${fmt(rows.length - 4)} lainnya` : '') : '';
+    bar.innerHTML = `<span class="ctx-k">Ditampilkan</span><b class="ctx-n">${teks}</b><span class="ctx-m num">${fmt(s.total)} arsiparis</span>${bag.length ? `<span class="ctx-f">Filter: ${bag.map(esc).join(' · ')}</span>` : ''}${daftar ? `<span class="ctx-l">${daftar}</span>` : ''}`;
+    document.querySelectorAll('[data-ctx]').forEach(t => { t.hidden = false; t.textContent = rows.length === 1 ? rows[0].nama : `${fmt(rows.length)} instansi sesuai filter`; });
+  } else document.querySelectorAll('[data-ctx]').forEach(t => { t.hidden = true; });
+  bar.hidden = !on;
+}
+
 function render(){
   const rows = filtered();
   const s = summarize(rows);
@@ -945,6 +962,7 @@ function render(){
   MAP.update && MAP.update();
   renderRanking(rows);
   renderTable(rows);
+  renderKonteks(rows, s);
 }
 
 /* ---------- Peta sebaran ---------- */
@@ -1184,7 +1202,6 @@ let trenRz; addEventListener('resize', () => { clearTimeout(trenRz); trenRz = se
 <script src="./assets/gerak.js?v=20261210"></script>
 <script>
 Gerak.daftar('#scope-switch');
-Gerak.daftar('.ab-seg');
 Gerak.angka('.kpi .value', el => (el.parentElement.querySelector('.label') || {}).textContent);
 Gerak.angka('.js-v', el => (el.parentElement.querySelector('.js-l') || {}).textContent);
 Gerak.angka('#hero-total');

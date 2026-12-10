@@ -176,7 +176,7 @@
     if (H.dobel.length) html += `<p class="imp-warn">${H.dobel.length} nama instansi muncul lebih dari sekali, hanya baris pertama yang dipakai: ${daftar(H.dobel, 5)}</p>`;
     if (hilang.length) html += `<p class="imp-ket"><b>${hilang.length} instansi tidak ada lagi</b> di file ini: ${daftar(hilang)}.</p>`;
     if (timpa) html += `<p class="imp-warn">Periode <b>${esc(key)}</b> sudah ada. Menyimpan akan <b>mengganti</b> data periode itu.</p>`;
-    if (belum.length) html += `<div class="imp-sub">${belum.length} nama belum dipadankan</div><p class="imp-ket">Nama di bawah belum ada di daftar acuan, jadi belum masuk klaster/provinsi yang tepat dan belum terhubung ke rekomendasi. Pilih padanannya (isian sudah ditebak bila mirip) atau klasternya. Yang dikosongkan tetap diimpor.</p>` + editorPadanan(belum, 'imp-b', tot);
+    if (belum.length) html += `<div class="imp-sub">${belum.length} nama belum dipadankan</div><p class="imp-ket">Nama di bawah belum ada di daftar acuan, jadi belum masuk klaster/provinsi yang tepat dan belum terhubung ke rekomendasi. Pilih padanannya (terisi otomatis bila ada nama yang mirip) atau klasternya. Yang dikosongkan tetap diimpor.</p>` + editorPadanan(belum, 'imp-b', tot);
     else html += `<p class="imp-ok">Semua nama instansi sudah dikenali.</p>`;
     el.innerHTML = html;
     $('imp-simpan').disabled = false;
