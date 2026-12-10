@@ -495,6 +495,7 @@ body.v-silang #tb-wrap,body.v-silang #search-highlight{display:none}
 .sx-na{color:var(--muted)}.sx-warn{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#b96a00;color:#fff;font-size:10px;font-weight:900}
 @media(max-width:1000px){.sx-sum{grid-template-columns:1fr}.sx-qs{grid-template-columns:1fr 1fr}.sx-grid{grid-template-columns:1fr}.sx-det{position:static}.sx-cl button{grid-template-columns:1fr;gap:4px}}
 @media(max-width:560px){.sx-t{font-size:19px}.sx-zl{font-size:17px}.sx-at{font-size:18px}.sx-bands b{font-size:24px}.sx-q b{font-size:20px}.sx-tb th:nth-child(2),.sx-tb td:nth-child(2),.sx-tb th:nth-child(7),.sx-tb td:nth-child(7){display:none}}
+.multi-option.on{background:var(--ed-accent-soft,#f1f6fc)}.multi-option-name,.multi-option-group{display:block}.multi-option-name mark{background:none;color:var(--ed-accent,#0b5d96);font-weight:800}
 </style>
 <link rel="stylesheet" href="./assets/gerak.css?v=20261210">
 </head>
@@ -869,7 +870,7 @@ function tableHTML(rows){
 
 function multiSelectOptions(){
   const term=state.searchText.toLocaleLowerCase('id');
-  return DATA.filter(row=>(state.group==='all'||row.group===state.group)&&!state.selectedInstitutions.includes(row.institution)&&row.institution.toLocaleLowerCase('id').includes(term)).sort((a,b)=>a.institution.localeCompare(b.institution,'id')).slice(0,15);
+  return DATA.filter(row=>(state.group==='all'||row.group===state.group)&&!state.selectedInstitutions.includes(row.institution)&&row.institution.toLocaleLowerCase('id').includes(term)).sort((a,b)=>{const sk=r=>{const n=r.institution.toLocaleLowerCase('id');return !term?0:n.startsWith(term)?0:n.split(/[\s/(]+/).some(w=>w.startsWith(term))?1:2};return sk(a)-sk(b)||a.institution.localeCompare(b.institution,'id')}).slice(0,15);
 }
 function renderMultiSelect(){
   const chips=document.getElementById('selected-chips'),input=document.getElementById('search'),options=document.getElementById('multi-options');
@@ -879,7 +880,7 @@ function renderMultiSelect(){
   options.hidden=!state.multiOpen;
   if(!state.multiOpen)return;
   const rows=multiSelectOptions();
-  options.innerHTML=rows.length?rows.map(row=>`<button type="button" class="multi-option" data-add-institution="${escapeHTML(row.institution)}" role="option"><span><span class="multi-option-name">${escapeHTML(row.institution)}</span><span class="multi-option-group">${escapeHTML(row.group)}</span></span><span class="multi-option-add">+ Pilih</span></button>`).join(''):`<div class="multi-empty">Tidak ada ${U} lain yang cocok.</div>`;
+  options.innerHTML=rows.length?rows.map(row=>`<button type="button" class="multi-option" data-add-institution="${escapeHTML(row.institution)}" role="option"><span><span class="multi-option-name">${state.searchText.trim()?escapeHTML(row.institution).replace(new RegExp('('+state.searchText.trim().replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'),'<mark>$1</mark>'):escapeHTML(row.institution)}</span><span class="multi-option-group">${escapeHTML(row.group)}</span></span><span class="multi-option-add">+ Pilih</span></button>`).join(''):`<div class="multi-empty">Tidak ada ${U} lain yang cocok.</div>`;
 }
 function addInstitution(name){
   if(!state.selectedInstitutions.includes(name))state.selectedInstitutions.push(name);
@@ -928,7 +929,9 @@ document.getElementById('search').addEventListener('focus',()=>{state.multiOpen=
 document.getElementById('search').addEventListener('input',(event)=>{state.searchText=event.target.value;state.multiOpen=true;renderMultiSelect()});
 document.getElementById('search').addEventListener('keydown',(event)=>{
   if(event.key==='Escape'){state.multiOpen=false;renderMultiSelect();event.target.blur();return;}
-  if(event.key==='Enter'){const first=multiSelectOptions()[0];if(first){event.preventDefault();addInstitution(first.institution);}}
+  const it=[...document.querySelectorAll('#multi-options .multi-option')];
+  if(event.key==='ArrowDown'||event.key==='ArrowUp'){if(!it.length)return;event.preventDefault();let i=it.findIndex(b=>b.classList.contains('on'));i=(i+(event.key==='ArrowDown'?1:-1)+it.length)%it.length;it.forEach((b,k)=>b.classList.toggle('on',k===i));it[i].scrollIntoView({block:'nearest'});return;}
+  if(event.key==='Enter'){const on=it.find(b=>b.classList.contains('on'));const first=multiSelectOptions()[0];if(on){event.preventDefault();addInstitution(on.dataset.addInstitution);}else if(first){event.preventDefault();addInstitution(first.institution);}}
 });
 document.addEventListener('click',(event)=>{
   const add=event.target.closest('[data-add-institution]');
