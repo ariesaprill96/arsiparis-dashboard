@@ -1849,6 +1849,7 @@ body::after{
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/anri-editorial.css?v=20261020b">
 <link rel="stylesheet" href="assets/anri-dashboard.css?v=20261021c">
+<link rel="stylesheet" href="./assets/gerak.css?v=20261210">
 </head>
 <body data-anri-theme="shell">
 
@@ -2572,6 +2573,7 @@ function switchTab(tabId, el) {
   document.getElementById('panel-pengawasan-sdm').style.display = tabId==='pengawasan-sdm'?'':'none';
   document.getElementById('panel-kegiatan').style.display = tabId==='kegiatan'?'':'none';
   document.getElementById('panel-sertifikasi').style.display = tabId==='sertifikasi'?'':'none';
+  window.Gerak && Gerak.masuk(document.getElementById('panel-'+tabId));
   if (tabId==='rekomendasi-jfa'&&!iframeLoaded.rekomendasiJfa){document.getElementById('iframe-rekomendasi-jfa').src=TAB_SRCS.rekomendasiJfa;iframeLoaded.rekomendasiJfa=true;}
   if (tabId==='bkn'&&!iframeLoaded.bkn){document.getElementById('iframe-bkn').src=TAB_SRCS.bkn;iframeLoaded.bkn=true;}
   if (tabId==='pengawasan-sdm'&&!iframeLoaded.pengawasanSdm){document.getElementById('iframe-pengawasan-sdm').src=TAB_SRCS.pengawasanSdm;iframeLoaded.pengawasanSdm=true;}
@@ -2844,8 +2846,10 @@ function render() {
     document.getElementById('res-total').textContent = tf > 0 ? `- ${tf.toLocaleString('id')} total rekomendasi` : '';
     document.getElementById('results-bar').style.display = 'none';
     renderDaftar(sorted, tf);
+    if (window.__modeTampil !== 'filter' && window.Gerak) Gerak.masuk(document.getElementById('filter-view')); window.__modeTampil = 'filter';
     if (document.activeElement === document.getElementById('search')) scrollToSearchResults();
   } else {
+    if (window.__modeTampil === 'filter' && window.Gerak) requestAnimationFrame(() => Gerak.masuk(document.getElementById('home-view'))); window.__modeTampil = 'home';
     document.getElementById('home-view').style.display = 'block';
     document.getElementById('filter-view').style.display = 'none';
     document.getElementById('results-bar').style.display = 'none';
@@ -4180,6 +4184,14 @@ init();
 document.addEventListener('keydown',e=>{const t=e.target;if((e.key==='Enter'||e.key===' ')&&t&&t.getAttribute&&t.getAttribute('role')==='button'&&t.tagName!=='BUTTON'){e.preventDefault();t.click();}});
 </script>
 <script src="./assets/impor_bkn.js?v=20261207b"></script>
+<script src="./assets/gerak.js?v=20261210"></script>
+<script>
+Gerak.daftar('#header-tabs',{item:'a',gaya:'line'});
+Gerak.daftar('.dt-view',{gaya:'line'});
+Gerak.daftar('.sert-sub');
+Gerak.angka('.hstat-val');
+Gerak.angka('.stat-card .stat-value', el => (el.parentElement.querySelector('.stat-label') || {}).textContent);
+</script>
 </body>
 </html>
 
