@@ -496,6 +496,7 @@ body.v-silang #tb-wrap,body.v-silang #search-highlight{display:none}
 @media(max-width:1000px){.sx-sum{grid-template-columns:1fr}.sx-qs{grid-template-columns:1fr 1fr}.sx-grid{grid-template-columns:1fr}.sx-det{position:static}.sx-cl button{grid-template-columns:1fr;gap:4px}}
 @media(max-width:560px){.sx-t{font-size:19px}.sx-zl{font-size:17px}.sx-at{font-size:18px}.sx-bands b{font-size:24px}.sx-q b{font-size:20px}.sx-tb th:nth-child(2),.sx-tb td:nth-child(2),.sx-tb th:nth-child(7),.sx-tb td:nth-child(7){display:none}}
 </style>
+<link rel="stylesheet" href="./assets/gerak.css?v=20261210">
 </head>
 <body data-anri-theme="pengawasan">
 <main class="shell">
@@ -905,6 +906,7 @@ function render(){
 }
 document.querySelectorAll('.subnav button').forEach(button=>button.addEventListener('click',()=>{
   state.view=button.dataset.view;
+  requestAnimationFrame(()=>window.Gerak&&Gerak.masuk(document.getElementById('view-'+state.view)));
   document.querySelectorAll('.subnav button').forEach(item=>item.classList.toggle('active',item===button));
   document.querySelectorAll('.view').forEach(view=>view.classList.toggle('active',view.id===`view-${state.view}`));
   document.body.classList.toggle('v-silang',state.view==='silang');
@@ -968,6 +970,13 @@ function setScope(sc){
 document.addEventListener('click',e=>{const b=e.target.closest('[data-scope-set]');if(b&&b.dataset.scopeSet!==state.scope)setScope(b.dataset.scopeSet);});
 document.getElementById('n-kl').textContent=DATA_KL.length;document.getElementById('n-prov').textContent=DATA_PROV.length;
 render();
+</script>
+<script src="./assets/gerak.js?v=20261210"></script>
+<script>
+Gerak.daftar('.scope-switch');
+Gerak.daftar('.subnav');
+Gerak.daftar('.sort-seg');
+Gerak.masuk(document.querySelector('main') || document.body);
 </script>
 </body>
 </html>
