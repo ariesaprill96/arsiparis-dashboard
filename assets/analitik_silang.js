@@ -129,9 +129,9 @@
   // Verifikasi silang LAKE (penilaian 2025) dengan data BKN dan tabel rekomendasi ANRI.
   function cekSilang(r){
     const out = [];
-    if (r.avail === 0 && r.ada > 0) out.push({ t:'Di LAKE dinilai belum ada arsiparis, data BKN mencatat ' + fmt(r.ada) + ' arsiparis.', b:2 });
-    if (r.avail >= 3 && r.keb == null) out.push({ t:'Di LAKE dinilai sudah punya rekomendasi ANRI, tetapi rekomendasinya belum tercatat di data ANRI.', b:2 });
-    if (r.avail != null && r.avail <= 2 && r.tahun && r.tahun <= 2025) out.push({ t:'Rekomendasi ANRI sudah terbit ' + r.tahun + ', tetapi di LAKE dinilai Level ' + r.avail + ' (belum direkomendasikan).', b:1 });
+    if (r.avail === 0 && r.ada > 0) out.push({ t:'LAKE: belum ada arsiparis (Level 0). Data BKN: ' + fmt(r.ada) + ' arsiparis.', b:2 });
+    if (r.avail >= 3 && r.keb == null) out.push({ t:'LAKE: sudah memiliki rekomendasi ANRI (Level 3–4). Data ANRI: rekomendasi belum tercatat.', b:2 });
+    if (r.avail != null && r.avail <= 2 && r.tahun && r.tahun <= 2025) out.push({ t:'Data ANRI: rekomendasi terbit ' + r.tahun + '. LAKE: Level ' + r.avail + ' (belum direkomendasikan).', b:1 });
     return out;
   }
 
@@ -143,7 +143,7 @@
     let c = 0, va = 0, vb = 0; for (let i = 0; i < n; i++) { c += (a[i] - ma) * (b[i] - mb); va += (a[i] - ma) ** 2; vb += (b[i] - mb) ** 2; }
     return va && vb ? c / Math.sqrt(va * vb) : null;
   }
-  const kataRho = r => { const a = Math.abs(r); return a < .1 ? 'hampir tidak ada' : a < .3 ? 'lemah' : a < .5 ? 'sedang' : 'kuat'; };
+  const kataRho = r => { const a = Math.abs(r); return a < .1 ? 'sangat lemah' : a < .3 ? 'lemah' : a < .5 ? 'sedang' : 'kuat'; };
 
   /* ---------- tampilan ---------- */
   const ST = { scope:'kl', pilih:null, q:'all', urut:'q' };
@@ -200,8 +200,8 @@
     const tanpa = rows.filter(r => r.nhp != null && r.keb == null).length;
     const U = ST.scope === 'prov' ? 'provinsi' : 'instansi';
     return `<div class="sx-sum">
-      <div class="sx-lead"><p>Dari <b>${pts.length} ${U}</b> yang punya nilai pengawasan dan rekomendasi kebutuhan, hubungan keterisian arsiparis dengan NHP <b>${rho == null ? 'tidak dapat dihitung' : kataRho(rho) + (rho < 0 ? ' dan berlawanan arah' : '')}</b>${rho == null ? '' : ` (korelasi peringkat ${rho.toFixed(2).replace('.', ',')})`}.</p>
-      <p class="sx-note">Korelasi menunjukkan kecenderungan, bukan sebab-akibat. ${tanpa ? `${tanpa} ${U} belum punya rekomendasi kebutuhan sehingga tidak masuk grafik.` : ''}</p></div>
+      <div class="sx-lead"><p>Pada <b>${pts.length} ${U}</b> yang memiliki nilai pengawasan dan rekomendasi kebutuhan, korelasi keterisian arsiparis dengan NHP tergolong <b>${rho == null ? 'tidak dapat dihitung' : kataRho(rho) + (rho < 0 ? ' dan negatif' : '')}</b>${rho == null ? '' : ` (koefisien Spearman ${rho.toFixed(2).replace('.', ',')})`}.</p>
+      <p class="sx-note">Korelasi tidak menunjukkan hubungan sebab-akibat. ${tanpa ? `${tanpa} ${U} belum memiliki rekomendasi kebutuhan dan tidak dimasukkan ke grafik.` : ''}</p></div>
       <div class="sx-bands">${[['Keterisian < 25%', lo], ['25–50%', md], ['≥ 50%', hi]].map(([l, a]) => `<div><span>${l}</span><b>${rata(a)}</b><small>rata-rata NHP · ${a.length} ${U}</small></div>`).join('')}</div>
       <div class="sx-qs">${URUT_K.map(k => `<button type="button" class="sx-q${ST.q === k ? ' on' : ''}" data-sxq="${k}" style="--c:${KUADRAN[k].c}"><b>${cnt(k)}</b><span>${KUADRAN[k].label}</span><small>${KUADRAN[k].sub}</small></button>`).join('')}</div>
     </div>`;
@@ -211,7 +211,7 @@
     const f = rows.filter(r => r.cek.length).sort((a, b) => Math.max(...b.cek.map(c => c.b)) - Math.max(...a.cek.map(c => c.b)) || a.nama.localeCompare(b.nama));
     const U = ST.scope === 'prov' ? 'provinsi' : 'instansi';
     return `<section class="panel-x"><div class="px-head"><div><h2>Verifikasi silang LAKE dengan data ANRI dan BKN</h2>
-      <p>Penilaian ketersediaan arsiparis di LAKE 2025 dibandingkan dengan tabel rekomendasi ANRI dan data BKN terkini. Selisih bisa karena perubahan setelah penilaian, jadi gunakan sebagai bahan klarifikasi.</p></div>
+      <p>Penilaian ketersediaan arsiparis di LAKE 2025 dibandingkan dengan tabel rekomendasi ANRI dan data BKN terkini. Selisih dapat disebabkan perubahan setelah penilaian dan perlu diklarifikasi.</p></div>
       <div class="sx-badge">${f.length} ${U} perlu klarifikasi</div></div>
       ${f.length ? `<ul class="sx-cl">${f.map(r => `<li><button type="button" data-sx="${esc(r.nama)}"><span class="sx-cn">${esc(r.nama)}<small>LAKE Level ${r.avail} · ${fmt(r.ada)} arsiparis · ${r.keb ? 'rekomendasi ' + r.tahun : 'tanpa rekomendasi'}</small></span><span class="sx-ct">${r.cek.map(c => esc(c.t)).join('<br>')}</span></button></li>`).join('')}</ul>` : '<p class="empty-s">Tidak ada selisih yang terdeteksi.</p>'}
     </section>`;

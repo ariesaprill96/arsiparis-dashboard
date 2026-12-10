@@ -550,7 +550,7 @@ body.v-silang #tb-wrap,body.v-silang #search-highlight{display:none}
 <script src="./assets/pengawasan_sdm_provinsi_2025.js?v=20261114"></script>
 <script src="./assets/pengawasan_nhp_provinsi_2025.js?v=20261117"></script>
 <script src="./assets/pengawasan_nhp_pusat_2025.js?v=20261117"></script>
-<script src="./assets/analitik_silang.js?v=20261207d"></script>
+<script src="./assets/analitik_silang.js?v=20261210"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 <script src="./assets/peta_indonesia.js?v=20261021"></script>
@@ -771,9 +771,9 @@ function insightHTML(rows){
   const A=countsFor(rows,'availability'),C=countsFor(rows,'certification'),P=countsFor(rows,'achievement');
   const vA=n-A.missing,vC=n-C.missing,vP=n-P.missing;
   const cards=[
-    {key:'availability',pct:pctNum(A[4],vA),rank:pctNum(A[3]+A[4],vA),big:`${A[4]} dari ${vA}`,head:`${U} sudah di Level 4`,sub:`Arsiparis tersedia dan sedang ditambah sesuai rekomendasi ANRI. ${A[0]+A[1]} ${U} masih di Level 0–1.`},
-    P_?{key:'certification',pct:pctNum(C[3]+C[4],vC),rank:pctNum(C[3]+C[4],vC),big:`${C[3]+C[4]} dari ${vC}`,head:`provinsi dengan lebih dari 70% arsiparis LKD tersertifikasi`,sub:`${C[1]} provinsi (${pctNum(C[1],vC)}%) baru 0–50% tersertifikasi, ${C[0]} belum sama sekali.`}
-      :{key:'certification',pct:pctNum(C[4],vC),rank:pctNum(C[3]+C[4],vC),big:`${C[4]} dari ${vC}`,head:'instansi seluruh arsiparisnya tersertifikasi',sub:`${C[2]} instansi (${pctNum(C[2],vC)}%) baru 0–50% tersertifikasi, ${C[0]} belum sama sekali.`},
+    {key:'availability',pct:pctNum(A[4],vA),rank:pctNum(A[3]+A[4],vA),big:`${A[4]} dari ${vA}`,head:`${U} sudah di Level 4`,sub:`Level 4: arsiparis tersedia dan dalam penambahan sesuai rekomendasi ANRI. Level 0–1: ${A[0]+A[1]} ${U}.`},
+    P_?{key:'certification',pct:pctNum(C[3]+C[4],vC),rank:pctNum(C[3]+C[4],vC),big:`${C[3]+C[4]} dari ${vC}`,head:`provinsi dengan lebih dari 70% arsiparis LKD tersertifikasi`,sub:`Tersertifikasi 0–50%: ${C[1]} provinsi (${pctNum(C[1],vC)}%). Belum ada yang tersertifikasi: ${C[0]}.`}
+      :{key:'certification',pct:pctNum(C[4],vC),rank:pctNum(C[3]+C[4],vC),big:`${C[4]} dari ${vC}`,head:'instansi seluruh arsiparisnya tersertifikasi',sub:`Tersertifikasi 0–50%: ${C[2]} instansi (${pctNum(C[2],vC)}%). Belum ada yang tersertifikasi: ${C[0]}.`},
     {key:'achievement',pct:pctNum(P[3]+P[4],vP),rank:pctNum(P[3]+P[4],vP),big:`${P[3]+P[4]} dari ${vP}`,head:`${U} ${P_?'mengirim ke':'ikut atau berprestasi di'} tingkat nasional`,sub:`${P[4]} ${P_?'punya finalis teladan nasional':'meraih capaian tertinggi'}. ${P[0]} belum menyelenggarakan pemilihan${P.missing?`, ${P.missing} tidak dinilai`:''}.`}
   ];
   const ord=[...cards].sort((x,y)=>y.rank-x.rank);
@@ -813,8 +813,8 @@ function priorityHTML(rows){
   const list=sel&&grid[sel]?grid[sel]:null;
   const [sx,sy]=sel?sel.split('-'):[];
   const detail=list?`<div class="pg-list"><div class="pg-list-head"><strong>${list.length} ${U}</strong> · Ketersediaan L${sx}, Sertifikasi L${sy}<button type="button" data-cell-clear aria-label="Tutup daftar">×</button></div><ul>${list.map(r=>`<li>${escapeHTML(r.institution)}<span>${escapeHTML(r.group)}</span></li>`).join('')}</ul></div>`
-    :`<div class="pg-note"><div class="pg-note-big">${zone.length}</div><div class="pg-note-head">${U} sudah punya arsiparis memadai, tapi sertifikasinya ${state.scope==='prov'?'≤ 70% (arsiparis LKD)':'≤ 50%'}</div><p>Mereka ada di kotak bersorot (Ketersediaan Level 3–4, Sertifikasi Level 0–2). Arsiparisnya sudah ada, tinggal didorong ikut uji kompetensi dan sertifikasi.</p><p class="pg-hint">Klik gelembung untuk melihat daftar ${U}nya.</p></div>`;
-  return `<section class="panel-x"><div class="px-head"><div><h2>Peta prioritas pembinaan</h2><p>Setiap gelembung adalah kelompok ${U} dengan kombinasi level yang sama. Makin besar, makin banyak ${U}nya.</p></div></div><div class="pg-wrap"><div class="pg"><div class="pg-ytitle">Sertifikasi →</div><div class="pg-grid">${cells}</div><div class="pg-xtitle">Ketersediaan arsiparis →</div></div>${detail}</div></section>`;
+    :`<div class="pg-note"><div class="pg-note-big">${zone.length}</div><div class="pg-note-head">${U} dengan ketersediaan arsiparis Level 3–4 dan sertifikasi ${state.scope==='prov'?'≤ 70% (arsiparis LKD)':'≤ 50%'}</div><p>Ditandai dengan kotak bersorot (Ketersediaan Level 3–4, Sertifikasi Level 0–2). Kelompok ini dapat menjadi sasaran uji kompetensi dan sertifikasi.</p><p class="pg-hint">Klik gelembung untuk melihat daftar ${U}.</p></div>`;
+  return `<section class="panel-x"><div class="px-head"><div><h2>Peta prioritas pembinaan</h2><p>Setiap gelembung adalah kelompok ${U} dengan kombinasi level yang sama. Ukuran gelembung menunjukkan jumlah ${U}.</p></div></div><div class="pg-wrap"><div class="pg"><div class="pg-ytitle">Sertifikasi →</div><div class="pg-grid">${cells}</div><div class="pg-xtitle">Ketersediaan arsiparis →</div></div>${detail}</div></section>`;
 }
 function scoreOf(r){const v=['availability','certification','achievement'].map(k=>r[k]).filter(Number.isInteger);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null}
 function attentionHTML(rows){
