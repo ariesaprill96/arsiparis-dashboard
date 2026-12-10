@@ -134,6 +134,7 @@
   function kesesuaianHTML(){
     if (!KROWS) return '<p class="ab-muted">Memuat rekomendasi kebutuhan ANRI…</p>';
     if (KGALAT && !KROWS.length) return `<p class="ab-err">${esc(KGALAT)}</p>`;
+    if (!KROWS.length) return '<p class="ab-muted">Belum ada instansi dengan rekomendasi yang dapat dipadankan.</p>';
     const R = KROWS, nA = J.map((_, i) => R.reduce((s, r) => s + r.a[i], 0)), nK = J.map((_, i) => R.reduce((s, r) => s + r.k[i], 0));
     const TA = nA.reduce((s, x) => s + x, 0), TK = nK.reduce((s, x) => s + x, 0);
     const pj = J.map((j, i) => ({ j:j[1], a:nA[i], k:nK[i], p:nK[i] ? nA[i] / nK[i] * 100 : null }));
