@@ -2238,7 +2238,7 @@ Kegiatan ini mengacu pada Undang-Undang Nomor 43 Tahun 2009, Peraturan Pemerinta
     <div class="directory-toolbar" id="directory-toolbar">
       <div class="directory-search-wrap">
         <span class="search-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg></span>
-        <input type="text" class="search-input" id="search" aria-label="Cari instansi" placeholder="Cari instansi..." oninput="render()">
+        <input type="text" class="search-input" id="search" aria-label="Cari instansi" placeholder="Cari instansi..." oninput="PICK=null;render()">
       </div>
       <div class="directory-controls">
         <div class="sb-select-wrap directory-control">
@@ -2782,7 +2782,9 @@ function doLogout() {
 
 function onSortChange() { activeSort = document.getElementById('sort-select').value; render(); }
 
+let PICK = null; /* id instansi yang dipilih dari saran pencarian */
 function getFiltered() {
+  if (PICK != null) return ALL.filter(d => d.id === PICK);
   const q = document.getElementById('search').value.toLowerCase().trim();
   const prov = document.getElementById('prov-select').value;
   const status = document.getElementById('status-select').value;
@@ -2810,7 +2812,7 @@ function getSorted(arr) {
 }
 
 function isFiltered() {
-  return document.getElementById('search').value.trim() || document.getElementById('status-select').value || activeCat !== 'semua' || document.getElementById('prov-select').value;
+  return PICK != null || document.getElementById('search').value.trim() || document.getElementById('status-select').value || activeCat !== 'semua' || document.getElementById('prov-select').value;
 }
 
 function scrollToSearchResults() {
@@ -3457,7 +3459,7 @@ function showProgress(el){
   setupProgressFilters();
   setActiveModule(el);
   if (el) el.scrollIntoView({block:'nearest', inline:'center'});
-  activeCat = '__progress__';
+  PICK = null; activeCat = '__progress__';
   document.getElementById('home-view').style.display = 'none';
   document.getElementById('filter-view').style.display = 'none';
   document.getElementById('grafik-view').style.display = 'none'; document.getElementById('keterisian-view').style.display = 'none';
@@ -3605,7 +3607,7 @@ const CAT_SHORT2 = {'Kementerian':'Kementr.','Alat Negara':'Alat Neg.','Sekretar
 function showGrafik(el) {
   setActiveModule(el);
   if (el) el.scrollIntoView({block:'nearest', inline:'center'});
-  activeCat = '__grafik__';
+  PICK = null; activeCat = '__grafik__';
   document.getElementById('home-view').style.display = 'none';
   document.getElementById('filter-view').style.display = 'none';
   document.getElementById('progress-view').style.display = 'none';
@@ -3854,13 +3856,13 @@ function hideDirectoryChrome() {
 }
 
 function showDashboard(el) {
-  activeCat = 'semua';
+  PICK = null; activeCat = 'semua';
   setActiveModule(el || 'btn-dashboard');
   setActiveClusterButton(document.querySelector('[data-cat="semua"]'));
   const search = document.getElementById('search');
   const status = document.getElementById('status-select');
   const prov = document.getElementById('prov-select');
-  if (search) search.value = '';
+  if (search) search.value = ''; PICK = null;
   if (status) status.value = '';
   if (prov) prov.value = '';
   document.getElementById('grafik-view').style.display = 'none'; document.getElementById('keterisian-view').style.display = 'none';
@@ -3877,7 +3879,7 @@ function setCat(cat, el) {
   document.getElementById('grafik-view').style.display = 'none'; document.getElementById('keterisian-view').style.display = 'none';
   document.getElementById('progress-view').style.display = 'none';
   document.getElementById('stat-row').style.display = '';
-  activeCat = cat;
+  PICK = null; activeCat = cat;
   setActiveModule('btn-dashboard');
   setActiveClusterButton(el || clusterButtonFor(cat));
   if (el) el.scrollIntoView({block:'nearest', inline:'center'});
@@ -4184,6 +4186,20 @@ init();
 document.addEventListener('keydown',e=>{const t=e.target;if((e.key==='Enter'||e.key===' ')&&t&&t.getAttribute&&t.getAttribute('role')==='button'&&t.tagName!=='BUTTON'){e.preventDefault();t.click();}});
 </script>
 <script src="./assets/impor_bkn.js?v=20261210"></script>
+<script src="./assets/saran_cari.js?v=20261210"></script>
+<script>
+Saran.pasang({
+  input: document.getElementById('search'),
+  ambil: q => ALL.filter(d => {
+    if (activeCat === '__pusat__' && !PUSAT_CATEGORIES.includes(d.kategori)) return false;
+    if (activeCat === '__daerah__' && !DAERAH_CATEGORIES.includes(d.kategori)) return false;
+    if (!['semua','__pusat__','__daerah__'].includes(activeCat) && d.kategori !== activeCat) return false;
+    return d.nama.toLowerCase().includes(q);
+  }).map(d => ({ id:d.id, nama:d.nama, sub:[d.kategori, d.provinsi, isRek(d) ? 'Rekomendasi ' + (d.tahun || '') : 'Belum ada rekomendasi'].filter(Boolean).join(' · '), nilai:d.total || null })),
+  labelNilai: 'kebutuhan',
+  pilih: (item) => { PICK = item === 'all' ? null : item.id; render(); }
+});
+</script>
 <script src="./assets/gerak.js?v=20261210"></script>
 <script>
 Gerak.daftar('#header-tabs',{item:'a',gaya:'line'});
