@@ -145,15 +145,15 @@
     const lim = KS.semua ? list.length : 12;
     const det = r => `<tr class="ab-kd"><td colspan="5"><div class="ab-kj">${r.per.map(x => `<div><span>${x.j}</span><b>${fmt(x.a)}<small> / ${fmt(x.k)}</small></b><i class="${x.g > 0 ? 'up' : x.g < 0 ? 'dn' : ''}">${x.g ? sgn(x.g) : 'sesuai'}</i></div>`).join('')}</div></td></tr>`;
     return `<div class="ab-ks">
-      <div class="ab-lead"><p>Di <b>${fmt(R.length)} instansi</b> yang punya rekomendasi kebutuhan, arsiparis yang tersedia ${pc(TA / TK * 100)} dari kebutuhan. Tetapi keterisiannya tidak merata antarjenjang: <b>${rendah.map(x => `${x.j} ${pc(x.p)}`).join('</b> dan <b>')}</b>, sementara <b>${tinggi.j} ${pc(tinggi.p)}</b>.</p>
-        <p class="ab-muted">Dihitung hanya untuk instansi yang punya rekomendasi, dengan data BKN terkini.</p></div>
+      <div class="ab-lead"><p>Keterisian keseluruhan <b>${pc(TA / TK * 100)}</b> di ${fmt(R.length)} instansi yang memiliki rekomendasi. Terendah: <b>${rendah.map(x => `${x.j} ${pc(x.p)}`).join('</b>, <b>')}</b>. Tertinggi: <b>${tinggi.j} ${pc(tinggi.p)}</b>.</p>
+        <p class="ab-muted">Cakupan: instansi yang memiliki rekomendasi; ketersediaan dari data BKN terkini.</p></div>
       <div class="ab-jt" role="table" aria-label="Kebutuhan dan ketersediaan per jenjang">
         <div class="ab-jr ab-jh" role="row"><span role="columnheader">Jenjang</span><span role="columnheader">Tersedia dan kebutuhan</span><span role="columnheader" class="n">Tersedia</span><span role="columnheader" class="n">Kebutuhan</span><span role="columnheader" class="n">Keterisian</span></div>
         ${pj.map(x => `<div class="ab-jr" role="row"><span role="cell">${x.j}</span><span role="cell" class="ab-jb"><i class="a" style="width:${x.a / maxV * 100}%"></i><i class="k" style="width:${x.k / maxV * 100}%"></i></span><span role="cell" class="n">${fmt(x.a)}</span><span role="cell" class="n">${fmt(x.k)}</span><span role="cell" class="n"><b class="${x.p >= 100 ? 'up' : x.p < 50 ? 'dn' : ''}">${pc(x.p)}</b></span></div>`).join('')}
         <div class="ab-leg"><span><i class="a"></i>Tersedia (BKN)</span><span><i class="k"></i>Kebutuhan (rekomendasi)</span></div>
       </div>
-      <div class="ab-kh"><div><h3>${KS.mode === 'cukup' ? `${cukup.length} instansi jumlahnya cukup, jenjangnya tidak sesuai` : 'Semua instansi menurut selisih komposisi'}</h3>
-        <p class="ab-muted">${KS.mode === 'cukup' ? 'Keterisian total ≥ 80%, tetapi selisih komposisi ≥ 30%. ' : ''}Selisih komposisi = bagian arsiparis yang harus "berpindah" jenjang agar susunannya sama dengan kebutuhan (0% berarti sama persis). Klik baris untuk rincian per jenjang.</p></div>
+      <div class="ab-kh"><div><h3>${KS.mode === 'cukup' ? `${cukup.length} instansi dengan jumlah memadai, komposisi jenjang tidak sesuai` : 'Semua instansi menurut selisih komposisi'}</h3>
+        <p class="ab-muted">${KS.mode === 'cukup' ? 'Keterisian total ≥ 80%, tetapi selisih komposisi ≥ 30%. ' : ''}Selisih komposisi: persentase arsiparis yang perlu bergeser jenjang agar komposisinya sama dengan kebutuhan (0% berarti sama). Klik baris untuk rincian per jenjang.</p></div>
         <div class="ab-seg" role="group" aria-label="Tampilkan"><button type="button" data-km="cukup" aria-pressed="${KS.mode === 'cukup'}">Jumlah cukup</button><button type="button" data-km="semua" aria-pressed="${KS.mode === 'semua'}">Semua instansi</button></div></div>
       <div class="ab-tw"><table class="ab-kt"><thead><tr><th>Instansi</th><th class="n">Keterisian total</th><th class="n">Selisih komposisi</th><th>Paling kurang</th><th>Paling berlebih</th></tr></thead><tbody>
         ${list.slice(0, lim).map(r => `<tr data-kb="${esc(r.n)}" class="${KS.buka === r.n ? 'on' : ''}"><td><b>${esc(r.n)}</b><small>rekomendasi ${r.tahun || '—'}</small></td><td class="n">${pc(r.p)}<small>${fmt(r.A)} / ${fmt(r.K)}</small></td><td class="n"><span class="ab-sel"><i style="width:${Math.min(100, r.sel)}%"></i></span>${pc(r.sel)}</td>

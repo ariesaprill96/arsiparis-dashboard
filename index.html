@@ -322,23 +322,23 @@ footer{padding:0 0 0}
   <div class="wrap">
     <div class="kepala tengah">
       <h2 class="kabur" data-kabur>Dibuat untuk <em>semua</em></h2>
-      <p class="sub muncul">Dari instansi yang menghitung kebutuhan sampai pimpinan yang memantau keterisian.</p>
+      <p class="sub muncul">Untuk instansi yang menghitung kebutuhan, pembina kearsipan, dan pimpinan.</p>
     </div>
     <div class="bento">
       <a class="kotak k2 muncul" href="dashboard.html#kalkulator">
         <div class="vis"><div class="form">
           <div>Arsip diciptakan <b class="num">12.400</b></div><div>Arsip dipindahkan <b class="num">3.150</b></div><div>Layanan arsip <b class="num">860</b></div>
           <div class="hs">Kebutuhan <b class="num">7 arsiparis</b></div></div></div>
-        <div class="tk"><h3>Untuk instansi</h3><p>Hitung kebutuhan dari beban kerja, impor dari Excel, kirim ke ANRI.</p></div><span class="pn" aria-hidden="true">→</span>
+        <div class="tk"><h3>Untuk instansi</h3><p>Penghitungan kebutuhan berdasarkan beban kerja, impor Excel, dan pengiriman ke ANRI.</p></div><span class="pn" aria-hidden="true">→</span>
       </a>
       <a class="kotak k2 muncul" href="dashboard.html">
         <div class="vis"><span class="pil"><b style="background:var(--biru)">✓</b><span><span class="num" data-a="ada">343</span> instansi direkomendasi</span></span>
           <div class="batang" id="batang-thn"></div></div>
-        <div class="tk"><h3>Untuk pembina kearsipan</h3><p>Catat dan telusuri rekomendasi per instansi, kluster, dan tahun.</p></div><span class="pn" aria-hidden="true">→</span>
+        <div class="tk"><h3>Untuk pembina kearsipan</h3><p>Rekomendasi per instansi, kluster, dan tahun.</p></div><span class="pn" aria-hidden="true">→</span>
       </a>
       <a class="kotak k2 muncul" href="dashboard.html#keterisian">
         <div class="vis"><div class="cincin"><svg viewBox="0 0 120 120"><circle class="a" cx="60" cy="60" r="50"/><circle class="b" id="cincin" cx="60" cy="60" r="50"/></svg><span class="num" data-a="persen">30%</span></div></div>
-        <div class="tk"><h3>Untuk pimpinan</h3><p>Lihat seberapa terisi kebutuhan arsiparis, nasional sampai kabupaten/kota.</p></div><span class="pn" aria-hidden="true">→</span>
+        <div class="tk"><h3>Untuk pimpinan</h3><p>Keterisian kebutuhan arsiparis tingkat nasional sampai kabupaten/kota.</p></div><span class="pn" aria-hidden="true">→</span>
       </a>
       <a class="kotak k4 lebar muncul" href="dashboard.html#grafik">
         <div class="vis"><div class="mini" id="mini"></div></div>
@@ -397,7 +397,7 @@ footer{padding:0 0 0}
   <div class="wrap" style="max-width:1240px">
     <div class="kaki">
       <div class="kaki-atas">
-        <div><p class="tag">Data Jabatan Fungsional Arsiparis Indonesia, dalam satu tempat.</p></div>
+        <div><p class="tag">Data Jabatan Fungsional Arsiparis Indonesia.</p></div>
         <div><h4>Data</h4><ul>
           <li><a href="dashboard.html">Dashboard</a></li><li><a href="dashboard.html#grafik">Grafik Statistik</a></li>
           <li><a href="dashboard.html#keterisian">Peta Keterisian</a></li><li><a href="dashboard.html#bkn">Data BKN</a></li></ul></div>
@@ -460,9 +460,9 @@ footer{padding:0 0 0}
   const FITUR = [
     { id:'dashboard', nama:'Dashboard', lbl:'Rekomendasi', judul:'Rekomendasi kebutuhan setiap instansi', teks:'Telusuri rekomendasi ANRI per kluster, provinsi, dan jenjang jabatan. Buka detail instansi untuk melihat surat dan rinciannya.', img:'dashboard', href:'dashboard.html',
       st:() => [['Instansi tercatat', nf(ANGKA.instansi)], ['Formasi direkomendasikan', nf(ANGKA.formasi)]] },
-    { id:'kalkulator', nama:'Penghitungan JFA', lbl:'Kalkulator', judul:'Hitung kebutuhan dari beban kerja', teks:'Formulir untuk instansi pusat dan daerah, termasuk unit kerja berjenjang. Bisa impor dari Excel lama, lalu dikirim ke ANRI.', img:'kalkulator', href:'dashboard.html#kalkulator',
+    { id:'kalkulator', nama:'Penghitungan JFA', lbl:'Kalkulator', judul:'Hitung kebutuhan dari beban kerja', teks:'Formulir untuk instansi pusat dan daerah, termasuk unit kerja berjenjang. Isian dapat diimpor dari formulir Excel dan dikirim ke ANRI.', img:'kalkulator', href:'dashboard.html#kalkulator',
       st:() => [['Formulir', 'Pusat & daerah'], ['Hasil', 'Per jenjang']] },
-    { id:'bkn', nama:'Data BKN', lbl:'Ketersediaan', judul:'Arsiparis yang tersedia saat ini', teks:'Rekap pejabat fungsional arsiparis per instansi dan jenjang dari data BKN, siap dibandingkan dengan rekomendasi.', img:'bkn', href:'dashboard.html#bkn',
+    { id:'bkn', nama:'Data BKN', lbl:'Ketersediaan', judul:'Arsiparis yang tersedia saat ini', teks:'Rekap pejabat fungsional arsiparis per instansi dan jenjang dari data BKN untuk dibandingkan dengan rekomendasi ANRI.', img:'bkn', href:'dashboard.html#bkn',
       st:() => [['Arsiparis', nf(ANGKA.bkn)], ['Instansi', nf(ANGKA.bknInstansi)]] },
     { id:'pengawasan', nama:'Pengawasan', lbl:'LAKE 2025', judul:'Penilaian SDM kearsipan di instansi', teks:'Hasil pengawasan kearsipan aspek SDM: ketersediaan, sertifikasi, dan capaian arsiparis di tiap instansi yang dinilai.', img:'pengawasan', href:'dashboard.html#pengawasan',
       st:() => [['Instansi dinilai', nf(ANGKA.pengawasan)], ['Tahun', '2025']] },
