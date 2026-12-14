@@ -426,6 +426,7 @@ i.a{background:var(--accent)}i.k{background:#d9dde3}
 .ctx-k{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
 .ctx-n{font-size:15px;font-weight:600;color:var(--ink)}.ctx-m{font-weight:600;color:var(--ink)}
 .ctx-f{color:var(--ink-3)}.ctx-l{flex-basis:100%;font-size:12px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctx-tag[hidden]{display:none!important}
 .ctx-tag{display:table;margin:8px 0 2px;font-family:var(--font);font-size:12.5px;font-weight:600;letter-spacing:0;color:var(--accent);background:var(--accent-soft,#e8f1f8);border-radius:999px;padding:4px 11px;max-width:420px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:640px){.ctx-tag{max-width:100%}.ctx-l{display:none}}
 .saran{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:40;background:var(--surface);border:1px solid var(--line-strong);border-radius:14px;box-shadow:0 18px 40px -18px rgba(20,24,31,.35);padding:6px;max-height:min(420px,60vh);overflow:auto;animation:srIn .22s cubic-bezier(.22,1,.36,1)}
@@ -437,6 +438,41 @@ i.a{background:var(--accent)}i.k{background:#d9dde3}
 .sr-n mark{background:none;color:var(--accent);font-weight:600}
 .sr-all{border-bottom:1px solid var(--line)!important;border-radius:9px 9px 0 0!important;margin-bottom:4px;color:var(--accent)!important;font-weight:600}
 .sr-kosong,.sr-more{font-size:12px;color:var(--ink-3);padding:8px 10px}
+.view-switch-wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-top:28px}
+.vs-note{font-size:12.5px;color:var(--ink-3)}
+body.v-profil #jstrip,body.v-profil #insights{display:none}
+.pf-kpis{display:grid;grid-template-columns:repeat(4,1fr);margin:32px 0 8px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.pf-kpi{padding:22px 24px}.pf-kpi+.pf-kpi{border-left:1px solid var(--line)}
+.pf-kpi .label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.pf-kpi .value{font-size:34px;font-weight:600;letter-spacing:-.03em;line-height:1.1;margin-top:10px;color:var(--ink)}
+.pf-kpi .sub{font-size:12.5px;color:var(--ink-3);margin-top:4px}
+.pf-card{padding:24px 28px}.pf-empty{padding:28px;color:var(--ink-3);margin-top:32px}
+.pf-ch{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);padding-bottom:10px;border-bottom:2px solid var(--ink);margin-bottom:6px}
+.pf-g{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.pf-g2{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.pf-g3{grid-template-columns:1fr 1fr}
+.pf-rows{display:grid}
+.pf-row{display:grid;grid-template-columns:minmax(120px,1.1fr) minmax(0,1.4fr) 64px 52px;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.pf-row:last-child{border-bottom:0}.pf-row.hl .pf-l{font-weight:700;color:var(--accent)}.pf-row.hl .pf-b i{background:var(--accent)}
+.pf-l{display:flex;align-items:center;gap:8px;min-width:0}.pf-l i{width:10px;height:10px;border-radius:3px;flex:none}
+.pf-b{height:8px;background:var(--surface-2);border-radius:4px;overflow:hidden}.pf-b i{display:block;height:100%;background:var(--ink-2);border-radius:4px;transform-origin:left;animation:pfGrow .7s cubic-bezier(.22,1,.36,1) both}
+@keyframes pfGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.pf-row b,.pf-st b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}.pf-p{text-align:right;font-size:12.5px;color:var(--ink-3)}
+.pf-st{display:grid;grid-template-columns:130px minmax(0,1fr) 72px 72px 64px;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.pf-st.pf-h{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);border-bottom:2px solid var(--ink);padding-top:0}
+.pf-st.pf-h .num{text-align:right}.pf-st.pf-t{border-bottom:0;font-weight:700}
+.pf-sb{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--surface-2);gap:1px}.pf-sb i{display:block;height:100%;animation:pfGrow .7s cubic-bezier(.22,1,.36,1) both;transform-origin:left}
+.pf-sb .pns,.pf-leg .pns{background:var(--ink)}.pf-sb .pppk,.pf-leg .pppk{background:var(--accent)}
+.pf-leg{font-weight:600;letter-spacing:0;text-transform:none;font-size:12px;color:var(--ink-3);display:flex;align-items:center;gap:6px;flex-wrap:wrap}.pf-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-left:6px}
+.pf-cols{display:flex;align-items:flex-end;gap:6px;height:220px;padding-top:24px}
+.pf-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.pf-col i{display:block;width:100%;background:var(--accent);border-radius:4px 4px 0 0;min-height:1px;transform-origin:bottom;animation:pfUp .7s cubic-bezier(.22,1,.36,1) both}
+@keyframes pfUp{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.pf-col span{font-size:10.5px;color:var(--ink-2);margin-bottom:4px;white-space:nowrap}.pf-col em{font-style:normal;font-size:11px;color:var(--ink-3);margin-top:6px;white-space:nowrap}
+.pf-note{font-size:12.5px;color:var(--ink-3);margin:12px 0 0}
+.pf-src{font-size:12px;color:var(--ink-3);margin:40px 0 24px}
+@media (max-width:900px){.pf-kpis{grid-template-columns:repeat(2,1fr)}.pf-kpi:nth-child(3){border-left:0}.pf-kpi:nth-child(n+3){border-top:1px solid var(--line)}.pf-g,.pf-g2,.pf-g3{grid-template-columns:1fr}}
+@media (max-width:560px){.pf-card{padding:18px}.pf-kpi{padding:16px}.pf-kpi .value{font-size:26px}
+ .pf-st{grid-template-columns:96px minmax(0,1fr) 52px 52px;gap:8px;font-size:13px}.pf-st>:nth-child(5){display:none}.pf-st.pf-h .pf-leg{display:none}
+ .pf-row{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 52px;gap:8px;font-size:13px}.pf-row .pf-p{display:none}.pf-col span{display:none}.pf-col em{font-size:9.5px}}
 </style>
 <link rel="stylesheet" href="./assets/gerak.css?v=20261210">
 </head>
@@ -456,6 +492,13 @@ i.a{background:var(--accent)}i.k{background:#d9dde3}
 
 <main>
   <div class="page">
+    <div class="view-switch-wrap">
+      <div class="segmented" id="view-switch" role="group" aria-label="Tampilan data BKN">
+        <button type="button" data-view="rekap" class="active" aria-pressed="true">Rekap bulanan</button>
+        <button type="button" data-view="profil" aria-pressed="false">Profil arsiparis</button>
+      </div>
+      <span class="vs-note" id="vs-note"></span>
+    </div>
     <header class="hero">
       <div>
         <div class="kicker" id="kicker">Data BKN</div>
@@ -496,7 +539,8 @@ i.a{background:var(--accent)}i.k{background:#d9dde3}
     <div class="page ctx-bar" id="ctx-bar" hidden aria-live="polite"></div>
   </div>
 
-  <div class="page">
+  <div class="page" id="profil-view" hidden></div>
+  <div class="page" id="rekap-view">
     <section class="kpis" id="kpis" aria-label="Ringkasan per kluster"></section>
 
 
@@ -621,7 +665,7 @@ const JENJANG = [
 ];
 const GROUPS = { k:'Keterampilan', a:'Keahlian' };
 const PAGE_SIZE = 50;
-const STATE = { q:'', pick:'', scope:'semua', sub:'', wil:'', kab:'', sortKey:null, sortDir:'desc', showAll:false };
+const STATE = { view:'rekap', q:'', pick:'', scope:'semua', sub:'', wil:'', kab:'', sortKey:null, sortDir:'desc', showAll:false };
 
 const $ = id => document.getElementById(id);
 const fmt = n => (n || 0).toLocaleString('id-ID');
@@ -703,7 +747,7 @@ function summarize(rows){
 const isFiltered = () => !!STATE.pick || STATE.q.trim() !== '' || STATE.scope !== 'semua' || STATE.sub !== '' || STATE.wil !== '' || STATE.kab !== '';
 
 function renderHero(s){
-  $('kicker').textContent = `Data BKN · ${DATA.updated_at || 'Rekap terbaru'}`;
+  $('kicker').textContent = STATE.view === 'profil' && window.PROFIL_META ? `Data BKN per arsiparis · ${PROFIL_META.periode}` : `Data BKN · ${DATA.updated_at || 'Rekap terbaru'}`;
   $('hero-total').textContent = fmt(s.total);
   $('hero-instansi').textContent = fmt(s.n);
   $('source-note').textContent = `Sumber: BKN, ${DATA.updated_at || 'rekap terbaru'}.`;
@@ -957,6 +1001,29 @@ function renderKonteks(rows, s){
   bar.hidden = !on;
 }
 
+/* ---------- Sub-tab: Rekap bulanan / Profil arsiparis ---------- */
+const H1_REKAP = document.querySelector('.hero h1').innerHTML, P_REKAP = document.querySelector('.hero p').innerHTML;
+function muatSkrip(src){ return new Promise((ok, no) => { const el = document.createElement('script'); el.src = src; el.onload = ok; el.onerror = no; document.head.appendChild(el); }); }
+async function setView(v){
+  STATE.view = v;
+  document.querySelectorAll('#view-switch button').forEach(b => { const on = b.dataset.view === v; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
+  if (v === 'profil' && !window.BKN_PROFIL){
+    $('vs-note').textContent = 'Memuat data profil…';
+    try { await muatSkrip('./assets/data_bkn_profil.js?v=20261214'); await muatSkrip('./assets/bkn_profil.js?v=20261214'); }
+    catch(e){ $('vs-note').textContent = 'Data profil gagal dimuat.'; return; }
+  }
+  const prof = v === 'profil';
+  document.body.classList.toggle('v-profil', prof);
+  $('profil-view').hidden = !prof; $('rekap-view').hidden = prof;
+  document.querySelector('.hero h1').innerHTML = prof ? 'Profil Arsiparis Indonesia, <em>status, masa kerja</em>, dan pendidikan.' : H1_REKAP;
+  document.querySelector('.hero p').innerHTML = prof ? 'Rekap dari data BKN per arsiparis: status kepegawaian, masa kerja, lama di jenjang, pendidikan, dan golongan. Gunakan pencarian dan filter untuk melihat satu instansi atau satu kelompok.' : P_REKAP;
+  $('vs-note').textContent = prof && window.PROFIL_META ? `Data ${PROFIL_META.periode} · diperbarui per triwulan` : `Data ${DATA.updated_at || ''} · diperbarui per bulan`;
+  render();
+  window.Gerak && Gerak.masuk(prof ? $('profil-view') : $('rekap-view'));
+}
+$('vs-note').textContent = `Data ${DATA.updated_at || ''} · diperbarui per bulan`;
+document.getElementById('view-switch').addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (b && b.dataset.view !== STATE.view) setView(b.dataset.view); });
+
 function render(){
   const rows = filtered();
   const s = summarize(rows);
@@ -972,6 +1039,7 @@ function render(){
   MAP.update && MAP.update();
   renderRanking(rows);
   renderTable(rows);
+  if (STATE.view === 'profil' && window.renderProfil) renderProfil(rows);
   renderKonteks(rows, s);
 }
 
@@ -1249,6 +1317,7 @@ let trenRz; addEventListener('resize', () => { clearTimeout(trenRz); trenRz = se
 <script src="./assets/gerak.js?v=20261210"></script>
 <script>
 Gerak.daftar('#scope-switch');
+Gerak.daftar('#view-switch');
 Gerak.angka('.kpi .value', el => (el.parentElement.querySelector('.label') || {}).textContent);
 Gerak.angka('.js-v', el => (el.parentElement.querySelector('.js-l') || {}).textContent);
 Gerak.angka('#hero-total');
