@@ -1038,7 +1038,7 @@ async function setView(v){
   document.querySelectorAll('#view-switch button').forEach(b => { const on = b.dataset.view === v; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
   if (v === 'profil' && !window.BKN_PROFIL){
     $('vs-note').textContent = 'Memuat data profil…';
-    try { await muatSkrip('./assets/data_bkn_profil.js?v=20261214c'); await muatSkrip('./assets/bkn_profil.js?v=20261214c'); }
+    try { await muatSkrip('./assets/data_bkn_profil.js?v=20261214d'); await muatSkrip('./assets/bkn_profil.js?v=20261214d'); }
     catch(e){ $('vs-note').textContent = 'Data profil gagal dimuat.'; return; }
   }
   const prof = v === 'profil';
