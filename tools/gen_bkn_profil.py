@@ -1,11 +1,14 @@
 # Membuat assets/data_bkn_profil.js dari CSV data BKN per arsiparis (triwulanan).
-# Pakai: python3 tools/gen_bkn_profil.py Backup.csv assets/data_bkn_profil.js
+# Pakai: python3 tools/gen_bkn_profil.py Backup.csv assets/data_bkn_profil.js [YYYY-MM-DD tanggal data]
 # Disimpan per arsiparis dalam bentuk kolom ringkas, tanpa nama/NIP/UNOR/jurusan persis/tanggal lengkap.
 import pandas as pd,json,re,sys
 SRC=sys.argv[1]; OUT=sys.argv[2]
 d=pd.read_csv(SRC,sep=';',encoding='utf-8-sig',dtype=str).fillna('-')
-src=d['Sumber'].mode()[0]; m=re.search(r'(\d{4})(\d{2})',src); Y,M=int(m.group(1)),int(m.group(2))
-REF=pd.Timestamp(Y,M,1)+pd.offsets.MonthEnd(0)
+src=d['Sumber'].mode()[0]
+if len(sys.argv)>3: REF=pd.Timestamp(sys.argv[3])  # tanggal penarikan data sebenarnya
+else:
+    m=re.search(r'(\d{4})(\d{2})',src); REF=pd.Timestamp(int(m.group(1)),int(m.group(2)),1)+pd.offsets.MonthEnd(0)
+Y,M=REF.year,REF.month
 BL=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember']
 JEN=['Arsiparis Terampil','Arsiparis Mahir','Arsiparis Penyelia','Arsiparis Ahli Pertama','Arsiparis Ahli Muda','Arsiparis Ahli Madya','Arsiparis Ahli Utama']
 TP=['SLTA','Diploma I/II','Diploma III','Diploma IV','S-1','S-2','S-3']
@@ -51,7 +54,7 @@ for i,r in d.iterrows():
     t=tp(r['Tingkat Pendidikan']); C['t'].append(t); C['r'].append(rumpun(r['Pendidikan'],t))
     C['mk'].append(n10(mk[i])); C['lj'].append(n10(lj[i])); C['lg'].append(n10(lg[i]))
     C['k'].append(-1 if kh in ('Aktif','PPPK Aktif') else (2 if 'hukuman' in kh.lower() else KED.get(kh,2)))
-meta={'sumber':src,'periode':f'{BL[M-1]} {Y}','tahun':Y,'acuan_label':f'{REF.day} {BL[M-1]} {Y}','jumlah':len(d),'usia':usia is not None,
+meta={'sumber':src,'periode':f'{REF.day} {BL[M-1]} {Y}','tahun':Y,'acuan_label':f'{REF.day} {BL[M-1]} {Y}','jumlah':len(d),'usia':usia is not None,
  'jenjang':[j.replace('Arsiparis ','') for j in JEN],'gol':['II','III','IV','VI','VII','IX','X','XI'],'tp':TP,'rp':RNAMES,
  'kl':['Tugas belajar','CLTN','Hukuman disiplin','Pemberhentian sementara'],'bup':[58,58,58,58,58,60,65]}
 js=('/* Data BKN per arsiparis '+meta['periode']+' ('+src+'), tanpa nama, NIP, unit kerja, jurusan persis, dan tanggal lengkap.\n'
