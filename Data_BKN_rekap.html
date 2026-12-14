@@ -483,6 +483,25 @@ body.v-profil #jstrip,body.v-profil #insights{display:none}
 .pf-pr .num{text-align:right;font-variant-numeric:tabular-nums}.pf-pr b{font-weight:700}
 .pf-pr.pf-h{font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3);border-bottom:2px solid var(--ink);padding-top:0}
 @media (max-width:560px){.pf-pr{grid-template-columns:76px repeat(6,minmax(0,1fr)) 40px;gap:4px;font-size:12px}.pf-pr.pf-h{font-size:9px}}
+.pf-filter{margin-top:32px;padding:20px 24px}
+.pf-fh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:12px;border-bottom:2px solid var(--ink);margin-bottom:14px}
+.pf-ft{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin-right:12px}.pf-fn{font-size:14px;color:var(--ink-2)}.pf-fn b{font-size:18px;color:var(--ink)}
+.pf-fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 28px}
+.pf-fg.pf-wide{grid-column:span 2}.pf-fg.pf-full{grid-column:1/-1}
+.pf-fl{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-bottom:8px}.pf-fl b{text-transform:none;letter-spacing:0;color:var(--accent);margin-left:6px}
+.pf-chips{display:flex;flex-wrap:wrap;gap:6px}
+.pf-chip{border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-2);border-radius:999px;padding:6px 12px;font-size:13px;min-height:32px;cursor:pointer}
+.pf-chip:hover{border-color:var(--ink-3);color:var(--ink)}.pf-chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.pf-dr{position:relative;height:32px}
+.pf-dr-tr{position:absolute;left:8px;right:8px;top:14px;height:4px;border-radius:2px;background:var(--surface-2)}.pf-dr-tr i{position:absolute;top:0;bottom:0;background:var(--accent);border-radius:2px}
+.pf-dr input{position:absolute;left:0;right:0;top:6px;width:100%;margin:0;background:none;pointer-events:none;-webkit-appearance:none;appearance:none;height:20px}
+.pf-dr input::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid var(--accent);box-shadow:0 1px 3px rgba(0,0,0,.2);cursor:grab}
+.pf-dr input::-moz-range-thumb{pointer-events:auto;width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid var(--accent);cursor:grab}
+.pf-dr input::-webkit-slider-runnable-track{background:none}.pf-dr input::-moz-range-track{background:none}
+.pf-more{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}.pf-more summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--accent);list-style:none}.pf-more summary::-webkit-details-marker{display:none}
+.pf-more summary::before{content:'+ '}.pf-more[open] summary::before{content:'– '}.pf-more summary span{color:var(--ink-3);font-weight:500}.pf-more[open] .pf-fgrid{margin-top:14px}
+@media (max-width:900px){.pf-fgrid{grid-template-columns:1fr 1fr}.pf-fg.pf-wide{grid-column:1/-1}}
+@media (max-width:560px){.pf-filter{padding:16px}.pf-fgrid{grid-template-columns:1fr}.pf-fh{flex-direction:column;align-items:flex-start}}
 </style>
 <link rel="stylesheet" href="./assets/gerak.css?v=20261210">
 </head>
@@ -1019,7 +1038,7 @@ async function setView(v){
   document.querySelectorAll('#view-switch button').forEach(b => { const on = b.dataset.view === v; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
   if (v === 'profil' && !window.BKN_PROFIL){
     $('vs-note').textContent = 'Memuat data profil…';
-    try { await muatSkrip('./assets/data_bkn_profil.js?v=20261214b'); await muatSkrip('./assets/bkn_profil.js?v=20261214b'); }
+    try { await muatSkrip('./assets/data_bkn_profil.js?v=20261214c'); await muatSkrip('./assets/bkn_profil.js?v=20261214c'); }
     catch(e){ $('vs-note').textContent = 'Data profil gagal dimuat.'; return; }
   }
   const prof = v === 'profil';
@@ -1032,6 +1051,7 @@ async function setView(v){
   window.Gerak && Gerak.masuk(prof ? $('profil-view') : $('rekap-view'));
 }
 $('vs-note').textContent = `Data ${DATA.updated_at || ''} · diperbarui per bulan`;
+window.addEventListener('profil:render', () => { const rows = filtered(); renderKonteks(rows, summarize(rows)); });
 document.getElementById('view-switch').addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (b && b.dataset.view !== STATE.view) setView(b.dataset.view); });
 
 function render(){
