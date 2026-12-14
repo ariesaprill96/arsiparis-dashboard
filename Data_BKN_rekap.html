@@ -473,6 +473,16 @@ body.v-profil #jstrip,body.v-profil #insights{display:none}
 @media (max-width:560px){.pf-card{padding:18px}.pf-kpi{padding:16px}.pf-kpi .value{font-size:26px}
  .pf-st{grid-template-columns:96px minmax(0,1fr) 52px 52px;gap:8px;font-size:13px}.pf-st>:nth-child(5){display:none}.pf-st.pf-h .pf-leg{display:none}
  .pf-row{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 52px;gap:8px;font-size:13px}.pf-row .pf-p{display:none}.pf-col span{display:none}.pf-col em{font-size:9.5px}}
+.pf-ch .pf-leg{float:right;text-transform:none;letter-spacing:0;font-weight:600}
+.pf-stk{width:100%;display:flex;flex-direction:column;border-radius:4px 4px 0 0;overflow:hidden;min-height:1px;transform-origin:bottom;animation:pfUp .7s cubic-bezier(.22,1,.36,1) both}
+.pf-stk i{display:block;width:100%;animation:none;border-radius:0;min-height:0}.pf-stk .pns{background:var(--ink)}.pf-stk .pppk{background:var(--accent)}
+.pf-cols-p .pf-col i{background:#b5542c}
+.pf-row-u{grid-template-columns:minmax(110px,1fr) minmax(0,1.3fr) 48px 78px}
+.pf-pt{display:grid;font-size:13.5px}
+.pf-pr{display:grid;grid-template-columns:minmax(96px,1.3fr) repeat(6,minmax(0,.7fr)) minmax(0,.8fr);gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.pf-pr .num{text-align:right;font-variant-numeric:tabular-nums}.pf-pr b{font-weight:700}
+.pf-pr.pf-h{font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3);border-bottom:2px solid var(--ink);padding-top:0}
+@media (max-width:560px){.pf-pr{grid-template-columns:76px repeat(6,minmax(0,1fr)) 40px;gap:4px;font-size:12px}.pf-pr.pf-h{font-size:9px}}
 </style>
 <link rel="stylesheet" href="./assets/gerak.css?v=20261210">
 </head>
@@ -1009,7 +1019,7 @@ async function setView(v){
   document.querySelectorAll('#view-switch button').forEach(b => { const on = b.dataset.view === v; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
   if (v === 'profil' && !window.BKN_PROFIL){
     $('vs-note').textContent = 'Memuat data profil…';
-    try { await muatSkrip('./assets/data_bkn_profil.js?v=20261214'); await muatSkrip('./assets/bkn_profil.js?v=20261214'); }
+    try { await muatSkrip('./assets/data_bkn_profil.js?v=20261214b'); await muatSkrip('./assets/bkn_profil.js?v=20261214b'); }
     catch(e){ $('vs-note').textContent = 'Data profil gagal dimuat.'; return; }
   }
   const prof = v === 'profil';
