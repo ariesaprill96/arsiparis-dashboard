@@ -48,11 +48,14 @@ def b(v,edges):
         if v<e: return i
     return len(edges)
 Y0=2016
+USB=[25,30,35,40,45,50,55,60]
+BUP={'Arsiparis Ahli Utama':65,'Arsiparis Ahli Madya':60}
+usia=pd.to_numeric(d['Usia'],errors='coerce') if 'Usia' in d.columns else None
 out={}
 for i,r in d.iterrows():
     n=r['Instansi Kerja']; o=out.get(n)
     if not o:
-        o=out[n]={'st':[0,0],'stj':[[0,0] for _ in JEN],'kl':[0]*4,'mk':[0]*6,'th':[0]*(2026-Y0+2),'lj':[[0]*4 for _ in JEN],'gol':[0]*8,'lgp':[0,0],'tp':[0]*7,'rp':[0]*len(RNAMES)}
+        o=out[n]={'st':[0,0],'stj':[[0,0] for _ in JEN],'kl':[0]*4,'mk':[0]*6,'th':[0]*(2026-Y0+2),'lj':[[0]*4 for _ in JEN],'gol':[0]*8,'lgp':[0,0],'tp':[0]*7,'rp':[0]*len(RNAMES),'us':[[0,0] for _ in range(len(USB)+1)],'usj':[[0,0] for _ in JEN],'pj':[[0]*7 for _ in JEN]}
     kh=r['Kedudukan Hukum']; ki=1 if 'PPPK' in kh else 0; o['st'][ki]+=1
     if kh not in ('Aktif','PPPK Aktif'): o['kl'][kedl(kh)]+=1
     j=JEN.index(r['Jabatan']); o['stj'][j][ki]+=1
@@ -67,9 +70,13 @@ for i,r in d.iterrows():
         if g<3 and not pd.isna(lg[i]): o['lgp'][0 if lg[i]<4 else 1]+=1
     t=tp(r['Tingkat Pendidikan']); o['tp'][t]+=1
     o['rp'][rumpun(r['Pendidikan'],t)]+=1
+    if usia is not None and not pd.isna(usia[i]):
+        u=int(usia[i]); o['us'][b(u,USB)][ki]+=1; o['usj'][j][0]+=u; o['usj'][j][1]+=1
+        sisa=BUP.get(r['Jabatan'],58)-u  # tahun menuju batas usia pensiun
+        o['pj'][j][0 if sisa<=0 else (sisa if sisa<=5 else 6)]+=1
 meta={'sumber':src,'periode':f'{BL[M-1]} {Y}','acuan':REF.strftime('%Y-%m-%d'),'acuan_label':f'{REF.day} {BL[M-1]} {Y}','jumlah':len(d),
  'jenjang':[j.replace('Arsiparis ','') for j in JEN],'mk':['< 1 th','1–3 th','3–5 th','5–10 th','10–20 th','≥ 20 th'],'th_awal':Y0,'th':['< '+str(Y0)]+[str(y) for y in range(Y0,2027)],
- 'lj':['< 2 th','2–4 th','4–6 th','≥ 6 th'],'gol':['II','III','IV','VI','VII','IX','X','XI'],'tp':TP,'rp':RNAMES,'kl':['Tugas belajar','CLTN','Hukuman disiplin','Pemberhentian sementara']}
+ 'lj':['< 2 th','2–4 th','4–6 th','≥ 6 th'],'gol':['II','III','IV','VI','VII','IX','X','XI'],'tp':TP,'rp':RNAMES,'kl':['Tugas belajar','CLTN','Hukuman disiplin','Pemberhentian sementara'],'usia':usia is not None,'us':['< 25','25–29','30–34','35–39','40–44','45–49','50–54','55–59','≥ 60'],'bup':{'Ahli Utama':65,'Ahli Madya':60,'lainnya':58},'pj':[f'{Y} atau sudah lewat']+[str(Y+k) for k in range(1,6)]+['Lebih dari 5 tahun']}
 js='/* Profil arsiparis dari data BKN per orang (tanpa nama/NIP), diagregasi per instansi.\n * Dibuat dengan gen.py dari '+src+'. Durasi dihitung terhadap '+meta['acuan_label']+'. */\nwindow.BKN_PROFIL = '+json.dumps({'meta':meta,'inst':out},ensure_ascii=False,separators=(',',':'))+';\n'
 open(OUT,'w').write(js)
 tot={k:sum(v['st'][i] for v in out.values()) for i,k in enumerate(['pns','pppk'])}; tot['kl']=[sum(v['kl'][i] for v in out.values()) for i in range(4)]
