@@ -129,7 +129,7 @@ ${D.usia ? usiaHTML(z, T) : ''}
         ${z.lgp[1] ? `<p class="pf-note">${fmt(z.lgp[1])} PNS (${pc(z.lgp[1], golP, 0)}) berada 4 tahun atau lebih di golongan yang sama.</p>` : ''}</div>
       <div class="card pf-card"><div class="pf-ch">PPPK · ${fmt(golK)}</div>${baris(M.gol.slice(3).map((l, i) => ({ l:'Golongan ' + l, v:z.gol[i + 3], c:'var(--accent)' })).filter(x => x.v), golK)}</div></div></section>
 
-    <p class="pf-src">Sumber: data BKN per arsiparis ${esc(M.periode)} (${esc(M.sumber)}), tanpa nama dan NIP; ditampilkan dalam bentuk rekap. Diperbarui per triwulan.</p>`;
+    <p class="pf-src">Sumber: data BKN per arsiparis, ${esc(M.periode)}; tanpa nama dan NIP. Diperbarui per triwulan.</p>`;
   }
 
   function usiaHTML(z, T){
