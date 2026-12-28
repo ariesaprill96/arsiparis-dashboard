@@ -23,7 +23,12 @@ const wil=(x,at,k)=>`<path class="w${k=='n'?' nob':''}" d="${x.d}" ${at} data-z=
 const tek=(x,n,p,k,w,o='')=>`<text data-o="${o}" x="${x.c[0]}" y="${x.c[1]}" dy="-.1em" data-w="${w}" data-h="${x.h||99}" data-l="${n.length}" style="fill:var(--t${k=='n'?'x':k});stroke:var(--c${k=='n'?'x':k})"><tspan>${esc(n)}</tspan><tspan class="p" x="${x.c[0]}" dy="1.15em">${p}</tspan></text>`;
 function petaSVG(){return laut(PP.map(p=>p.d))+PP.map(p=>wil(p,`data-p="${esc(p.n)}"`,ci(PV[p.n].a,PV[p.n].b))).join('')+PP.map(p=>tek(p,p.n,pc(PV[p.n].a,PV[p.n].b,0),ci(PV[p.n].a,PV[p.n].b),Math.min(p.b[2]-p.b[0],Math.sqrt(p.a)*1.5),Math.sqrt(p.a).toFixed(1))).join('')}
 // nama muncul kalau wilayahnya cukup lebar pada perbesaran saat ini
-function nama(svg=$('peta'),s=V.s){const k=svg.clientWidth&&Math.min(svg.clientWidth/1000,svg.clientHeight/(svg.viewBox.baseVal.height))||1;svg.style.setProperty('--s',s);svg.querySelectorAll('text[data-w]').forEach(e=>{const d=e.dataset,W=d.w*s*k,q=Math.min(21,Math.max(11.5,(W-12)/d.l/.64)),ok=d.l*q*.6<W-7&&d.h*s*k>q*3.4;const pd=!ok&&d.o&&W>34&&d.o*s*k>22;e.firstChild.style.display=pd?'none':'';e.style.display=ok||pd?'':'none';e.style.setProperty('--q',(pd?12.5:q)/k+'px')});}
+function nama(svg=$('peta'),s=V.s){const k=svg.clientWidth&&Math.min(svg.clientWidth/1000,svg.clientHeight/(svg.viewBox.baseVal.height))||1,z=s*k,isi=[];svg.style.setProperty('--s',s);
+ // Daerah terbesar didahulukan; yang bertumpuk disingkat menjadi persen saja, lalu disembunyikan.
+ [...svg.querySelectorAll('text[data-w]')].filter(e=>e.style.visibility!='hidden').sort((a,b)=>b.dataset.w-a.dataset.w).forEach(e=>{const d=e.dataset,W=d.w*z,H=d.h*z,X=e.getAttribute('x')*z,Y=e.getAttribute('y')*z,q=Math.min(16,Math.max(11.5,(W-12)/d.l/.64));
+  const kotak=(lb,a,b)=>[X-lb/2-2,Y+a,X+lb/2+2,Y+b],lega=b=>!isi.some(c=>b[0]<c[2]&&b[2]>c[0]&&b[1]<c[3]&&b[3]>c[1]);
+  const A=kotak(d.l*q*.58,-q,q*1.2),B=kotak(30,2,16),penuh=d.l*q*.6<W-7&&H>q*3&&lega(A),singkat=!penuh&&W>34&&H>22&&lega(B);
+  if(penuh)isi.push(A);else if(singkat)isi.push(B);e.firstChild.style.display=singkat?'none':'';e.style.display=penuh||singkat?'':'none';e.style.setProperty('--q',(singkat?12.5:q)/k+'px')})}
 let tn;function pasang(v,an){V=v;$('z').classList.toggle('anim',!!an);$('z').style.transform=`translate(${v.x}px,${v.y}px) scale(${v.s})`;clearTimeout(tn);if(an)tn=setTimeout(nama,280);else nama()}
 function bingkai(b,mx=14){const s=Math.min(mx,.8*Math.min(1000/(b[2]-b[0]),470/(b[3]-b[1])));pasang({s,x:500-(b[0]+b[2])/2*s,y:CY-(b[1]+b[3])/2*s},1)}
 function skala(m,cx=500,cy=CY,an){const s=Math.max(1,Math.min(26,V.s*m)),k=s/V.s;if(s==1)return pasang({x:0,y:0,s:1},an);pasang({s,x:cx-(cx-V.x)*k,y:cy-(cy-V.y)*k},an)}
