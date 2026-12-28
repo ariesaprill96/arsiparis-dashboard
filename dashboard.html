@@ -6,7 +6,7 @@
 <link rel="shortcut icon" href="./favicon.png?v=2" type="image/png">
 <link rel="icon" type="image/png" href="./favicon.png?v=2">
 <link rel="apple-touch-icon" href="./favicon.png?v=2">
-<title>Kelola data · ekatra</title>
+<title>ekatra · Dashboard Jabatan Fungsional Arsiparis</title>
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
 
@@ -1850,9 +1850,6 @@ body::after{
 <link rel="stylesheet" href="assets/anri-editorial.css?v=20261020b">
 <link rel="stylesheet" href="assets/anri-dashboard.css?v=20261021c">
 <link rel="stylesheet" href="./assets/gerak.css?v=20261210">
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/ekatra/kelola.css?v=20261228">
-<link rel="stylesheet" href="assets/ekatra/kelola-data.css?v=20261228">
 </head>
 <body data-anri-theme="shell">
 
@@ -1862,7 +1859,6 @@ body::after{
 </div>
 
 <!-- HEADER -->
-<header class="ek-top"><a class="logo" href="./" aria-label="ekatra, ke beranda">ekatra</a><nav aria-label="Menu utama"><a href="./">Beranda</a><a href="./#instansi">Instansi</a><a href="./#rekomendasi">Rekomendasi</a><a href="./#statistik">Statistik</a><a href="./#layanan" aria-current="true">Layanan</a></nav></header>
 <header class="header">
   <a class="header-brand" href="./" title="Kembali ke Beranda" aria-label="ekatra, kembali ke Beranda" style="text-decoration:none;color:inherit">
     <div class="brand-mark ek"><svg viewBox="0 0 104 104" aria-hidden="true" width="30" height="30"><g fill="none" stroke="#0B5D96" stroke-opacity=".3" stroke-width="3"><path d="M14 16 L66 52"/><path d="M10 52 L66 52"/><path d="M14 88 L66 52"/><path d="M38 6 L66 52"/><path d="M38 98 L66 52"/></g><circle cx="14" cy="16" r="7" fill="#5596CF"/><circle cx="10" cy="52" r="7" fill="#9A7B45"/><circle cx="14" cy="88" r="7" fill="#1F7A4D"/><circle cx="38" cy="6" r="6" fill="#D0763A"/><circle cx="38" cy="98" r="6" fill="#B23A2E"/><circle cx="72" cy="52" r="26" fill="#0B5D96"/></svg></div>
@@ -1873,19 +1869,25 @@ body::after{
   </a>
   <nav class="header-tabs" id="header-tabs">
     <a href="#" class="active" aria-current="page" title="Dashboard Rekomendasi JFA" onclick="switchTab('rekap',this);return false;">Dashboard</a>
-    <a href="./kalkulator-jfa.html" title="Kalkulator penghitungan kebutuhan JF Arsiparis" >Penghitungan JFA</a>
+    <a href="#" title="Kalkulator penghitungan kebutuhan JF Arsiparis" onclick="switchTab('rekomendasi-jfa',this);return false;">Penghitungan JFA</a>
     <a href="#" onclick="switchTab('bkn',this);return false;">Data BKN</a>
-    <a href="./#pengawasan" title="Pengawasan Sumber Daya Manusia Kearsipan" >Pengawasan</a>
+    <a href="#" title="Pengawasan Sumber Daya Manusia Kearsipan" onclick="switchTab('pengawasan-sdm',this);return false;">Pengawasan</a>
     <!-- Disembunyikan sementara; panel Kegiatan SDM tetap dipertahankan. -->
     <a href="#" hidden aria-hidden="true" style="display:none" onclick="switchTab('kegiatan',this);return false;">Kegiatan SDM</a>
-    <a href="./#sertifikasi" title="Sertifikasi dan Standar Kompetensi" >Sertifikasi</a>
+    <a href="#" title="Sertifikasi dan Standar Kompetensi" onclick="switchTab('sertifikasi',this);return false;">Sertifikasi</a>
   </nav>
   <div class="header-center">
     <div class="hstat-chip"><div class="hstat-val" id="st-total">-</div><div class="hstat-lbl">Instansi</div></div>
     <div class="hstat-chip"><div class="hstat-val" id="st-rek">-</div><div class="hstat-lbl">Rekomendasi</div></div>
     <div class="hstat-chip"><div class="hstat-val" id="st-formasi">-</div><div class="hstat-lbl">Total Rekom.</div></div>
   </div>
-  
+  <div class="header-right">
+    <span class="admin-pill" id="admin-pill">Admin</span>
+    <button class="btn-pill btn-pill-blue" id="btn-add" onclick="openForm(null)">+ Tambah</button>
+    <button class="btn-pill btn-pill-ghost" id="btn-impor" style="display:none" onclick="openImporBKN()">Kelola BKN</button>
+    <button class="btn-pill btn-pill-ghost" id="btn-logout" onclick="doLogout()">Logout</button>
+    <button class="btn-pill btn-pill-login" id="btn-login-open" onclick="openLoginModal()">Login Admin</button>
+  </div>
 </header>
 
 <!-- IFRAME PANELS -->
@@ -2221,16 +2223,15 @@ Kegiatan ini mengacu pada Undang-Undang Nomor 43 Tahun 2009, Peraturan Pemerinta
     <section class="hero-panel">
       <div class="hero-content">
         <div>
-          <div class="hero-title">Kelola data</div>
-          <div class="hero-sub">Tambah dan ubah kebutuhan arsiparis per instansi, dan impor data BKN bulanan. Hanya admin yang dapat menyimpan perubahan.</div>
+          <div class="eyebrow">Rekomendasi Kebutuhan JF Arsiparis</div>
+          <div class="hero-title">Rekomendasi kebutuhan arsiparis, <em>per instansi</em> pemerintah.</div>
+          <div class="hero-sub">Daftar instansi pusat dan daerah yang telah memperoleh rekomendasi kebutuhan Jabatan Fungsional Arsiparis dari ANRI, dikelompokkan per kluster beserta grafik ringkasannya.</div>
+          <div class="hero-meta">
+            <div class="hero-chip"><span>+</span> Rekomendasi JFA</div>
+            <div class="hero-chip"><span>+</span> Jumlah Arsiparis</div>
+            <div class="hero-chip"><span>+</span> Olahan Grafik</div>
+          </div>
         </div>
-        <div class="kd-aksi">
-    <span class="admin-pill" id="admin-pill">Admin</span>
-    <button class="btn-pill btn-pill-blue" id="btn-add" onclick="openForm(null)">+ Tambah</button>
-    <button class="btn-pill btn-pill-ghost" id="btn-impor" style="display:none" onclick="openImporBKN()">Kelola BKN</button>
-    <button class="btn-pill btn-pill-ghost" id="btn-logout" onclick="doLogout()">Logout</button>
-    <button class="btn-pill btn-pill-login" id="btn-login-open" onclick="openLoginModal()">Login Admin</button>
-  </div>
       </div>
     </section>
     <div class="stat-row" id="stat-row"></div>
@@ -2702,13 +2703,7 @@ async function init() {
 function bukaDariHash() {
   const h = (location.hash || '').slice(1).toLowerCase(); if (!h) return;
   const TAB = { kalkulator:'rekomendasi-jfa', bkn:'bkn', pengawasan:'pengawasan-sdm', sertifikasi:'sertifikasi' };
-  if (h === 'bkn') { location.replace('./Data_BKN_rekap.html'); return; }
-  if (h === 'grafik') { location.replace('./#statistik'); return; }
-  if (h === 'keterisian') { location.replace('./'); return; }
-  if (h === 'kalkulator') { location.replace('./kalkulator-jfa.html'); return; }
-  if (h === 'pengawasan' || h === 'sertifikasi') { location.replace('./#' + h); return; }
-  if (h === 'kompetensi') { location.replace('./#sertifikasi/kompetensi'); return; }
-
+  if (h === 'kompetensi') { const a = document.querySelector(`.header-tabs a[onclick*="'sertifikasi'"]`); if (a) { switchTab('sertifikasi', a); showSertSub('kompetensi'); } return; }
   if (TAB[h]) { const a = document.querySelector(`.header-tabs a[onclick*="'${TAB[h]}'"]`); if (a) switchTab(TAB[h], a); return; }
   if (h === 'grafik') { const b = document.getElementById('btn-grafik'); if (b) showGrafik(b); return; }
   if (h === 'keterisian') { const b = document.getElementById('btn-keterisian'); if (b && window.showKeterisian) window.showKeterisian(b); }
@@ -4184,7 +4179,6 @@ function closeMonevDetail(){
 
 setupCustomFilterSelects();
 setupSidebarClusterGroups();
-isFiltered = () => true; // halaman ini langsung menampilkan daftar; ringkasan ada di Beranda
 init();
 </script>
 <script>
