@@ -14,6 +14,14 @@
     'Kementerian Badan Usaha Milik Negara': 'Badan Pengaturan Badan Usaha Milik Negara' };
   const sum = a => a.reduce((x, y) => x + y, 0);
 
+  // Tanggal surat rekomendasi terakhir yang tertulis di keterangan
+  const BLN = ['jan', 'feb', 'mar', 'apr', 'mei', 'jun', 'jul', 'ag', 'sep', 'okt', 'nov', 'des'];
+  function tanggalRek(k) {
+    let m, h = null; const re = /rekomendasi(?:(?!rekomendasi|usul|jawaban)[^;])*?(?:(\d{1,2})\s+)?(jan|feb|mar|apr|mei|jun|jul|agu|agt|ags|sep|okt|nov|des)[a-z]*\.?\s+(20\d\d)(?!\d)/gi;
+    while ((m = re.exec(k))) h = [+m[3], BLN.findIndex(b => m[2].toLowerCase().startsWith(b)) + 1, +m[1] || 0];
+    return h;
+  }
+
   function kunci(s) {
     s = s || ''; if (/^\s*pemerintah aceh\s*$/i.test(s)) s = 'Provinsi Aceh';
     let t = s.toLowerCase().replace(/\([^)]*\)/g, ' ').replace(/[.,\/\-]/g, ' ').replace(/\s+/g, ' ').trim().replace(/^pemerintah\s+/, '');
@@ -42,9 +50,11 @@
       const q = profil.inst[r.nama]; if (q) { o.pn += q[0]; o.pk += q[1]; o.us += q[2]; o.pe = (o.pe || [0, 0, 0, 0, 0, 0]).map((v, i) => v + q[3][i]); }
     }
     const D = [...M].map(([k, o]) => {
+      const B = sum(o.b), z = o.s ? tanggalRek(o.ket) : null;
       const kl = KODE[o.k] || 'LPNK', n = /^(Kementerian|Kejaksaan)/.test(k) ? k.replace(/ (RI|Republik Indonesia)$/, '') : k;
       return { n, kl, d: o.k === 'G' || o.k === 'H' ? 1 : 0, p: kl === 'Provinsi' ? k.replace('Provinsi ', '') : kl === 'Kabupaten/Kota' ? o.p : null,
-        b: o.b, a: o.a, B: sum(o.b), A: sum(o.a), bkn: o.bkn, s: o.s || 0, t: o.t || null, k: o.ket || '', pn: o.pn, pk: o.pk,
+        b: o.b, a: o.a, B, A: sum(o.a), bkn: o.bkn, s: o.s || 0, t: o.t || (z && z[0]) || null, z: z && (!o.t || z[0] === +o.t) ? z : null,
+        ds: o.s ? 'rek' : !B ? 'kosong' : /2020/.test(o.ket) ? 'm2020' : 'lain', k: o.ket || '', pn: o.pn, pk: o.pk,
         u: o.pn + o.pk ? +(o.us / (o.pn + o.pk)).toFixed(1) : null, pe: o.pe, h: profil.nhp[n] || null, sg: profil.singkat[n] || null };
     });
     const pakai = new Set();
@@ -62,7 +72,7 @@
       j(U + 'instansi?select=nama,kategori,provinsi,status,tahun,keterangan,' + J.join(',') + ',total,updated_at&order=id&limit=5000', { headers: H }),
       j(U + 'rpc/bkn_rekap_json', { method: 'POST', headers: { ...H, 'Content-Type': 'application/json' }, body: '{}' }),
       j(U + 'bkn_padanan?select=nama_bkn,nama_ref,kluster', { headers: H }).catch(() => []),
-      j('assets/ekatra/profil.json?v=20261228'), j('assets/ekatra/peta.json?v=20261228')]);
+      j('assets/ekatra/profil.json?v=20261228b'), j('assets/ekatra/peta.json?v=20261228')]);
     if (!ins.length || !rek || !rek.records || !rek.records.length) throw new Error('data kosong');
     const D = susun(ins, rek, pad, window.KLUSTER_REF, window.PADANAN_REKOMENDASI, profil);
     return { D, peta, profil, bkn: rek.label || tgl(rek.date), butuh: tgl(ins.reduce((a, r) => r.updated_at > a ? r.updated_at : a, '')) };

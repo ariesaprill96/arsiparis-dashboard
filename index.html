@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <script>/* Tautan lama index.html#tab tetap membuka dashboard */
-(function(){var h=(location.hash||'').slice(1).toLowerCase();if(/^(kalkulator|bkn|pengawasan|sertifikasi|grafik|keterisian|dashboard|kompetensi)$/.test(h))location.replace('dashboard.html'+location.hash);})();</script>
+(function(){var h=(location.hash||'').slice(1).toLowerCase();if(/^(kalkulator|bkn|pengawasan|sertifikasi|keterisian|dashboard|kompetensi)$/.test(h))location.replace('dashboard.html'+location.hash);if(h==='grafik')location.replace('#statistik');})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ekatra</title>
 <meta name="description" content="Keterisian Jabatan Fungsional Arsiparis di instansi pusat dan daerah: kebutuhan, ketersediaan, dan kekurangan.">
@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/ekatra/beranda.css?v=20261228">
+<link rel="stylesheet" href="assets/ekatra/beranda.css?v=20261228b">
 </head>
 <body class="im">
 
@@ -32,6 +32,8 @@
 </section>
 
 <section id="instansi" class="v" hidden></section>
+<section id="rekomendasi" class="v" hidden></section>
+<section id="statistik" class="v" hidden></section>
 <section id="layanan" class="v" hidden></section>
 </main>
 
@@ -43,7 +45,7 @@
 <script src="config.js"></script>
 <script src="assets/referensi_kluster_instansi.js"></script>
 <script src="assets/padanan_rekomendasi.js"></script>
-<script src="assets/ekatra/data.js?v=20261228"></script>
-<script src="assets/ekatra/beranda.js?v=20261228"></script>
+<script src="assets/ekatra/data.js?v=20261228b"></script>
+<script src="assets/ekatra/beranda.js?v=20261228b"></script>
 </body>
 </html>
