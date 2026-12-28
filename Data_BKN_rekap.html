@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <link rel="shortcut icon" href="./favicon.png?v=2" type="image/png">
 <link rel="icon" type="image/png" href="./favicon.png?v=2">
-<title>Data BKN · ekatra</title>
+<title>ekatra · Data BKN JF Arsiparis</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
@@ -504,15 +504,20 @@ body.v-profil #jstrip,body.v-profil #insights{display:none}
 @media (max-width:560px){.pf-filter{padding:16px}.pf-fgrid{grid-template-columns:1fr}.pf-fh{flex-direction:column;align-items:flex-start}}
 </style>
 <link rel="stylesheet" href="./assets/gerak.css?v=20261210">
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/ekatra/kelola.css?v=20261228">
-<link rel="stylesheet" href="assets/ekatra/data-bkn.css?v=20261228">
 </head>
 <body>
 <script>if(window.self!==window.top)document.documentElement.classList.add('embedded');</script>
 
-<header class="ek-top"><a class="logo" href="./" aria-label="ekatra, ke beranda">ekatra</a><nav aria-label="Menu utama"><a href="./">Beranda</a><a href="./#instansi">Instansi</a><a href="./#rekomendasi">Rekomendasi</a><a href="./#statistik">Statistik</a><a href="./#layanan" aria-current="true">Layanan</a></nav></header>
-
+<header class="topbar">
+  <div class="page">
+    <a class="brand" href="./dashboard.html"><img src="./favicon.png?v=2" alt="">ANRI <span>· Dit. SDM Kearsipan &amp; Sertifikasi</span></a>
+    <nav class="topnav" aria-label="Halaman data BKN">
+      <a href="./Data_BKN_rekap.html" aria-current="page">Rekap Instansi</a>
+      <a href="./BKN_per_Cluster.html">Per Cluster</a>
+      <a href="./dashboard.html">Dashboard</a>
+    </nav>
+  </div>
+</header>
 
 <main>
   <div class="page">
@@ -526,7 +531,7 @@ body.v-profil #jstrip,body.v-profil #insights{display:none}
     <header class="hero">
       <div>
         <div class="kicker" id="kicker">Data BKN</div>
-        <h1>Data BKN</h1>
+        <h1>Peta Arsiparis Indonesia, <em>per instansi</em> dan jenjang.</h1>
         <p>Rekap jabatan fungsional arsiparis yang tercatat di BKN, mencakup kementerian, lembaga, dan pemerintah daerah. Gunakan pencarian dan filter untuk melihat satu instansi atau satu kelompok.</p>
       </div>
       <div class="hero-figure">
@@ -1033,13 +1038,13 @@ async function setView(v){
   document.querySelectorAll('#view-switch button').forEach(b => { const on = b.dataset.view === v; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
   if (v === 'profil' && !window.BKN_PROFIL){
     $('vs-note').textContent = 'Memuat data profil…';
-    try { await muatSkrip('./assets/data_bkn_profil.js?v=20261228'); await muatSkrip('./assets/bkn_profil.js?v=20261214d'); }
+    try { await muatSkrip('./assets/data_bkn_profil.js?v=20261214d'); await muatSkrip('./assets/bkn_profil.js?v=20261214d'); }
     catch(e){ $('vs-note').textContent = 'Data profil gagal dimuat.'; return; }
   }
   const prof = v === 'profil';
   document.body.classList.toggle('v-profil', prof);
   $('profil-view').hidden = !prof; $('rekap-view').hidden = prof;
-  document.querySelector('.hero h1').innerHTML = prof ? 'Profil arsiparis' : H1_REKAP;
+  document.querySelector('.hero h1').innerHTML = prof ? 'Profil Arsiparis Indonesia, <em>status, masa kerja</em>, dan pendidikan.' : H1_REKAP;
   document.querySelector('.hero p').innerHTML = prof ? 'Rekap dari data BKN per arsiparis: status kepegawaian, masa kerja, lama di jenjang, pendidikan, dan golongan. Gunakan pencarian dan filter untuk melihat satu instansi atau satu kelompok.' : P_REKAP;
   $('vs-note').textContent = prof && window.PROFIL_META ? `Data ${PROFIL_META.periode} · diperbarui per triwulan` : `Data ${DATA.updated_at || ''} · diperbarui per bulan`;
   render();
@@ -1096,7 +1101,7 @@ const MAP = (function(){
   const g = svg.append('g');
   const gKab = g.append('g'), gProv = g.append('g');
   const tip = $('map-tip');
-  const COLORS = ['#d5dbe6', '#b1bdd6', '#7588b5', '#3a5391', '#13234d'];
+  const COLORS = ['#d6ebf7', '#9cd0ec', '#4fa6d6', '#1677b8', '#0a3d6b'];
   let metric = 'total', k = 1;
 
   // Nilai per wilayah, mengikuti filter kluster (bukan filter wilayah)
