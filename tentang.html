@@ -266,7 +266,7 @@ footer{padding:0 0 0}
     <a class="brand" href="./" aria-label="ekatra, beranda"><svg class="ek-mark" viewBox="0 0 104 104" aria-hidden="true"><g fill="none" stroke="#0B5D96" stroke-opacity=".3" stroke-width="3"><path d="M14 16 L66 52"/><path d="M10 52 L66 52"/><path d="M14 88 L66 52"/><path d="M38 6 L66 52"/><path d="M38 98 L66 52"/></g><circle cx="14" cy="16" r="7" fill="#5596CF"/><circle cx="10" cy="52" r="7" fill="#9A7B45"/><circle cx="14" cy="88" r="7" fill="#1F7A4D"/><circle cx="38" cy="6" r="6" fill="#D0763A"/><circle cx="38" cy="98" r="6" fill="#B23A2E"/><circle cx="72" cy="52" r="26" fill="#0B5D96"/></svg><span>ekatra</span></a>
     <ul class="menu" id="menu">
       <li><a href="dashboard.html">Dashboard</a></li>
-      <li><a href="dashboard.html#kalkulator">Penghitungan JFA</a></li>
+      <li><a href="kalkulator-jfa.html">Penghitungan JFA</a></li>
       <li><a href="dashboard.html#bkn">Data BKN</a></li>
       <li><a href="dashboard.html#pengawasan">Pengawasan</a></li>
       <li><a href="dashboard.html#sertifikasi">Sertifikasi</a></li>
@@ -287,7 +287,7 @@ footer{padding:0 0 0}
       <p class="sub muncul">Rekomendasi kebutuhan, ketersediaan, penghitungan formasi, pengawasan, dan sertifikasi arsiparis seluruh Indonesia.</p>
       <div class="aksi muncul">
         <a class="btn btn-biru" href="dashboard.html">Buka Dashboard</a>
-        <a class="btn btn-putih" href="dashboard.html#kalkulator">Hitung Kebutuhan JFA</a>
+        <a class="btn btn-putih" href="kalkulator-jfa.html">Hitung Kebutuhan JFA</a>
       </div>
     </div>
   </div>
@@ -325,7 +325,7 @@ footer{padding:0 0 0}
       <p class="sub muncul">Untuk instansi yang menghitung kebutuhan, pembina kearsipan, dan pimpinan.</p>
     </div>
     <div class="bento">
-      <a class="kotak k2 muncul" href="dashboard.html#kalkulator">
+      <a class="kotak k2 muncul" href="kalkulator-jfa.html">
         <div class="vis"><div class="form">
           <div>Arsip diciptakan <b class="num">12.400</b></div><div>Arsip dipindahkan <b class="num">3.150</b></div><div>Layanan arsip <b class="num">860</b></div>
           <div class="hs">Kebutuhan <b class="num">7 arsiparis</b></div></div></div>
@@ -402,7 +402,7 @@ footer{padding:0 0 0}
           <li><a href="dashboard.html">Dashboard</a></li><li><a href="dashboard.html#grafik">Grafik Statistik</a></li>
           <li><a href="dashboard.html#keterisian">Peta Keterisian</a></li><li><a href="dashboard.html#bkn">Data BKN</a></li></ul></div>
         <div><h4>Layanan</h4><ul>
-          <li><a href="dashboard.html#kalkulator">Penghitungan JFA</a></li><li><a href="dashboard.html#pengawasan">Pengawasan</a></li>
+          <li><a href="kalkulator-jfa.html">Penghitungan JFA</a></li><li><a href="dashboard.html#pengawasan">Pengawasan</a></li>
           <li><a href="dashboard.html#sertifikasi">Sertifikasi</a></li><li><a href="dashboard.html#kompetensi">Standar Kompetensi</a></li></ul></div>
         <div><h4>Pengelola</h4><ul>
           <li><a href="https://www.anri.go.id" target="_blank" rel="noopener">ANRI</a></li><li><a href="dashboard.html">Dit. SDM Kearsipan dan Sertifikasi</a></li></ul></div>
@@ -460,7 +460,7 @@ footer{padding:0 0 0}
   const FITUR = [
     { id:'dashboard', nama:'Dashboard', lbl:'Rekomendasi', judul:'Rekomendasi kebutuhan setiap instansi', teks:'Telusuri rekomendasi ANRI per kluster, provinsi, dan jenjang jabatan. Buka detail instansi untuk melihat surat dan rinciannya.', img:'dashboard', href:'dashboard.html',
       st:() => [['Instansi tercatat', nf(ANGKA.instansi)], ['Formasi direkomendasikan', nf(ANGKA.formasi)]] },
-    { id:'kalkulator', nama:'Penghitungan JFA', lbl:'Kalkulator', judul:'Hitung kebutuhan dari beban kerja', teks:'Formulir untuk instansi pusat dan daerah, termasuk unit kerja berjenjang. Isian dapat diimpor dari formulir Excel dan dikirim ke ANRI.', img:'kalkulator', href:'dashboard.html#kalkulator',
+    { id:'kalkulator', nama:'Penghitungan JFA', lbl:'Kalkulator', judul:'Hitung kebutuhan dari beban kerja', teks:'Formulir untuk instansi pusat dan daerah, termasuk unit kerja berjenjang. Isian dapat diimpor dari formulir Excel dan dikirim ke ANRI.', img:'kalkulator', href:'kalkulator-jfa.html',
       st:() => [['Formulir', 'Pusat & daerah'], ['Hasil', 'Per jenjang']] },
     { id:'bkn', nama:'Data BKN', lbl:'Ketersediaan', judul:'Arsiparis yang tersedia saat ini', teks:'Rekap pejabat fungsional arsiparis per instansi dan jenjang dari data BKN untuk dibandingkan dengan rekomendasi ANRI.', img:'bkn', href:'dashboard.html#bkn',
       st:() => [['Arsiparis', nf(ANGKA.bkn)], ['Instansi', nf(ANGKA.bknInstansi)]] },
