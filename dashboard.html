@@ -1871,10 +1871,10 @@ body::after{
     <a href="#" class="active" aria-current="page" title="Dashboard Rekomendasi JFA" onclick="switchTab('rekap',this);return false;">Dashboard</a>
     <a href="#" title="Kalkulator penghitungan kebutuhan JF Arsiparis" onclick="switchTab('rekomendasi-jfa',this);return false;">Penghitungan JFA</a>
     <a href="#" onclick="switchTab('bkn',this);return false;">Data BKN</a>
-    <a href="#" title="Pengawasan Sumber Daya Manusia Kearsipan" onclick="switchTab('pengawasan-sdm',this);return false;">Pengawasan</a>
+    <a href="./#pengawasan" title="Pengawasan Sumber Daya Manusia Kearsipan" >Pengawasan</a>
     <!-- Disembunyikan sementara; panel Kegiatan SDM tetap dipertahankan. -->
     <a href="#" hidden aria-hidden="true" style="display:none" onclick="switchTab('kegiatan',this);return false;">Kegiatan SDM</a>
-    <a href="#" title="Sertifikasi dan Standar Kompetensi" onclick="switchTab('sertifikasi',this);return false;">Sertifikasi</a>
+    <a href="./#sertifikasi" title="Sertifikasi dan Standar Kompetensi" >Sertifikasi</a>
   </nav>
   <div class="header-center">
     <div class="hstat-chip"><div class="hstat-val" id="st-total">-</div><div class="hstat-lbl">Instansi</div></div>
@@ -2703,7 +2703,9 @@ async function init() {
 function bukaDariHash() {
   const h = (location.hash || '').slice(1).toLowerCase(); if (!h) return;
   const TAB = { kalkulator:'rekomendasi-jfa', bkn:'bkn', pengawasan:'pengawasan-sdm', sertifikasi:'sertifikasi' };
-  if (h === 'kompetensi') { const a = document.querySelector(`.header-tabs a[onclick*="'sertifikasi'"]`); if (a) { switchTab('sertifikasi', a); showSertSub('kompetensi'); } return; }
+  if (h === 'pengawasan' || h === 'sertifikasi') { location.replace('./#' + h); return; }
+  if (h === 'kompetensi') { location.replace('./#sertifikasi/kompetensi'); return; }
+
   if (TAB[h]) { const a = document.querySelector(`.header-tabs a[onclick*="'${TAB[h]}'"]`); if (a) switchTab(TAB[h], a); return; }
   if (h === 'grafik') { const b = document.getElementById('btn-grafik'); if (b) showGrafik(b); return; }
   if (h === 'keterisian') { const b = document.getElementById('btn-keterisian'); if (b && window.showKeterisian) window.showKeterisian(b); }

@@ -1,0 +1,1338 @@
+{
+ "tahun": 2026,
+ "sumber": "Pengumuman Nomor BA.01.00/4/2026, 29 Mei 2026",
+ "unduh": "https://bit.ly/JadwalSertifikasiSDMK2026",
+ "jadwal": [
+  {
+   "n": "Uji Kompetensi JFA Umum (RM)",
+   "l": [
+    [
+     "Angkatan I",
+     "09 Mar – 10 Apr 2026",
+     "05 – 07 Mei 2026",
+     "Daring",
+     132
+    ],
+    [
+     "Angkatan II",
+     "13 Jul – 14 Ags 2026",
+     "08 – 10 Sep 2026",
+     "Daring",
+     120
+    ],
+    [
+     "Angkatan III",
+     "17 Sep – 16 Okt 2026",
+     "17 – 19 Nov 2026",
+     "Daring",
+     113
+    ]
+   ]
+  },
+  {
+   "n": "Uji Kompetensi JFA Arsiparis Ahli Utama (RM)",
+   "l": [
+    [
+     "Angkatan I",
+     "12 Jan – 13 Feb 2026",
+     "03 – 05 Mar 2026",
+     "Daring",
+     5
+    ],
+    [
+     "Angkatan II",
+     "13 Mei – 15 Jun 2026",
+     "14 – 16 Jul 2026",
+     "Daring",
+     5
+    ],
+    [
+     "Angkatan III",
+     "28 Jul – 28 Ags 2026",
+     "29 Sep – 01 Okt 2026",
+     "Daring",
+     5
+    ]
+   ]
+  },
+  {
+   "n": "Sertifikasi SDM Kearsipan (PNBP) 2026",
+   "l": [
+    [
+     "Angkatan I",
+     "12 Jan – 06 Feb 2026",
+     "25 – 27 Feb 2026",
+     "Daring",
+     110
+    ],
+    [
+     "Angkatan II",
+     "09 Feb – 09 Mar 2026",
+     "08 – 10 Apr 2026",
+     "Luring ANRI",
+     85
+    ],
+    [
+     "Angkatan III",
+     "13 Mar – 22 Apr 2026",
+     "11 – 13 Mei 2026",
+     "TUK Jawa Timur",
+     80
+    ],
+    [
+     "Angkatan IV",
+     "01 Apr – 05 Mei 2026",
+     "02 – 04 Jun 2026",
+     "Daring",
+     120
+    ],
+    [
+     "Angkatan V",
+     "22 Apr – 22 Mei 2026",
+     "23 – 25 Jun 2026",
+     "Daring",
+     125
+    ],
+    [
+     "Angkatan VI",
+     "04 Mei – 02 Jun 2026",
+     "30 Jun – 02 Jul 2026",
+     "Luring",
+     120
+    ],
+    [
+     "Angkatan VII",
+     "29 Mei – 30 Jun 2026",
+     "28 – 30 Jul 2026",
+     "TUK Kaltim",
+     80
+    ],
+    [
+     "Angkatan VIII",
+     "05 Jun – 06 Jul 2026",
+     "04 – 06 Ags 2026",
+     "Daring",
+     125
+    ],
+    [
+     "Angkatan IX",
+     "29 Jun – 28 Jul 2026",
+     "18 – 20 Ags 2026",
+     "Daring",
+     125
+    ],
+    [
+     "Angkatan X",
+     "03 Jul – 04 Ags 2026",
+     "01 – 03 Sep 2026",
+     "Luring ANRI",
+     120
+    ],
+    [
+     "Angkatan XI",
+     "16 Jul – 14 Ags 2026",
+     "15 – 17 Sep 2026",
+     "Luring ANRI",
+     120
+    ],
+    [
+     "Angkatan XII",
+     "14 Ags – 14 Sep 2026",
+     "13 – 15 Okt 2026",
+     "ANRI · Non-Pem",
+     95
+    ],
+    [
+     "Angkatan XIII",
+     "28 Ags – 28 Sep 2026",
+     "27 – 29 Okt 2026",
+     "Luring ANRI",
+     120
+    ],
+    [
+     "Angkatan XIV",
+     "07 Sep – 05 Okt 2026",
+     "03 – 05 Nov 2026",
+     "Daring",
+     125
+    ]
+   ]
+  }
+ ],
+ "jenis": [
+  [
+   "Jenis",
+   "Jalur / Jenjang"
+  ],
+  [
+   "<strong>Promosi – Keterampilan</strong>",
+   "Terampil → Mahir · Mahir → Penyelia"
+  ],
+  [
+   "<strong>Promosi – Keahlian</strong>",
+   "Ahli Pertama → Ahli Muda · Ahli Muda → Ahli Madya · Ahli Madya → Ahli Utama"
+  ],
+  [
+   "<strong>Alih Kategori</strong>",
+   "Terampil → Ahli Pertama · Mahir → Ahli Pertama · Penyelia → Ahli Muda"
+  ],
+  [
+   "<strong>Perpindahan JPT</strong>",
+   "Jabatan Pimpinan Tinggi → Arsiparis Ahli Utama"
+  ]
+ ],
+ "syarat": [
+  [
+   "h",
+   "Persyaratan Umum"
+  ],
+  [
+   "l",
+   "Ketentuan Umum Pendaftaran",
+   [],
+   [
+    "Surat usulan dibuat oleh pejabat yang berwenang (PyB) atau pimpinan unit kepegawaian, disampaikan melalui aplikasi <strong>SRIKANDI</strong>.",
+    "Peserta wajib melakukan sinkronisasi data pada aplikasi <strong>SiARSIPARIS</strong> (siarsiparis.anri.go.id).",
+    "Dasar hukum: Peraturan ANRI No. 7/2025, SE Kepala ANRI No. 1/2024, dan Kepmen PANRB SKJ.10/2022."
+   ]
+  ],
+  [
+   "h",
+   "Kualifikasi Per Jalur"
+  ],
+  [
+   "l",
+   "Kenaikan Jenjang Keterampilan",
+   [],
+   [
+    "Tersedia peta jabatan sesuai jenjang tujuan",
+    "Ijazah min. D-III bidang kearsipan atau ilmu lain yang diakui",
+    "STTPP Diklat Pengangkatan/Pelatihan Fungsional Keterampilan (jika non-kearsipan)",
+    "Telah menduduki jabatan terakhir min. 1 tahun",
+    "AKK terpenuhi + rekomendasi kenaikan jenjang",
+    "Nilai kinerja min. <strong>Baik</strong> dalam 1 tahun terakhir"
+   ]
+  ],
+  [
+   "l",
+   "Kenaikan Jenjang Keahlian",
+   [],
+   [
+    "Tersedia peta jabatan sesuai jenjang tujuan",
+    "Ijazah min. S1/D-IV bidang kearsipan atau ilmu lain yang diakui",
+    "STTPP Diklat Pengangkatan/Pelatihan Fungsional Keahlian (jika non-kearsipan)",
+    "Telah menduduki jabatan terakhir min. 1 tahun",
+    "AKK terpenuhi + rekomendasi kenaikan jenjang",
+    "Nilai kinerja min. <strong>Baik</strong> dalam 1 tahun terakhir"
+   ]
+  ],
+  [
+   "l",
+   "Alih Kategori (Keterampilan → Keahlian)",
+   [],
+   [
+    "Tersedia peta jabatan sesuai jenjang tujuan",
+    "Ijazah S1/D-IV (diakui BKN)",
+    "STTPP Diklat Penjenjangan Arsiparis (jika non-kearsipan)",
+    "Rekomendasi PAK alih kategori",
+    "Min. pangkat Penata Muda, gol. III/a",
+    "Nilai kinerja min. <strong>Baik</strong> dalam 1 tahun terakhir"
+   ]
+  ],
+  [
+   "l",
+   "Perpindahan dari Jabatan Lain (Kategori Keahlian)",
+   [],
+   [
+    "Tersedia peta jabatan",
+    "Ijazah S1/D-IV",
+    "Pengalaman di bidang kearsipan min. <strong>2 tahun</strong> (surat pernyataan unit kerja)",
+    "Nilai kinerja min. <strong>Baik</strong> dalam 1 tahun terakhir",
+    "Usia max. 52 tahun 6 bulan (Ahli Pertama/Muda) atau 54 tahun 6 bulan (Ahli Madya)"
+   ]
+  ],
+  [
+   "l",
+   "Perpindahan dari JPT ke Arsiparis Ahli Utama",
+   [],
+   [
+    "Tersedia formasi jabatan",
+    "Ijazah S1/S2/D-IV",
+    "Pengalaman kearsipan min. 2 tahun",
+    "Usia paling tinggi 59 tahun saat pengusulan",
+    "Nilai kinerja min. <strong>Baik</strong> dalam 2 tahun terakhir"
+   ]
+  ]
+ ],
+ "dokumen": [
+  [
+   "h",
+   "Dokumen yang Harus Dipersiapkan"
+  ],
+  [
+   "l",
+   "Berkas Wajib yang Diunggah ke SiARSIPARIS",
+   [],
+   [
+    "<strong>Surat Usul</strong> dibuat oleh PyB atau pimpinan unit kepegawaian, diverifikasi sesuai format terlampir, disampaikan via SRIKANDI.",
+    "Riwayat <strong>SK Jabatan</strong>",
+    "Riwayat <strong>SK Pangkat</strong>",
+    "Riwayat <strong>Ijazah</strong> yang sudah diakui",
+    "Riwayat <strong>PAK</strong> di Jabatan Terakhir (kenaikan jabatan) atau <strong>Surat Keterangan Melaksanakan Kegiatan Kearsipan</strong> (perpindahan jabatan)",
+    "<strong>Surat Keterangan Izin Pencantuman Gelar</strong> dari BKN — khusus bagi yang alih kategori dari Keterampilan ke Keahlian",
+    "Riwayat <strong>SKP / Evaluasi Kinerja</strong>",
+    "<strong>Peta Jabatan / Formasi</strong> sesuai jabatan yang dituju",
+    "Sertifikat <strong>Diklat Fungsional / Diklat Teknis / Seminar / Workshop / Bimtek / Sertifikasi Teknis Kearsipan</strong> yang pernah diikuti selama periode jabatan terakhir",
+    "Softfile <strong>Pas Foto</strong> berlatar belakang merah ukuran 3×4"
+   ]
+  ],
+  [
+   "h",
+   "Alur Pendaftaran di SiARSIPARIS"
+  ],
+  [
+   "n",
+   [
+    "Registrasi / Login",
+    "Upload Berkas Riwayat",
+    "Verifikasi Berkas",
+    "Uji Kompetensi",
+    "Profil Kompetensi"
+   ]
+  ],
+  [
+   "h",
+   "Sinkronisasi Data SIASN di SiARSIPARIS"
+  ],
+  [
+   "l",
+   "Data yang Bisa Disinkronkan dari MySAPK/SIASN",
+   [
+    "Setelah login, klik tombol <strong>Sync SIASN</strong> di pojok kanan atas. Selain JF Arsiparis dapat upload/update manual."
+   ],
+   [
+    "Profil Data Personal (sebagian)",
+    "Riwayat Pangkat/Golongan",
+    "Riwayat Jabatan",
+    "Riwayat Instansi &amp; Unit Kerja",
+    "Riwayat SKP",
+    "Riwayat PAK",
+    "Riwayat Kompetensi",
+    "Riwayat Pendidikan",
+    "Riwayat Organisasi",
+    "Grafik Kompetensi"
+   ]
+  ],
+  [
+   "h",
+   "Persiapan Substansi Ujian"
+  ],
+  [
+   "l",
+   "Kompetensi yang Diuji (Kepmen PANRB SKJ.10/2022)",
+   [
+    "Peserta perlu memahami dan mampu menerapkan kompetensi berikut sesuai jenjang jabatan yang dituju:"
+   ],
+   [
+    "<strong>Kompetensi Teknis:</strong> Pengelolaan arsip dinamis (penciptaan, penggunaan, pemeliharaan, penyusutan), pengelolaan arsip statis, pembinaan kearsipan, pengelolaan dan penyajian arsip sebagai informasi.",
+    "<strong>Kompetensi Manajerial:</strong> Integritas, kerja sama, komunikasi, orientasi pada hasil, pelayanan publik, pengembangan diri dan orang lain, mengelola perubahan, pengambilan keputusan.",
+    "<strong>Kompetensi Sosial Kultural:</strong> Perekat kebangsaan."
+   ]
+  ],
+  [
+   "h",
+   "Tarif PNBP Sertifikasi SDM Kearsipan"
+  ],
+  [
+   "s",
+   [
+    [
+     "Rp 1.514.000",
+     "Pelaksanaan Luring"
+    ],
+    [
+     "Rp 1.025.000",
+     "Pelaksanaan Daring"
+    ]
+   ]
+  ],
+  [
+   "p",
+   "Berdasarkan <strong>Peraturan Menteri Keuangan No. 57 Tahun 2025</strong>. Tarif luring sudah termasuk konsumsi, tidak termasuk akomodasi dan transportasi. Pembayaran via sistem billing Kemenkeu — <strong>bukan transfer rekening pribadi.</strong> <br/><a href=\"https://bit.ly/PerMenKeuNo57Tahun2025ttgTarifVolatilPNBPANRI\" target=\"_blank\" rel=\"noopener\">bit.ly/PerMenKeuNo57Tahun2025ttgTarifVolatilPNBPANRI</a>"
+  ]
+ ],
+ "metode": [
+  [
+   "s",
+   [
+    [
+     "7",
+     "Metode Ujian"
+    ],
+    [
+     "70",
+     "Nilai Lulus (umum)"
+    ],
+    [
+     "90",
+     "Nilai Lulus Ahli Utama"
+    ],
+    [
+     "50",
+     "Soal Ujian Tertulis"
+    ]
+   ]
+  ],
+  [
+   "h",
+   "Bobot Nilai Kelulusan (PerANRI No. 7 Tahun 2025)"
+  ],
+  [
+   "t",
+   [
+    [
+     "Metode Ujian",
+     "Ke Terampil / Mahir / Penyelia / Ahli Pertama",
+     "Ke Ahli Muda",
+     "Ke Ahli Madya",
+     "Ke Ahli Utama",
+     "Sertifikasi Teknis"
+    ],
+    [
+     "<strong>1. Portofolio</strong>",
+     "25%",
+     "20%",
+     "20%",
+     "15%",
+     "—"
+    ],
+    [
+     "<strong>2. Tertulis</strong>",
+     "20%",
+     "15%",
+     "15%",
+     "15%",
+     "50%"
+    ],
+    [
+     "<strong>3. Praktik</strong>",
+     "25%",
+     "20%",
+     "—",
+     "—",
+     "30%"
+    ],
+    [
+     "<strong>4. Wawancara</strong>",
+     "30%",
+     "25%",
+     "25%",
+     "20%",
+     "20%"
+    ],
+    [
+     "<strong>5. Makalah</strong>",
+     "—",
+     "20%",
+     "20%",
+     "20%",
+     "—"
+    ],
+    [
+     "<strong>6. Presentasi</strong>",
+     "—",
+     "—",
+     "20%",
+     "15%",
+     "—"
+    ],
+    [
+     "<strong>7. FGD</strong>",
+     "—",
+     "—",
+     "—",
+     "15%",
+     "—"
+    ],
+    [
+     "<strong>Bobot Kelulusan</strong>",
+     "70",
+     "70",
+     "70",
+     "90",
+     "70"
+    ]
+   ]
+  ],
+  [
+   "h",
+   "Nilai Kelulusan Sertifikasi Teknis Kearsipan"
+  ],
+  [
+   "k",
+   [
+    [
+     "Level 1",
+     "Sangat Baik",
+     "90 – 100",
+     "Berlaku <strong>3 tahun</strong>"
+    ],
+    [
+     "Level 2",
+     "Baik",
+     "80 – 89",
+     "Berlaku <strong>2 tahun</strong>"
+    ],
+    [
+     "Level 3",
+     "Cukup",
+     "70 – 79",
+     "Berlaku <strong>1 tahun</strong>"
+    ],
+    [
+     "Tidak Lulus",
+     "Tidak Tersertifikasi",
+     "< 70",
+     "Dapat mengikuti kembali angkatan berikutnya"
+    ]
+   ]
+  ],
+  [
+   "h",
+   "Detail Pelaksanaan Per Metode"
+  ],
+  [
+   "l",
+   "Portofolio",
+   [],
+   [
+    "Berkas yang diunggah saat mendaftar di SiARSIPARIS: Ijazah, Sertifikat Diklat/Bimtek/Seminar, dan Keanggotaan Profesi selama periode jabatan terakhir."
+   ]
+  ],
+  [
+   "l",
+   "Ujian Tertulis",
+   [],
+   [
+    "Menggunakan aplikasi SiARSIPARIS, wajib diikuti seluruh peserta.",
+    "Pilihan ganda <strong>50 soal</strong>, peserta memilih jenjang/sertifikasi yang dituju.",
+    "Materi mengacu pada Standar Kompetensi JFA (Kepmen PANRB SKJ.10/2022): kompetensi teknis kearsipan, manajerial, dan sosial kultural."
+   ]
+  ],
+  [
+   "l",
+   "Ujian Praktik",
+   [],
+   [
+    "Diikuti peserta ke Ahli Muda, Ahli Pertama, Penyelia, Mahir, Terampil, dan Sertifikasi Teknis. <strong>Tidak berlaku untuk Ahli Madya ke atas.</strong>",
+    "Ujian via tautan (berbeda per jenjang), menggunakan <strong>Ms. Excel + Folder + ZIP/RAR + Email</strong>.",
+    "Waktu <strong>3 jam (180 menit)</strong> termasuk waktu unggah hasil.",
+    "Hasil: Folder Pemberkasan + Daftar Arsip (Daftar Berkas Isi Berkas). Ahli Muda dan Ahli Pertama tambah penentuan Retensi; Ahli Muda tambah Daftar Usul Pindah, Musnah, dan Serah.",
+    "Simulasi: <a href=\"https://bit.ly/InformasiKegiatanUkomJFArsiparis\" target=\"_blank\" rel=\"noopener\">bit.ly/InformasiKegiatanUkomJFArsiparis</a>"
+   ]
+  ],
+  [
+   "l",
+   "Wawancara",
+   [],
+   [
+    "Diikuti peserta ke Terampil, Mahir, Penyelia, Ahli Pertama, Ahli Muda, dan Sertifikasi Teknis. <strong>Tidak berlaku untuk Ahli Madya ke atas (diganti presentasi).</strong>",
+    "Setiap peserta diuji oleh 1 Asesor selama <strong>30–45 menit</strong> per orang.",
+    "Daftar Asesor dan urutan panggil akan dibagikan sebelum ujian. Peserta menunggu di luar ruangan."
+   ]
+  ],
+  [
+   "l",
+   "Makalah",
+   [],
+   [
+    "Diikuti peserta ke <strong>Ahli Muda, Ahli Madya, dan Ahli Utama</strong>.",
+    "Tema dan ketentuan lengkap ada di Surat Pemanggilan Peserta.",
+    "Format: kertas A4, <strong>Bookman Old Style 12pt</strong>, spasi 1,5, margin atas 4cm / bawah &amp; kanan 3cm / kiri 4cm.",
+    "Minimal <strong>7 halaman</strong> (tidak termasuk lampiran), disimpan dalam PDF.",
+    "Dikirim ke <strong>calonpesertasertifikasi@gmail.com</strong> paling lambat H-1 sebelum kegiatan. Subjek email: <em>Nama_Jabatan yang dituju_Instansi</em>."
+   ]
+  ],
+  [
+   "l",
+   "Presentasi & Wawancara Lanjutan",
+   [],
+   [
+    "Diikuti peserta ke <strong>Ahli Madya dan Ahli Utama</strong>.",
+    "Pemaparan PowerPoint makalah maksimal <strong>10 menit</strong>, dilanjutkan tanya jawab sekitar <strong>50 menit</strong>.",
+    "Materi presentasi dikirimkan bersamaan dengan makalah ke email panitia."
+   ]
+  ],
+  [
+   "l",
+   "Focus Group Discussion (FGD)",
+   [],
+   [
+    "Hanya untuk peserta ke <strong>Ahli Utama</strong>.",
+    "Durasi <strong>2 jam</strong>, tema dipilih dari pilihan yang sudah ditentukan panitia.",
+    "Output berupa rekomendasi tertulis sesuai tema yang dipilih."
+   ]
+  ],
+  [
+   "h",
+   "Hasil Uji Kompetensi / Sertifikasi"
+  ],
+  [
+   "k",
+   [
+    [
+     "Berkompeten",
+     "Sertifikat Kompetensi",
+     "",
+     "Diterbitkan bagi yang lulus ambang nilai. Masa berlaku sertifikat teknis <strong>2 tahun</strong>."
+    ],
+    [
+     "Tidak Berkompeten",
+     "SKTL",
+     "",
+     "Surat Keterangan Tidak Lulus. Dapat mendaftar kembali angkatan berikutnya."
+    ],
+    [
+     "Semua Peserta Lulus",
+     "Petikan Kepka ANRI",
+     "",
+     "Diterbitkan sebagai dasar kenaikan jenjang jabatan di instansi masing-masing."
+    ],
+    [
+     "Semua Peserta",
+     "Surat Rekomendasi & Penyampaian Hasil",
+     "",
+     "Dikirimkan ke instansi pengusul sebagai tindak lanjut proses kepegawaian."
+    ]
+   ]
+  ]
+ ],
+ "tautan": [
+  [
+   "h",
+   "Tautan Pendaftaran & Formulir"
+  ],
+  [
+   "a",
+   [
+    [
+     "https://siarsiparis.anri.go.id",
+     "Aplikasi SiARSIPARIS",
+     "siarsiparis.anri.go.id · Pendaftaran & sinkronisasi data peserta"
+    ],
+    [
+     "https://bit.ly/FormulirPersyaratanUjikomSertifikasi2026",
+     "Formulir Persyaratan 2026",
+     "bit.ly/FormulirPersyaratanUjikomSertifikasi2026 · Format surat usulan & surat pernyataan"
+    ]
+   ]
+  ],
+  [
+   "h",
+   "Tutorial Aplikasi SiARSIPARIS"
+  ],
+  [
+   "a",
+   [
+    [
+     "https://youtu.be/Ux_Sw6OAK-8",
+     "Part 1 — Cara Login SiARSIPARIS",
+     "youtu.be/Ux_Sw6OAK-8"
+    ],
+    [
+     "https://youtu.be/-eX7rbTTOQk",
+     "Part 2 — Melengkapi Data Profil",
+     "youtu.be/-eX7rbTTOQk"
+    ],
+    [
+     "https://youtu.be/iyI7FNcjhpE",
+     "Part 3 — Mendaftar Kegiatan Sertifikasi",
+     "youtu.be/iyI7FNcjhpE"
+    ],
+    [
+     "https://youtu.be/88dXCEGa6BM",
+     "Part 4 — Simulasi Ujian Tertulis",
+     "youtu.be/88dXCEGa6BM"
+    ]
+   ]
+  ],
+  [
+   "h",
+   "Dasar Hukum"
+  ],
+  [
+   "l",
+   "Regulasi yang Mendasari",
+   [],
+   [
+    "Peraturan ANRI Nomor 7 Tahun 2025 tentang Perubahan atas Perka ANRI No. 6/2016 tentang Pedoman Sertifikasi JFA",
+    "Surat Edaran Kepala ANRI Nomor 1 Tahun 2024 tentang Uji Kompetensi/Sertifikasi dan Penilaian Kinerja JFA",
+    "Keputusan Menteri PANRB Nomor SKJ.10 Tahun 2022 tentang Standar Kompetensi JFA",
+    "Peraturan Menteri Keuangan No. 57 Tahun 2025 tentang Jenis dan Tarif PNBP Volatil di ANRI"
+   ]
+  ]
+ ],
+ "hasil": {
+  "2021": {
+   "n": 1408,
+   "l": 988,
+   "x": 419,
+   "keg": 35,
+   "tujuan": [
+    [
+     "PAD/JIKN/Akreditasi/JRA/Asesor",
+     1008
+    ],
+    [
+     "Kenaikan Jenjang Jabatan",
+     343
+    ],
+    [
+     "Perpindahan Jabatan Fungsional Umum ke Arsiparis",
+     11
+    ],
+    [
+     "Alih Jenjang Keterampilan ke Keahlian",
+     34
+    ],
+    [
+     "Perpindahan dari Jabatan Administrasi ke Arsiparis",
+     9
+    ],
+    [
+     "Jabatan Pimpinan Tinggi",
+     2
+    ],
+    [
+     "Perpindahan dari JFT lainnya ke Arsiparis",
+     1
+    ]
+   ],
+   "jab": [
+    [
+     "Sertifikasi teknis PNS, Level 3",
+     395
+    ],
+    [
+     "Ahli Muda",
+     115
+    ],
+    [
+     "Sertifikasi teknis PNS, Level 2",
+     113
+    ],
+    [
+     "Mahir",
+     77
+    ],
+    [
+     "Ahli Madya",
+     69
+    ],
+    [
+     "Penyelia",
+     60
+    ],
+    [
+     "Sertifikasi teknis non-PNS, Level 3",
+     42
+    ],
+    [
+     "Penyelia ke Ahli Muda",
+     20
+    ],
+    [
+     "Ahli Utama",
+     12
+    ],
+    [
+     "Mahir ke Ahli Pertama",
+     12
+    ],
+    [
+     "Sertifikasi teknis PNS, Level 1",
+     5
+    ],
+    [
+     "Sertifikasi teknis non-PNS, Level 2",
+     4
+    ],
+    [
+     "Terampil ke Ahli Pertama",
+     2
+    ],
+    [
+     "Ahli Pertama",
+     2
+    ],
+    [
+     "Terampil",
+     1
+    ]
+   ]
+  },
+  "2022": {
+   "n": 943,
+   "l": 785,
+   "x": 158,
+   "keg": 26,
+   "tujuan": [
+    [
+     "PAD/JIKN/Akreditasi/JRA/Asesor",
+     533
+    ],
+    [
+     "Kenaikan Jenjang Jabatan",
+     277
+    ],
+    [
+     "Perpindahan Jabatan Fungsional Umum ke Arsiparis",
+     90
+    ],
+    [
+     "Alih Jenjang Keterampilan ke Keahlian",
+     33
+    ],
+    [
+     "Perpindahan dari Jabatan Administrasi ke Arsiparis",
+     7
+    ],
+    [
+     "Jabatan Pimpinan Tinggi",
+     2
+    ],
+    [
+     "Perpindahan dari JFT lainnya ke Arsiparis",
+     1
+    ]
+   ],
+   "jab": [
+    [
+     "Sertifikasi teknis PNS, Level 3",
+     157
+    ],
+    [
+     "Ahli Muda",
+     118
+    ],
+    [
+     "Mahir",
+     82
+    ],
+    [
+     "Ahli Madya",
+     82
+    ],
+    [
+     "Sertifikasi teknis PNS, Level 2",
+     81
+    ],
+    [
+     "Sertifikasi teknis non-PNS, Level 3",
+     57
+    ],
+    [
+     "Penyelia",
+     37
+    ],
+    [
+     "Ahli Pertama",
+     23
+    ],
+    [
+     "Mahir ke Ahli Pertama",
+     19
+    ],
+    [
+     "Penyelia ke Ahli Muda",
+     9
+    ],
+    [
+     "Ahli Utama",
+     4
+    ],
+    [
+     "Terampil ke Ahli Pertama",
+     2
+    ],
+    [
+     "Terampil",
+     2
+    ],
+    [
+     "Sertifikasi teknis PNS, Level 1",
+     1
+    ],
+    [
+     "Sertifikasi teknis non-PNS, Level 2",
+     1
+    ]
+   ]
+  },
+  "2023": {
+   "n": 1436,
+   "l": 1123,
+   "x": 313,
+   "keg": 34,
+   "tujuan": [
+    [
+     "PAD/JIKN/Akreditasi/JRA/Asesor",
+     195
+    ],
+    [
+     "Kenaikan Jenjang Jabatan",
+     497
+    ],
+    [
+     "Perpindahan Jabatan Fungsional Umum ke Arsiparis",
+     622
+    ],
+    [
+     "Alih Jenjang Keterampilan ke Keahlian",
+     77
+    ],
+    [
+     "Perpindahan dari Jabatan Administrasi ke Arsiparis",
+     16
+    ],
+    [
+     "Jabatan Pimpinan Tinggi",
+     15
+    ],
+    [
+     "Perpindahan dari JFT lainnya ke Arsiparis",
+     14
+    ]
+   ],
+   "jab": [
+    [
+     "Ahli Pertama",
+     347
+    ],
+    [
+     "Ahli Madya",
+     185
+    ],
+    [
+     "Ahli Muda",
+     177
+    ],
+    [
+     "Mahir",
+     100
+    ],
+    [
+     "Sertifikasi teknis PNS, Level 3",
+     65
+    ],
+    [
+     "Penyelia",
+     61
+    ],
+    [
+     "Mahir ke Ahli Pertama",
+     46
+    ],
+    [
+     "Sertifikasi teknis non-PNS, Level 3",
+     42
+    ],
+    [
+     "Terampil",
+     31
+    ],
+    [
+     "Penyelia ke Ahli Muda",
+     27
+    ],
+    [
+     "Ahli Utama",
+     16
+    ],
+    [
+     "Sertifikasi teknis PNS, Level 2",
+     5
+    ],
+    [
+     "Sertifikasi teknis non-PNS, Level 2",
+     1
+    ]
+   ]
+  },
+  "2024": {
+   "n": 1465,
+   "l": 1288,
+   "x": 177,
+   "keg": 37,
+   "tujuan": [
+    [
+     "PAD/JIKN/Akreditasi/JRA/Asesor",
+     354
+    ],
+    [
+     "Kenaikan Jenjang Jabatan",
+     534
+    ],
+    [
+     "Perpindahan Jabatan Fungsional Umum ke Arsiparis",
+     462
+    ],
+    [
+     "Alih Jenjang Keterampilan ke Keahlian",
+     70
+    ],
+    [
+     "Perpindahan dari Jabatan Administrasi ke Arsiparis",
+     26
+    ],
+    [
+     "Jabatan Pimpinan Tinggi",
+     3
+    ],
+    [
+     "Perpindahan dari JFT lainnya ke Arsiparis",
+     16
+    ]
+   ],
+   "jab": [
+    [
+     "Ahli Muda",
+     299
+    ],
+    [
+     "Ahli Pertama",
+     222
+    ],
+    [
+     "Ahli Madya",
+     220
+    ],
+    [
+     "Sertifikasi teknis PNS, Level 3",
+     144
+    ],
+    [
+     "Mahir",
+     103
+    ],
+    [
+     "Sertifikasi teknis PNS, Level 2",
+     93
+    ],
+    [
+     "Sertifikasi teknis non-PNS, Level 3",
+     52
+    ],
+    [
+     "Penyelia",
+     51
+    ],
+    [
+     "Mahir ke Ahli Pertama",
+     39
+    ],
+    [
+     "Terampil",
+     24
+    ],
+    [
+     "Penyelia ke Ahli Muda",
+     15
+    ],
+    [
+     "Terampil ke Ahli Pertama",
+     12
+    ],
+    [
+     "Sertifikasi teknis non-PNS, Level 2",
+     8
+    ],
+    [
+     "Ahli Utama",
+     3
+    ],
+    [
+     "Sertifikasi teknis PNS, Level 1",
+     3
+    ]
+   ]
+  },
+  "2025": {
+   "n": 1748,
+   "l": 1618,
+   "x": 130,
+   "avg": 73.59,
+   "tujuan": [
+    [
+     "Promosi Keahlian",
+     456
+    ],
+    [
+     "Pengelolaan Arsip Dinamis (ASN)",
+     407
+    ],
+    [
+     "Perpindahan (Jabatan Lain ke JFA)",
+     397
+    ],
+    [
+     "Perpindahan (Alih Kategori)",
+     164
+    ],
+    [
+     "Promosi Keterampilan",
+     136
+    ],
+    [
+     "Pengelolaan Arsip Dinamis (Non ASN)",
+     116
+    ],
+    [
+     "Pengelolaan Arsip Statis (ASN)",
+     72
+    ]
+   ],
+   "jab": [
+    [
+     "Ahli Muda",
+     361
+    ],
+    [
+     "Ahli Pertama",
+     338
+    ],
+    [
+     "Ahli Madya",
+     249
+    ],
+    [
+     "Penyelia",
+     105
+    ],
+    [
+     "Mahir",
+     83
+    ],
+    [
+     "Terampil",
+     17
+    ]
+   ],
+   "inst": [
+    [
+     "Arsip Nasional Republik Indonesia",
+     255
+    ],
+    [
+     "Kementerian Pendidikan Dasar dan Menengah",
+     88
+    ],
+    [
+     "Kementerian Pertanian",
+     76
+    ],
+    [
+     "Kementerian Kesehatan",
+     69
+    ],
+    [
+     "Badan Riset dan Inovasi Nasional",
+     57
+    ],
+    [
+     "Badan Pusat Statistik",
+     56
+    ],
+    [
+     "PT Pelindo Terminal Petikemas",
+     41
+    ],
+    [
+     "Kementerian Pekerjaan Umum",
+     37
+    ],
+    [
+     "Kementerian Sekretariat Negara",
+     36
+    ],
+    [
+     "Ombudsman Republik Indonesia",
+     32
+    ]
+   ],
+   "hasil": [
+    [
+     "BERKOMPETEN",
+     1062
+    ],
+    [
+     "L3",
+     288
+    ],
+    [
+     "L2",
+     246
+    ],
+    [
+     "TIDAK BERKOMPETEN",
+     93
+    ],
+    [
+     "TIDAK TERSERTIFIKASI",
+     37
+    ],
+    [
+     "L1",
+     22
+    ]
+   ]
+  },
+  "2026": {
+   "n": 780,
+   "l": 716,
+   "x": 63,
+   "tujuan": [
+    [
+     "Perpindahan (Jabatan Lain ke JFA)",
+     259
+    ],
+    [
+     "Promosi Keahlian",
+     208
+    ],
+    [
+     "Pengelolaan Arsip Dinamis",
+     182
+    ],
+    [
+     "Promosi Keterampilan",
+     68
+    ],
+    [
+     "Perpindahan (Alih Kategori)",
+     63
+    ]
+   ],
+   "jab": [
+    [
+     "Ahli Muda",
+     191
+    ],
+    [
+     "Ahli Pertama",
+     178
+    ],
+    [
+     "Ahli Madya",
+     114
+    ],
+    [
+     "Mahir",
+     55
+    ],
+    [
+     "Penyelia",
+     45
+    ],
+    [
+     "Ahli Utama",
+     8
+    ],
+    [
+     "Terampil",
+     7
+    ]
+   ],
+   "angk": [
+    {
+     "a": "Angkatan I",
+     "s": "PNBP",
+     "t": "26 - 27 Februari 2026",
+     "m": "Daring",
+     "n": 110,
+     "u": 105,
+     "p": 5,
+     "bk": 86
+    },
+    {
+     "a": "Angkatan II",
+     "s": "PNBP",
+     "t": "8 - 10 April 2026",
+     "m": "Luring",
+     "n": 85,
+     "u": 81,
+     "p": 4,
+     "bk": 68
+    },
+    {
+     "a": "Angkatan III",
+     "s": "PNBP",
+     "t": "11 - 13 Mei 2026",
+     "m": "Luring",
+     "n": 80,
+     "u": 74,
+     "p": 6,
+     "bk": 72
+    },
+    {
+     "a": "Angkatan IV",
+     "s": "PNBP",
+     "t": "2 s.d. 4 Juni 2026",
+     "m": "Daring",
+     "n": 120,
+     "u": 43,
+     "p": 77,
+     "bk": 42
+    },
+    {
+     "a": "Angkatan V",
+     "s": "PNBP",
+     "t": "23 s.d. 25 Juni 2026",
+     "m": "Daring",
+     "n": 125,
+     "u": 53,
+     "p": 72,
+     "bk": 48
+    },
+    {
+     "a": "Angkatan VI",
+     "s": "PNBP",
+     "t": "30 Juni s.d. 2 Juli 2026",
+     "m": "Luring",
+     "n": 120,
+     "u": 102,
+     "p": 18,
+     "bk": 97
+    },
+    {
+     "a": "Ahli Utama Angkatan I",
+     "s": "APBN",
+     "t": "14 - 15 April 2026",
+     "m": "Daring",
+     "n": 4,
+     "u": 4,
+     "p": 0
+    },
+    {
+     "a": "Angkatan I",
+     "s": "APBN",
+     "t": "5 - 7 Mei 2026",
+     "m": "Daring",
+     "n": 132,
+     "u": 132,
+     "p": 0,
+     "bk": 130
+    },
+    {
+     "a": "Ahli Utama Angkatan II",
+     "s": "APBN",
+     "t": "14 - 15 Juli 2026",
+     "m": "Daring",
+     "n": 4,
+     "u": 4,
+     "p": 0
+    }
+   ]
+  }
+ }
+}
