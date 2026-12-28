@@ -80,7 +80,7 @@
       <span class="pf-sb" title="PNS ${fmt(v[0])} · PPPK ${fmt(v[1])}"><i class="pns" style="width:${(v[0] / t * 100).toFixed(1)}%"></i><i class="pppk" style="width:${(v[1] / t * 100).toFixed(1)}%"></i></span>
       <b class="num">${fmt(v[0])}</b><b class="num">${fmt(v[1])}</b><span class="pf-p num">${pc(v[1], t, 0)}</span></div>` : ''; }).join('');
     // lama di jenjang
-    const LC = ['#d9e6f2','#9cc3e4','#e3a34a','#b5542c'];
+    const LC = ['#d5dbe6','#93a4c8','#2b4179','#b0561f'];
     const lj = z.lj.map((v, i) => { const t = v.reduce((a, b) => a + b, 0); return t ? `<div class="pf-st pf-lj"><span class="pf-l"><i style="background:var(${JC[i]})"></i>${M.jenjang[i]}</span>
       <span class="pf-sb">${v.map((x, k) => `<i style="width:${(x / t * 100).toFixed(1)}%;background:${LC[k]}" title="${M.lj[k]}: ${fmt(x)}"></i>`).join('')}</span>
       <b class="num">${fmt(t)}</b><b class="num">${fmt(v[2] + v[3])}</b><span class="pf-p num">${pc(v[2] + v[3], t, 0)}</span></div>` : ''; }).join('');
