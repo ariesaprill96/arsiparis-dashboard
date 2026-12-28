@@ -185,3 +185,7 @@ details.buka{border-bottom:1px solid var(--line)}details.buka summary{list-style
 /* Beranda: ukuran angka dan posisi peta mengikuti tinggi layar agar tidak bertumpuk */
 @media(min-width:1021px){#beranda{--n:clamp(92px,min(13.4vw,40vh - 180px),236px);--pt:calc(var(--n)*.8 + 186px)}#beranda .big b{font-size:var(--n)}.stage svg.map{top:var(--pt);height:calc(100vh - var(--pt) - 58px)}}
 @media(min-width:1100px) and (max-height:820px){#beranda{--pt:calc(var(--n)*.8 + 146px)}#beranda .big{flex-direction:row;align-items:flex-end;gap:26px;flex-wrap:nowrap}#bs{max-width:170px;line-height:1.4}#bt{margin-bottom:18px}}
+/* Rekomendasi: angka dan keterisian per tahun */
+.ttb{margin:30px 0 12px}.tt{display:grid;grid-template-columns:64px repeat(3,minmax(0,1fr)) minmax(40px,1.3fr) 84px;gap:0 18px;align-items:center;width:100%;padding:11px 0;border-bottom:1px solid var(--line);text-align:right;font-size:15.5px;font-variant-numeric:lining-nums tabular-nums}.tt>span:first-child{text-align:left}.tt b{font-weight:500}.tt.h{color:var(--mut);font-size:14px}.tt .gt{height:2px;background:var(--line)}.tt.h .gt{background:none}.tt .gt i{display:block;height:100%;background:var(--hot)}div.tt:last-child{font-weight:500;border:0}button.tt{cursor:pointer;transition:color .3s}button.tt:hover,button.tt[aria-pressed=true]{color:var(--hot)}
+@media(min-width:901px){#rekomendasi .cols.thn{height:clamp(200px,19vw,290px)}}
+@media(max-width:640px){.tt{grid-template-columns:44px 58px minmax(0,1fr) minmax(0,1fr) 78px;gap:0 8px;font-size:15px}.tt .gt{display:none}}
