@@ -997,6 +997,7 @@ div[style*="#fef9c3"]{background:var(--ed-warn-soft) !important;border-color:rgb
 .intro-banner{max-width:1280px !important;width:calc(100% - 32px) !important}
 .tab-wrap{padding-left:max(16px,calc(50% - 640px)) !important;padding-right:max(16px,calc(50% - 640px)) !important}
 </style>
+<link rel="stylesheet" href="assets/data_sertifikasi.css?v=20261230">
 </head>
 <body data-anri-theme="sertifikasi">
 
@@ -2174,25 +2175,7 @@ div[style*="#fef9c3"]{background:var(--ed-warn-soft) !important;border-color:rgb
 </div><!-- /tab-tautan -->
 
 <div class="tab-section" id="tab-database">
-  <div class="cert-db-layout">
-    <aside class="cert-db-sidebar" aria-label="Tahun database sertifikasi">
-      <div class="cert-db-title">Tahun Database</div>
-      <button class="cert-db-year" onclick="switchCertYear('2021', this)">2021</button>
-      <button class="cert-db-year" onclick="switchCertYear('2022', this)">2022</button>
-      <button class="cert-db-year" onclick="switchCertYear('2023', this)">2023</button>
-      <button class="cert-db-year" onclick="switchCertYear('2024', this)">2024</button>
-      <button class="cert-db-year active" onclick="switchCertYear('2025', this)">2025</button>
-      <button class="cert-db-year" onclick="switchCertYear('2026', this)">2026</button>
-    </aside>
-    <section class="cert-db-content">
-      <div class="cert-db-panel" data-cert-year="2021"><div class="cert-db-card"><iframe class="cert-db-frame" src="dashboard_sertifikasi_jfa_2021_2024.html?year=2021&v=20261020b" title="Database Sertifikasi 2021"></iframe></div></div>
-      <div class="cert-db-panel" data-cert-year="2022"><div class="cert-db-card"><iframe class="cert-db-frame" src="dashboard_sertifikasi_jfa_2021_2024.html?year=2022&v=20261020b" title="Database Sertifikasi 2022"></iframe></div></div>
-      <div class="cert-db-panel" data-cert-year="2023"><div class="cert-db-card"><iframe class="cert-db-frame" src="dashboard_sertifikasi_jfa_2021_2024.html?year=2023&v=20261020b" title="Database Sertifikasi 2023"></iframe></div></div>
-      <div class="cert-db-panel" data-cert-year="2024"><div class="cert-db-card"><iframe class="cert-db-frame" src="dashboard_sertifikasi_jfa_2021_2024.html?year=2024&v=20261020b" title="Database Sertifikasi 2024"></iframe></div></div>
-      <div class="cert-db-panel active" data-cert-year="2025"><div class="cert-db-card"><iframe class="cert-db-frame" src="dashboard_sertifikasi_jfa_2025.html?v=20261228" title="Database Sertifikasi 2025"></iframe></div></div>
-      <div class="cert-db-panel" data-cert-year="2026"><div class="cert-db-card"><iframe class="cert-db-frame" src="dashboard_sertifikasi_jfa_2026.html?v=20261020b" title="Database Sertifikasi 2026"></iframe></div></div>
-    </section>
-  </div>
+  <div id="data-sertifikasi"></div>
 </div><!-- /tab-database -->
 </div><!-- /main -->
 
@@ -2338,19 +2321,14 @@ function switchTab(id, btn) {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();
 
-function switchCertYear(year, btn) {
-  document.querySelectorAll('.cert-db-year').forEach(b => b.classList.remove('active'));
-  if (btn) btn.classList.add('active');
-  document.querySelectorAll('.cert-db-panel').forEach(panel => {
-    panel.classList.toggle('active', panel.dataset.certYear === year);
-  });
-}
 </script>
 <script>
 document.querySelectorAll('.page-switch a[data-go]').forEach(a=>a.addEventListener('click',e=>{
   try{ if(window.parent!==window && typeof window.parent.showSertSub==='function'){ e.preventDefault(); window.parent.showSertSub(a.dataset.go); } }catch(_){}
 }));
 </script>
+<script src="assets/data_sertifikasi.js?v=20261230"></script>
+<script>DataSertifikasi.mulai(document.getElementById('data-sertifikasi'));</script>
 </body>
 </html>
 
