@@ -1850,6 +1850,7 @@ body::after{
 <link rel="stylesheet" href="assets/anri-editorial.css?v=20261020b">
 <link rel="stylesheet" href="assets/anri-dashboard.css?v=20261021c">
 <link rel="stylesheet" href="./assets/gerak.css?v=20261210">
+<link rel="stylesheet" href="./assets/profil_instansi.css?v=20261230">
 </head>
 <body data-anri-theme="shell">
 
@@ -3253,6 +3254,7 @@ function openDetail(id) {
     ${d.keterangan ? `<p class="md-ket">${escH(d.keterangan).replace(/\n/g,'<br>')}</p>` : ''}
     ${adminHtml}`;
   const box = ov.querySelector('.modal'); box.scrollTop = 0;
+  setTimeout(() => { if (window.ProfilInstansi) { const r = bknCari(d.nama); ProfilInstansi.isi(d, r ? r.nama : ''); } }, 0);
   ov.classList.remove('anim'); void ov.offsetWidth;
   ov.classList.add('open'); requestAnimationFrame(() => requestAnimationFrame(() => ov.classList.add('anim')));
   setTimeout(() => ov.querySelector('.modal-x')?.focus({ preventScroll:true }), 60);
@@ -4187,6 +4189,7 @@ document.addEventListener('keydown',e=>{const t=e.target;if((e.key==='Enter'||e.
 </script>
 <script src="./assets/impor_bkn.js?v=20261210"></script>
 <script src="./assets/saran_cari.js?v=20261210"></script>
+<script src="./assets/profil_instansi.js?v=20261230"></script>
 <script>
 Saran.pasang({
   input: document.getElementById('search'),
